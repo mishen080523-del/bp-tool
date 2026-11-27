@@ -28,12 +28,22 @@ export const useCatalogStore = create<CatalogStore>()((set, get) => ({
   load: async () => {
     if (get().loaded) return;
     try {
+      // GitHub Pages 部署在子路径（如 /bp-tool/），绝对路径 /data、/img 都会 404。
+      // import.meta.env.BASE_URL 在 base:'./' 下为 './'，据此把绝对路径转成相对路径。
+      const BASE = import.meta.env.BASE_URL;
+      const toBase = (p: string) => (p.startsWith('/') ? BASE + p.slice(1) : p);
+
       const [ninjas, scrolls, summons] = await Promise.all([
-        fetch('/data/ninjas.json').then((r) => r.json()),
-        fetch('/data/scrolls.json').then((r) => r.json()),
-        fetch('/data/summons.json').then((r) => r.json()),
+        fetch(`${BASE}data/ninjas.json`).then((r) => r.json()),
+        fetch(`${BASE}data/scrolls.json`).then((r) => r.json()),
+        fetch(`${BASE}data/summons.json`).then((r) => r.json()),
       ]);
-      set({ ninjas: ninjas.ninjas, scrolls: scrolls.scrolls, summons: summons.summons, loaded: true });
+      set({
+        ninjas: ninjas.ninjas.map((n: Ninja) => ({ ...n, avatar: toBase(n.avatar) })),
+        scrolls: scrolls.scrolls.map((s: Scroll) => ({ ...s, icon: toBase(s.icon) })),
+        summons: summons.summons.map((s: Summon) => ({ ...s, art: toBase(s.art) })),
+        loaded: true,
+      });
     } catch (e) {
       set({ error: e instanceof Error ? e.message : String(e) });
     }
