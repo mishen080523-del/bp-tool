@@ -1,0 +1,356 @@
+{
+  "meta": {
+    "scrapedAt": "2026-11-27T09:58:48.204Z",
+    "source": "https://narutomobilehub.com/zh/summons/"
+  },
+  "summons": [
+    {
+      "id": "92001",
+      "name": "忍犬",
+      "art": "/img/summons/92001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92001/art.webp"
+    },
+    {
+      "id": "92004",
+      "name": "蓝蛇",
+      "art": "/img/summons/92004.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92004/art.webp"
+    },
+    {
+      "id": "92003",
+      "name": "蛤蟆吉",
+      "art": "/img/summons/92003.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92003/art.webp"
+    },
+    {
+      "id": "92002",
+      "name": "忍龟",
+      "art": "/img/summons/92002.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92002/art.webp"
+    },
+    {
+      "id": "92008",
+      "name": "镰鼬",
+      "art": "/img/summons/92008.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92008/art.webp"
+    },
+    {
+      "id": "92005",
+      "name": "猿魔",
+      "art": "/img/summons/92005.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92005/art.webp"
+    },
+    {
+      "id": "92009",
+      "name": "山椒鱼",
+      "art": "/img/summons/92009.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92009/art.webp"
+    },
+    {
+      "id": "92010",
+      "name": "蜃",
+      "art": "/img/summons/92010.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92010/art.webp"
+    },
+    {
+      "id": "92007",
+      "name": "蛤蟆仙人",
+      "art": "/img/summons/92007.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92007/art.webp"
+    },
+    {
+      "id": "92011",
+      "name": "鲛鲨",
+      "art": "/img/summons/92011.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92011/art.webp"
+    },
+    {
+      "id": "92012",
+      "name": "蛤蟆健",
+      "art": "/img/summons/92012.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92012/art.webp"
+    },
+    {
+      "id": "92014",
+      "name": "乌鸦",
+      "art": "/img/summons/92014.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92014/art.webp"
+    },
+    {
+      "id": "92016",
+      "name": "蛤蟆龙",
+      "art": "/img/summons/92016.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92016/art.webp"
+    },
+    {
+      "id": "92018",
+      "name": "蛤蟆广",
+      "art": "/img/summons/92018.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92018/art.webp"
+    },
+    {
+      "id": "92021",
+      "name": "梦貘",
+      "art": "/img/summons/92021.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92021/art.webp"
+    },
+    {
+      "id": "92022",
+      "name": "鹰",
+      "art": "/img/summons/92022.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92022/art.webp"
+    },
+    {
+      "id": "92023",
+      "name": "蜘蛛",
+      "art": "/img/summons/92023.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92023/art.webp"
+    },
+    {
+      "id": "92054",
+      "name": "蛤蟆吾郎",
+      "art": "/img/summons/92054.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92054/art.webp"
+    },
+    {
+      "id": "92006",
+      "name": "蛞蝓",
+      "art": "/img/summons/92006.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92006/art.webp"
+    },
+    {
+      "id": "92015",
+      "name": "螃蟹",
+      "art": "/img/summons/92015.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92015/art.webp"
+    },
+    {
+      "id": "92013",
+      "name": "变色龙",
+      "art": "/img/summons/92013.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92013/art.webp"
+    },
+    {
+      "id": "92017",
+      "name": "熊猫",
+      "art": "/img/summons/92017.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92017/art.webp"
+    },
+    {
+      "id": "92020",
+      "name": "一尾守鹤",
+      "art": "/img/summons/92020.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92020/art.webp"
+    },
+    {
+      "id": "92024",
+      "name": "蛤蟆文太",
+      "art": "/img/summons/92024.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92024/art.webp"
+    },
+    {
+      "id": "92025",
+      "name": "万蛇",
+      "art": "/img/summons/92025.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92025/art.webp"
+    },
+    {
+      "id": "92026",
+      "name": "二尾又旅",
+      "art": "/img/summons/92026.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92026/art.webp"
+    },
+    {
+      "id": "92027",
+      "name": "公牛",
+      "art": "/img/summons/92027.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92027/art.webp"
+    },
+    {
+      "id": "92028",
+      "name": "怒鬼",
+      "art": "/img/summons/92028.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92028/art.webp"
+    },
+    {
+      "id": "92029",
+      "name": "三尾矶抚",
+      "art": "/img/summons/92029.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92029/art.webp"
+    },
+    {
+      "id": "92030",
+      "name": "鵺",
+      "art": "/img/summons/92030.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92030/art.webp"
+    },
+    {
+      "id": "92031",
+      "name": "砂之守鹤",
+      "art": "/img/summons/92031.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92031/art.webp"
+    },
+    {
+      "id": "92032",
+      "name": "四尾孙悟空",
+      "art": "/img/summons/92032.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92032/art.webp"
+    },
+    {
+      "id": "92033",
+      "name": "祥瑞金乌",
+      "art": "/img/summons/92033.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92033/art.webp"
+    },
+    {
+      "id": "92034",
+      "name": "巨型三足鸟",
+      "art": "/img/summons/92034.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92034/art.webp"
+    },
+    {
+      "id": "92035",
+      "name": "元气忍犬",
+      "art": "/img/summons/92035.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92035/art.webp"
+    },
+    {
+      "id": "92038",
+      "name": "怒鬼",
+      "art": "/img/summons/92038.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92038/art.webp"
+    },
+    {
+      "id": "92043",
+      "name": "五尾穆王",
+      "art": "/img/summons/92043.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92043/art.webp"
+    },
+    {
+      "id": "92045",
+      "name": "九尾九喇嘛",
+      "art": "/img/summons/92045.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92045/art.webp"
+    },
+    {
+      "id": "92046",
+      "name": "怒鬼",
+      "art": "/img/summons/92046.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92046/art.webp"
+    },
+    {
+      "id": "92048",
+      "name": "蛞蝓",
+      "art": "/img/summons/92048.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92048/art.webp"
+    },
+    {
+      "id": "92049",
+      "name": "六尾犀犬",
+      "art": "/img/summons/92049.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92049/art.webp"
+    },
+    {
+      "id": "92050",
+      "name": "守鹤",
+      "art": "/img/summons/92050.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92050/art.webp"
+    },
+    {
+      "id": "92051",
+      "name": "三头犬",
+      "art": "/img/summons/92051.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92051/art.webp"
+    },
+    {
+      "id": "92052",
+      "name": "狱阎王",
+      "art": "/img/summons/92052.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92052/art.webp"
+    },
+    {
+      "id": "92047",
+      "name": "乌鸦",
+      "art": "/img/summons/92047.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92047/art.webp"
+    },
+    {
+      "id": "92053",
+      "name": "辛牙",
+      "art": "/img/summons/92053.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92053/art.webp"
+    },
+    {
+      "id": "92056",
+      "name": "万蛇",
+      "art": "/img/summons/92056.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92056/art.webp"
+    },
+    {
+      "id": "92055",
+      "name": "七尾重明",
+      "art": "/img/summons/92055.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92055/art.webp"
+    },
+    {
+      "id": "92058",
+      "name": "零尾",
+      "art": "/img/summons/92058.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92058/art.webp"
+    },
+    {
+      "id": "92059",
+      "name": "鹰",
+      "art": "/img/summons/92059.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92059/art.webp"
+    },
+    {
+      "id": "92060",
+      "name": "豚豚",
+      "art": "/img/summons/92060.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92060/art.webp"
+    },
+    {
+      "id": "92061",
+      "name": "蜈蚣",
+      "art": "/img/summons/92061.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92061/art.webp"
+    },
+    {
+      "id": "92062",
+      "name": "威装须佐",
+      "art": "/img/summons/92062.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92062/art.webp"
+    },
+    {
+      "id": "92063",
+      "name": "九喇嘛",
+      "art": "/img/summons/92063.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92063/art.webp"
+    },
+    {
+      "id": "92064",
+      "name": "梦貘",
+      "art": "/img/summons/92064.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92064/art.webp"
+    },
+    {
+      "id": "92065",
+      "name": "蛤蟆文太",
+      "art": "/img/summons/92065.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92065/art.webp"
+    },
+    {
+      "id": "92066",
+      "name": "蛤蟆力",
+      "art": "/img/summons/92066.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92066/art.webp"
+    },
+    {
+      "id": "92067",
+      "name": "犀牛",
+      "art": "/img/summons/92067.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/beasts/92067/art.webp"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* ---------- 火影手游 BP 界面主题：暗黑 + 金橙高光 ---------- */
+@theme {
+  --color-ninja-bg: #0b0d12;        /* 页面底色 */
+  --color-ninja-panel: #151822;     /* 面板底色 */
+  --color-ninja-panel2: #1b202e;    /* 面板提亮 */
+  --color-ninja-line: #2a3145;      /* 描边 */
+  --color-ninja-gold: #f5a623;      /* 金橙高光 */
+  --color-ninja-gold2: #ffc966;
+  --color-ninja-blue: #3b82f6;      /* 蓝方 */
+  --color-ninja-red: #ef4444;       /* 红方 */
+  --font-ninja: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-ninja-bg);
+  color: #e5e7eb;
+  font-family: var(--font-ninja);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(245, 166, 35, 0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 50% 110%, rgba(59, 130, 246, 0.05), transparent);
+}
+
+/* 金橙发光描边（当前轮次方高亮） */
+.turn-glow-blue {
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.9), 0 0 24px 4px rgba(59, 130, 246, 0.35);
+}
+.turn-glow-red {
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.9), 0 0 24px 4px rgba(239, 68, 68, 0.35);
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 1.6s ease-in-out infinite;
+}
+
+/* 细滚动条 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3a4258 #141824;
+}

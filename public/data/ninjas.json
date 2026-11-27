@@ -1,0 +1,4265 @@
+{
+  "meta": {
+    "scrapedAt": "2026-11-27T09:58:48.204Z",
+    "source": "https://narutomobilehub.com/zh/ninja/"
+  },
+  "ninjas": [
+    {
+      "id": "99104001",
+      "name": "川木",
+      "outfit": "楔二",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/99104001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99104001/headshot.webp"
+    },
+    {
+      "id": "90505001",
+      "name": "老紫",
+      "outfit": "奇拉比落风传",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90505001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90505001/headshot.webp"
+    },
+    {
+      "id": "99201001",
+      "name": "风祭萌黄",
+      "outfit": "古堡奇遇",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/99201001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99201001/headshot.webp"
+    },
+    {
+      "id": "99058001",
+      "name": "迪鲁达",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/99058001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99058001/headshot.webp"
+    },
+    {
+      "id": "90529001",
+      "name": "宇智波佐助",
+      "outfit": "篮球之星",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90529001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90529001/headshot.webp"
+    },
+    {
+      "id": "90552001",
+      "name": "白",
+      "outfit": "中秋限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90552001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90552001/headshot.webp"
+    },
+    {
+      "id": "90524001",
+      "name": "大蛇丸",
+      "outfit": "传说中的三忍",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/90524001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90524001/headshot.webp"
+    },
+    {
+      "id": "90546001",
+      "name": "角都",
+      "outfit": "晓·北",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90546001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90546001/headshot.webp"
+    },
+    {
+      "id": "90543001",
+      "name": "宇智波鼬",
+      "outfit": "晓·朱",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90543001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90543001/headshot.webp"
+    },
+    {
+      "id": "90186001",
+      "name": "阿茨伊",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90186001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90186001/headshot.webp"
+    },
+    {
+      "id": "90520001",
+      "name": "不立土",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90520001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90520001/headshot.webp"
+    },
+    {
+      "id": "90527001",
+      "name": "神秘面具男",
+      "outfit": "百战",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90527001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90527001/headshot.webp"
+    },
+    {
+      "id": "90545001",
+      "name": "飞段",
+      "outfit": "晓·三",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90545001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90545001/headshot.webp"
+    },
+    {
+      "id": "90539001",
+      "name": "枫",
+      "outfit": "夏日限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90539001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90539001/headshot.webp"
+    },
+    {
+      "id": "90530001",
+      "name": "千手柱间",
+      "outfit": "侠隐江湖",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90530001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90530001/headshot.webp"
+    },
+    {
+      "id": "90532001",
+      "name": "波风水门",
+      "outfit": "侠隐江湖",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90532001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90532001/headshot.webp"
+    },
+    {
+      "id": "90538001",
+      "name": "药师兜",
+      "outfit": "少年",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90538001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90538001/headshot.webp"
+    },
+    {
+      "id": "90495001",
+      "name": "宇智波佐助",
+      "outfit": "兄弟之战",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90495001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90495001/headshot.webp"
+    },
+    {
+      "id": "90556001",
+      "name": "金角",
+      "outfit": "尾兽状态",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/90556001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90556001/headshot.webp"
+    },
+    {
+      "id": "90504001",
+      "name": "矢仓",
+      "outfit": "奇拉比落风传",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90504001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90504001/headshot.webp"
+    },
+    {
+      "id": "90525001",
+      "name": "日向雏田",
+      "outfit": "八极宗师",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90525001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90525001/headshot.webp"
+    },
+    {
+      "id": "90534001",
+      "name": "春野樱",
+      "outfit": "沙滩排球",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90534001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90534001/headshot.webp"
+    },
+    {
+      "id": "99052001",
+      "name": "大筒木浦式",
+      "outfit": "异星钓者",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/99052001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99052001/headshot.webp"
+    },
+    {
+      "id": "99057001",
+      "name": "勘九郎",
+      "outfit": "指导上忍",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/99057001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99057001/headshot.webp"
+    },
+    {
+      "id": "90519001",
+      "name": "惠比寿",
+      "outfit": "少年",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90519001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90519001/headshot.webp"
+    },
+    {
+      "id": "90537001",
+      "name": "漩涡鸣人 自来也",
+      "outfit": "修行之旅",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/90537001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90537001/headshot.webp"
+    },
+    {
+      "id": "90523001",
+      "name": "纲手",
+      "outfit": "传说中的三忍",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90523001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90523001/headshot.webp"
+    },
+    {
+      "id": "90518001",
+      "name": "夕日红",
+      "outfit": "少女",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90518001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90518001/headshot.webp"
+    },
+    {
+      "id": "90536001",
+      "name": "油女取根",
+      "outfit": "漂泊寻者",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90536001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90536001/headshot.webp"
+    },
+    {
+      "id": "90512001",
+      "name": "志村团藏",
+      "outfit": "漂泊寻者",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90512001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90512001/headshot.webp"
+    },
+    {
+      "id": "90517001",
+      "name": "干柿鬼鲛",
+      "outfit": "青年",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90517001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90517001/headshot.webp"
+    },
+    {
+      "id": "99018001",
+      "name": "奈良鹿台",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/99018001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99018001/headshot.webp"
+    },
+    {
+      "id": "90289001",
+      "name": "迪达拉",
+      "outfit": "晓创生",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90289001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90289001/headshot.webp"
+    },
+    {
+      "id": "90503001",
+      "name": "二位由木人",
+      "outfit": "奇拉比落风传",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90503001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90503001/headshot.webp"
+    },
+    {
+      "id": "90482001",
+      "name": "猿飞阿斯玛",
+      "outfit": "神驹佑将",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90482001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90482001/headshot.webp"
+    },
+    {
+      "id": "90487001",
+      "name": "小南",
+      "outfit": "神驹佑将",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90487001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90487001/headshot.webp"
+    },
+    {
+      "id": "90493001",
+      "name": "天天",
+      "outfit": "神驹佑将",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90493001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90493001/headshot.webp"
+    },
+    {
+      "id": "90479001",
+      "name": "雨乃",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90479001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90479001/headshot.webp"
+    },
+    {
+      "id": "90480001",
+      "name": "旗木卡卡西",
+      "outfit": "神威对决",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90480001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90480001/headshot.webp"
+    },
+    {
+      "id": "90485001",
+      "name": "宇智波斑",
+      "outfit": "神驹佑将",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/90485001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90485001/headshot.webp"
+    },
+    {
+      "id": "90511001",
+      "name": "宇智波带土",
+      "outfit": "十尾人柱力",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90511001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90511001/headshot.webp"
+    },
+    {
+      "id": "90472001",
+      "name": "秋道丁次",
+      "outfit": "赛事限定",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90472001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90472001/headshot.webp"
+    },
+    {
+      "id": "90501001",
+      "name": "漩涡鸣人 宇智波佐助",
+      "outfit": "宿命连结",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/90501001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90501001/headshot.webp"
+    },
+    {
+      "id": "99017001",
+      "name": "荒谷",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/99017001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99017001/headshot.webp"
+    },
+    {
+      "id": "90500001",
+      "name": "漩涡鸣人 宇智波佐助",
+      "outfit": "",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/90500001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90500001/headshot.webp"
+    },
+    {
+      "id": "90468001",
+      "name": "静音",
+      "outfit": "冬日睡衣",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90468001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90468001/headshot.webp"
+    },
+    {
+      "id": "90484001",
+      "name": "迈特凯",
+      "outfit": "青春爆炸",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90484001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90484001/headshot.webp"
+    },
+    {
+      "id": "90475001",
+      "name": "纲手",
+      "outfit": "妖怪奇谭",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90475001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90475001/headshot.webp"
+    },
+    {
+      "id": "99103001",
+      "name": "巳月",
+      "outfit": "仙人模式",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/99103001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99103001/headshot.webp"
+    },
+    {
+      "id": "90466001",
+      "name": "佩恩",
+      "outfit": "畜生道",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90466001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90466001/headshot.webp"
+    },
+    {
+      "id": "90476001",
+      "name": "圈圈脸",
+      "outfit": "大和",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90476001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90476001/headshot.webp"
+    },
+    {
+      "id": "90469001",
+      "name": "大野木",
+      "outfit": "侠隐江湖",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90469001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90469001/headshot.webp"
+    },
+    {
+      "id": "90464001",
+      "name": "宇智波佐助",
+      "outfit": "侠隐江湖",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90464001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90464001/headshot.webp"
+    },
+    {
+      "id": "90269001",
+      "name": "机械鸣人",
+      "outfit": "初始形态",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90269001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90269001/headshot.webp"
+    },
+    {
+      "id": "90460001",
+      "name": "宇智波斑",
+      "outfit": "五影会谈",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/90460001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90460001/headshot.webp"
+    },
+    {
+      "id": "90462001",
+      "name": "重吾",
+      "outfit": "忍界大战",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90462001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90462001/headshot.webp"
+    },
+    {
+      "id": "90316001",
+      "name": "波风水门",
+      "outfit": "九喇嘛连结",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90316001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90316001/headshot.webp"
+    },
+    {
+      "id": "99015001",
+      "name": "新希",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/99015001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99015001/headshot.webp"
+    },
+    {
+      "id": "90467001",
+      "name": "土台",
+      "outfit": "忍界大战",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90467001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90467001/headshot.webp"
+    },
+    {
+      "id": "90458001",
+      "name": "卯月夕颜",
+      "outfit": "忍界大战",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90458001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90458001/headshot.webp"
+    },
+    {
+      "id": "90459001",
+      "name": "日向花火",
+      "outfit": "武当宗师",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90459001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90459001/headshot.webp"
+    },
+    {
+      "id": "99056001",
+      "name": "香燐",
+      "outfit": "夏日限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/99056001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99056001/headshot.webp"
+    },
+    {
+      "id": "99055001",
+      "name": "黑土",
+      "outfit": "夏日限定",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/99055001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99055001/headshot.webp"
+    },
+    {
+      "id": "90249001",
+      "name": "桃地再不斩",
+      "outfit": "秽土转生",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90249001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90249001/headshot.webp"
+    },
+    {
+      "id": "90152001",
+      "name": "佩恩",
+      "outfit": "地狱道",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90152001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90152001/headshot.webp"
+    },
+    {
+      "id": "90455001",
+      "name": "宇智波鼬",
+      "outfit": "百战",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90455001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90455001/headshot.webp"
+    },
+    {
+      "id": "90465001",
+      "name": "烈斗",
+      "outfit": "初代目风影",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/90465001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90465001/headshot.webp"
+    },
+    {
+      "id": "90457001",
+      "name": "雨琉",
+      "outfit": "羁绊",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90457001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90457001/headshot.webp"
+    },
+    {
+      "id": "90474001",
+      "name": "漩涡鸣人",
+      "outfit": "暴怒·第六尾",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/90474001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90474001/headshot.webp"
+    },
+    {
+      "id": "90456001",
+      "name": "神农",
+      "outfit": "羁绊",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90456001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90456001/headshot.webp"
+    },
+    {
+      "id": "90306001",
+      "name": "宇智波斑",
+      "outfit": "少年",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90306001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90306001/headshot.webp"
+    },
+    {
+      "id": "90454001",
+      "name": "自来也",
+      "outfit": "传说中的三忍",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90454001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90454001/headshot.webp"
+    },
+    {
+      "id": "90448001",
+      "name": "宇智波带土",
+      "outfit": "漂泊浪客",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90448001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90448001/headshot.webp"
+    },
+    {
+      "id": "90453001",
+      "name": "野原琳",
+      "outfit": "漂泊浪客",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90453001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90453001/headshot.webp"
+    },
+    {
+      "id": "90372001",
+      "name": "宇智波泉奈",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90372001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90372001/headshot.webp"
+    },
+    {
+      "id": "90450001",
+      "name": "阿三",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90450001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90450001/headshot.webp"
+    },
+    {
+      "id": "90214001",
+      "name": "药师野乃宇",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90214001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90214001/headshot.webp"
+    },
+    {
+      "id": "90322001",
+      "name": "蝎",
+      "outfit": "绯流琥",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90322001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90322001/headshot.webp"
+    },
+    {
+      "id": "90449001",
+      "name": "佐井",
+      "outfit": "最终章",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90449001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90449001/headshot.webp"
+    },
+    {
+      "id": "90444001",
+      "name": "油女龙马",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90444001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90444001/headshot.webp"
+    },
+    {
+      "id": "90436001",
+      "name": "不动",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90436001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90436001/headshot.webp"
+    },
+    {
+      "id": "90443001",
+      "name": "大筒木舍人",
+      "outfit": "最终章",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/90443001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90443001/headshot.webp"
+    },
+    {
+      "id": "90445001",
+      "name": "药师兜",
+      "outfit": "新春限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90445001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90445001/headshot.webp"
+    },
+    {
+      "id": "90446001",
+      "name": "大蛇丸",
+      "outfit": "新春限定",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90446001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90446001/headshot.webp"
+    },
+    {
+      "id": "90432001",
+      "name": "御手洗红豆",
+      "outfit": "新春限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90432001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90432001/headshot.webp"
+    },
+    {
+      "id": "90244001",
+      "name": "旗木卡卡西",
+      "outfit": "须佐能乎",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90244001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90244001/headshot.webp"
+    },
+    {
+      "id": "90423001",
+      "name": "山中井野",
+      "outfit": "赛事限定",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90423001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90423001/headshot.webp"
+    },
+    {
+      "id": "90427001",
+      "name": "月光疾风",
+      "outfit": "秽土转生",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90427001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90427001/headshot.webp"
+    },
+    {
+      "id": "90437001",
+      "name": "夕日红",
+      "outfit": "冬日限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90437001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90437001/headshot.webp"
+    },
+    {
+      "id": "90428001",
+      "name": "佩恩",
+      "outfit": "百战",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90428001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90428001/headshot.webp"
+    },
+    {
+      "id": "90447001",
+      "name": "马基",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90447001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90447001/headshot.webp"
+    },
+    {
+      "id": "90442001",
+      "name": "黑绝",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90442001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90442001/headshot.webp"
+    },
+    {
+      "id": "90238001",
+      "name": "李洛克",
+      "outfit": "忍界大战",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90238001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90238001/headshot.webp"
+    },
+    {
+      "id": "90150001",
+      "name": "佩恩",
+      "outfit": "饿鬼道",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90150001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90150001/headshot.webp"
+    },
+    {
+      "id": "90439001",
+      "name": "药师兜",
+      "outfit": "侠隐江湖",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90439001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90439001/headshot.webp"
+    },
+    {
+      "id": "90315001",
+      "name": "宇智波止水",
+      "outfit": "须佐能乎",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/90315001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90315001/headshot.webp"
+    },
+    {
+      "id": "90422001",
+      "name": "犬塚花",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90422001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90422001/headshot.webp"
+    },
+    {
+      "id": "90431001",
+      "name": "艾",
+      "outfit": "忍界大战",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90431001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90431001/headshot.webp"
+    },
+    {
+      "id": "99013001",
+      "name": "笕堇",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/99013001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99013001/headshot.webp"
+    },
+    {
+      "id": "90426001",
+      "name": "奈良鹿丸",
+      "outfit": "最终章",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90426001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90426001/headshot.webp"
+    },
+    {
+      "id": "90419001",
+      "name": "旗木卡卡西",
+      "outfit": "幻之真容",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90419001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90419001/headshot.webp"
+    },
+    {
+      "id": "90425001",
+      "name": "日向雏田",
+      "outfit": "最终章",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90425001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90425001/headshot.webp"
+    },
+    {
+      "id": "90405001",
+      "name": "宇智波鼬",
+      "outfit": "夏日限定",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90405001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90405001/headshot.webp"
+    },
+    {
+      "id": "90522001",
+      "name": "宇智波鼬",
+      "outfit": "仲夏微光",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90522001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90522001/headshot.webp"
+    },
+    {
+      "id": "99101001",
+      "name": "漩涡博人",
+      "outfit": "桃式显现",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/99101001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99101001/headshot.webp"
+    },
+    {
+      "id": "90151001",
+      "name": "佩恩",
+      "outfit": "人间道",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90151001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90151001/headshot.webp"
+    },
+    {
+      "id": "90397001",
+      "name": "迈特凯",
+      "outfit": "钢铁之躯",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90397001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90397001/headshot.webp"
+    },
+    {
+      "id": "90370001",
+      "name": "白",
+      "outfit": "秽土转生",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90370001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90370001/headshot.webp"
+    },
+    {
+      "id": "90424001",
+      "name": "天天",
+      "outfit": "峨眉宗师",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90424001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90424001/headshot.webp"
+    },
+    {
+      "id": "90420001",
+      "name": "千手扉间",
+      "outfit": "少年",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90420001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90420001/headshot.webp"
+    },
+    {
+      "id": "90410001",
+      "name": "春野樱",
+      "outfit": "赛事限定",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90410001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90410001/headshot.webp"
+    },
+    {
+      "id": "99050001",
+      "name": "大筒木桃式",
+      "outfit": "",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/99050001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99050001/headshot.webp"
+    },
+    {
+      "id": "90421001",
+      "name": "宇智波斑",
+      "outfit": "秽土转生·解",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90421001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90421001/headshot.webp"
+    },
+    {
+      "id": "90417001",
+      "name": "小南",
+      "outfit": "漂泊浪客",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90417001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90417001/headshot.webp"
+    },
+    {
+      "id": "90418001",
+      "name": "君麻吕",
+      "outfit": "漂泊浪客",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90418001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90418001/headshot.webp"
+    },
+    {
+      "id": "90250001",
+      "name": "角都",
+      "outfit": "秽土转生",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90250001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90250001/headshot.webp"
+    },
+    {
+      "id": "90416001",
+      "name": "壹·叁",
+      "outfit": "火之意志继承者",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90416001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90416001/headshot.webp"
+    },
+    {
+      "id": "90237001",
+      "name": "日向宁次",
+      "outfit": "忍界大战",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90237001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90237001/headshot.webp"
+    },
+    {
+      "id": "90340001",
+      "name": "枫",
+      "outfit": "新佩恩六道",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90340001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90340001/headshot.webp"
+    },
+    {
+      "id": "90412001",
+      "name": "我爱罗",
+      "outfit": "新春限定",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90412001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90412001/headshot.webp"
+    },
+    {
+      "id": "90414001",
+      "name": "大和",
+      "outfit": "新春限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90414001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90414001/headshot.webp"
+    },
+    {
+      "id": "90411001",
+      "name": "千手柱间",
+      "outfit": "木叶创立",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/90411001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90411001/headshot.webp"
+    },
+    {
+      "id": "90413001",
+      "name": "萨姆伊",
+      "outfit": "新春限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90413001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90413001/headshot.webp"
+    },
+    {
+      "id": "90313001",
+      "name": "宇智波佐助",
+      "outfit": "永恒万花筒",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90313001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90313001/headshot.webp"
+    },
+    {
+      "id": "90409001",
+      "name": "日向花火",
+      "outfit": "冬日限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90409001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90409001/headshot.webp"
+    },
+    {
+      "id": "90408001",
+      "name": "波风水门",
+      "outfit": "百战",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90408001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90408001/headshot.webp"
+    },
+    {
+      "id": "90165001",
+      "name": "鬼灯满月",
+      "outfit": "忍刀七人众",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90165001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90165001/headshot.webp"
+    },
+    {
+      "id": "90407001",
+      "name": "不缘",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90407001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90407001/headshot.webp"
+    },
+    {
+      "id": "99079001",
+      "name": "长十郎",
+      "outfit": "六代目水影",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/99079001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99079001/headshot.webp"
+    },
+    {
+      "id": "90406001",
+      "name": "宇智波鼬",
+      "outfit": "红夜之刃",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90406001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90406001/headshot.webp"
+    },
+    {
+      "id": "90404001",
+      "name": "纲手",
+      "outfit": "侠隐江湖",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90404001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90404001/headshot.webp"
+    },
+    {
+      "id": "90415001",
+      "name": "纲手",
+      "outfit": "冷玉豪情",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90415001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90415001/headshot.webp"
+    },
+    {
+      "id": "90402001",
+      "name": "漩涡鸣人",
+      "outfit": "中秋限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90402001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90402001/headshot.webp"
+    },
+    {
+      "id": "90403001",
+      "name": "神秘面具男",
+      "outfit": "红夜之刃",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/90403001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90403001/headshot.webp"
+    },
+    {
+      "id": "90401001",
+      "name": "春野樱",
+      "outfit": "忍界大战",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90401001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90401001/headshot.webp"
+    },
+    {
+      "id": "99012001",
+      "name": "尤鲁伊",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/99012001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99012001/headshot.webp"
+    },
+    {
+      "id": "90400001",
+      "name": "贰",
+      "outfit": "火之意志继承者",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90400001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90400001/headshot.webp"
+    },
+    {
+      "id": "90399001",
+      "name": "卑留呼",
+      "outfit": "火之意志继承者",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90399001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90399001/headshot.webp"
+    },
+    {
+      "id": "90277001",
+      "name": "山中风",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90277001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90277001/headshot.webp"
+    },
+    {
+      "id": "90294001",
+      "name": "长门",
+      "outfit": "青年",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90294001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90294001/headshot.webp"
+    },
+    {
+      "id": "90398001",
+      "name": "猿飞阿斯玛",
+      "outfit": "桀骜之刃",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90398001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90398001/headshot.webp"
+    },
+    {
+      "id": "90339001",
+      "name": "羽高",
+      "outfit": "新佩恩六道",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90339001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90339001/headshot.webp"
+    },
+    {
+      "id": "90396001",
+      "name": "李洛克",
+      "outfit": "截拳宗师",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90396001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90396001/headshot.webp"
+    },
+    {
+      "id": "90395001",
+      "name": "帕库拉",
+      "outfit": "元气夏日",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90395001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90395001/headshot.webp"
+    },
+    {
+      "id": "90305001",
+      "name": "千手柱间",
+      "outfit": "少年",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90305001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90305001/headshot.webp"
+    },
+    {
+      "id": "99051001",
+      "name": "大筒木金式",
+      "outfit": "",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/99051001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99051001/headshot.webp"
+    },
+    {
+      "id": "90312001",
+      "name": "漩涡鸣人",
+      "outfit": "九喇嘛连结",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90312001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90312001/headshot.webp"
+    },
+    {
+      "id": "90393001",
+      "name": "佩恩·六道",
+      "outfit": "漂泊浪客",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90393001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90393001/headshot.webp"
+    },
+    {
+      "id": "99010001",
+      "name": "梅塔尔·李",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/99010001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99010001/headshot.webp"
+    },
+    {
+      "id": "90291001",
+      "name": "飞段",
+      "outfit": "晓创生",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90291001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90291001/headshot.webp"
+    },
+    {
+      "id": "90394001",
+      "name": "宇智波佐助",
+      "outfit": "忍者之路",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90394001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90394001/headshot.webp"
+    },
+    {
+      "id": "90376001",
+      "name": "三船",
+      "outfit": "青年",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90376001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90376001/headshot.webp"
+    },
+    {
+      "id": "99011001",
+      "name": "秋道蝶蝶",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/99011001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99011001/headshot.webp"
+    },
+    {
+      "id": "90326001",
+      "name": "艾",
+      "outfit": "青年",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90326001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90326001/headshot.webp"
+    },
+    {
+      "id": "90338001",
+      "name": "汉",
+      "outfit": "新佩恩六道",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90338001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90338001/headshot.webp"
+    },
+    {
+      "id": "90346001",
+      "name": "紫阳花",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90346001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90346001/headshot.webp"
+    },
+    {
+      "id": "90392001",
+      "name": "大野木",
+      "outfit": "忍界大战",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/90392001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90392001/headshot.webp"
+    },
+    {
+      "id": "90387001",
+      "name": "赤土",
+      "outfit": "新春限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90387001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90387001/headshot.webp"
+    },
+    {
+      "id": "90388001",
+      "name": "迪达拉",
+      "outfit": "新春限定",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90388001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90388001/headshot.webp"
+    },
+    {
+      "id": "90386001",
+      "name": "黑土",
+      "outfit": "新春限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90386001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90386001/headshot.webp"
+    },
+    {
+      "id": "90245001",
+      "name": "迈特凯",
+      "outfit": "死门",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90245001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90245001/headshot.webp"
+    },
+    {
+      "id": "90390001",
+      "name": "宇智波佐助",
+      "outfit": "赛事限定",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90390001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90390001/headshot.webp"
+    },
+    {
+      "id": "90287001",
+      "name": "御手洗红豆",
+      "outfit": "冬日限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90287001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90287001/headshot.webp"
+    },
+    {
+      "id": "90391001",
+      "name": "大蛇丸",
+      "outfit": "百战",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90391001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90391001/headshot.webp"
+    },
+    {
+      "id": "90348001",
+      "name": "迈特戴",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90348001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90348001/headshot.webp"
+    },
+    {
+      "id": "90389001",
+      "name": "照美冥",
+      "outfit": "侠隐江湖",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90389001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90389001/headshot.webp"
+    },
+    {
+      "id": "90320001",
+      "name": "三代目风影",
+      "outfit": "秽土转生",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/90320001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90320001/headshot.webp"
+    },
+    {
+      "id": "99091001",
+      "name": "达鲁伊",
+      "outfit": "五代目雷影",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/99091001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99091001/headshot.webp"
+    },
+    {
+      "id": "90337001",
+      "name": "老紫",
+      "outfit": "新佩恩六道",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90337001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90337001/headshot.webp"
+    },
+    {
+      "id": "90385001",
+      "name": "不风",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90385001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90385001/headshot.webp"
+    },
+    {
+      "id": "90317001",
+      "name": "宇智波斑",
+      "outfit": "木叶创立",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/90317001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90317001/headshot.webp"
+    },
+    {
+      "id": "90299001",
+      "name": "弥彦",
+      "outfit": "少年",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90299001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90299001/headshot.webp"
+    },
+    {
+      "id": "90231001",
+      "name": "奈良鹿丸",
+      "outfit": "忍界大战",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90231001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90231001/headshot.webp"
+    },
+    {
+      "id": "90114001",
+      "name": "宇智波带土",
+      "outfit": "忍界大战",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90114001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90114001/headshot.webp"
+    },
+    {
+      "id": "90383001",
+      "name": "丸星古介",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90383001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90383001/headshot.webp"
+    },
+    {
+      "id": "90384001",
+      "name": "海野伊鲁卡",
+      "outfit": "西装",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90384001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90384001/headshot.webp"
+    },
+    {
+      "id": "90381001",
+      "name": "神秘面具男",
+      "outfit": "忍者之路",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90381001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90381001/headshot.webp"
+    },
+    {
+      "id": "90382001",
+      "name": "神秘面具男",
+      "outfit": "斑之附身",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90382001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90382001/headshot.webp"
+    },
+    {
+      "id": "90380001",
+      "name": "日向雏田",
+      "outfit": "忍者之路",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90380001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90380001/headshot.webp"
+    },
+    {
+      "id": "90379001",
+      "name": "日向宁次",
+      "outfit": "咏春宗师",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90379001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90379001/headshot.webp"
+    },
+    {
+      "id": "90307001",
+      "name": "香燐",
+      "outfit": "忍界大战",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90307001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90307001/headshot.webp"
+    },
+    {
+      "id": "90324001",
+      "name": "波风水门",
+      "outfit": "青年",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90324001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90324001/headshot.webp"
+    },
+    {
+      "id": "90377001",
+      "name": "静音",
+      "outfit": "元气夏日",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90377001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90377001/headshot.webp"
+    },
+    {
+      "id": "90378001",
+      "name": "旗木卡卡西",
+      "outfit": "元气夏日",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90378001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90378001/headshot.webp"
+    },
+    {
+      "id": "99008001",
+      "name": "山中井阵",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/99008001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99008001/headshot.webp"
+    },
+    {
+      "id": "90102001",
+      "name": "千手柱间",
+      "outfit": "秽土转生",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90102001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90102001/headshot.webp"
+    },
+    {
+      "id": "90375001",
+      "name": "干柿鬼鲛",
+      "outfit": "狂野鲛鲨",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90375001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90375001/headshot.webp"
+    },
+    {
+      "id": "90333001",
+      "name": "猿飞日斩",
+      "outfit": "三忍之师",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90333001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90333001/headshot.webp"
+    },
+    {
+      "id": "90336001",
+      "name": "矢仓",
+      "outfit": "新佩恩六道",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90336001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90336001/headshot.webp"
+    },
+    {
+      "id": "90334001",
+      "name": "千手扉间",
+      "outfit": "漂泊武士",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90334001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90334001/headshot.webp"
+    },
+    {
+      "id": "90256001",
+      "name": "罗砂",
+      "outfit": "四代目风影",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/90256001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90256001/headshot.webp"
+    },
+    {
+      "id": "90350001",
+      "name": "春野樱",
+      "outfit": "忍者少女",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90350001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90350001/headshot.webp"
+    },
+    {
+      "id": "90181001",
+      "name": "奇拉比",
+      "outfit": "忍界大战",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90181001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90181001/headshot.webp"
+    },
+    {
+      "id": "90301001",
+      "name": "纲手",
+      "outfit": "少女",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90301001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90301001/headshot.webp"
+    },
+    {
+      "id": "90332001",
+      "name": "摩托伊",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90332001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90332001/headshot.webp"
+    },
+    {
+      "id": "99007001",
+      "name": "伊势乌冬",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/99007001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99007001/headshot.webp"
+    },
+    {
+      "id": "90331001",
+      "name": "宇智波止水",
+      "outfit": "新春限定",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90331001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90331001/headshot.webp"
+    },
+    {
+      "id": "90329001",
+      "name": "秋道丁次",
+      "outfit": "新春限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90329001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90329001/headshot.webp"
+    },
+    {
+      "id": "90330001",
+      "name": "佐井",
+      "outfit": "新春限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90330001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90330001/headshot.webp"
+    },
+    {
+      "id": "90084001",
+      "name": "宇智波鼬",
+      "outfit": "秽土转生",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90084001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90084001/headshot.webp"
+    },
+    {
+      "id": "99006001",
+      "name": "伊豆野山葵",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/99006001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99006001/headshot.webp"
+    },
+    {
+      "id": "90356001",
+      "name": "漩涡鸣人",
+      "outfit": "赛事限定",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90356001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90356001/headshot.webp"
+    },
+    {
+      "id": "90222001",
+      "name": "漩涡玖辛奈",
+      "outfit": "冬日限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90222001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90222001/headshot.webp"
+    },
+    {
+      "id": "90239001",
+      "name": "天天",
+      "outfit": "忍界大战",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90239001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90239001/headshot.webp"
+    },
+    {
+      "id": "90335001",
+      "name": "二位由木人",
+      "outfit": "新佩恩六道",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90335001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90335001/headshot.webp"
+    },
+    {
+      "id": "90210001",
+      "name": "自来也",
+      "outfit": "舞之豪杰",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/90210001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90210001/headshot.webp"
+    },
+    {
+      "id": "90211001",
+      "name": "自来也",
+      "outfit": "蜀面豪杰",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/90211001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90211001/headshot.webp"
+    },
+    {
+      "id": "99177001",
+      "name": "黑土",
+      "outfit": "四代目土影",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/99177001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99177001/headshot.webp"
+    },
+    {
+      "id": "90187001",
+      "name": "赤土",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90187001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90187001/headshot.webp"
+    },
+    {
+      "id": "90361001",
+      "name": "飞段",
+      "outfit": "恶灵之影",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90361001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90361001/headshot.webp"
+    },
+    {
+      "id": "90302001",
+      "name": "大蛇丸",
+      "outfit": "少年",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90302001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90302001/headshot.webp"
+    },
+    {
+      "id": "90321001",
+      "name": "佩恩·天道",
+      "outfit": "超",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/90321001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90321001/headshot.webp"
+    },
+    {
+      "id": "99094001",
+      "name": "猿飞未来",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/99094001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99094001/headshot.webp"
+    },
+    {
+      "id": "90270001",
+      "name": "药师兜",
+      "outfit": "仙人模式",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90270001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90270001/headshot.webp"
+    },
+    {
+      "id": "90198001",
+      "name": "多由也",
+      "outfit": "秽土转生",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90198001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90198001/headshot.webp"
+    },
+    {
+      "id": "90358001",
+      "name": "猿飞阿斯玛",
+      "outfit": "七夕限定",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90358001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90358001/headshot.webp"
+    },
+    {
+      "id": "90359001",
+      "name": "夕日红",
+      "outfit": "七夕限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90359001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90359001/headshot.webp"
+    },
+    {
+      "id": "90360001",
+      "name": "李洛克",
+      "outfit": "木叶飞人",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90360001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90360001/headshot.webp"
+    },
+    {
+      "id": "90351001",
+      "name": "日向雏田",
+      "outfit": "忍者少女",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90351001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90351001/headshot.webp"
+    },
+    {
+      "id": "90097001",
+      "name": "宇智波佐助",
+      "outfit": "须佐能乎",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90097001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90097001/headshot.webp"
+    },
+    {
+      "id": "90159001",
+      "name": "西瓜山河豚鬼",
+      "outfit": "忍刀七人众",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90159001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90159001/headshot.webp"
+    },
+    {
+      "id": "90357001",
+      "name": "野原琳",
+      "outfit": "元气少女",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90357001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90357001/headshot.webp"
+    },
+    {
+      "id": "90194001",
+      "name": "加藤断",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90194001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90194001/headshot.webp"
+    },
+    {
+      "id": "90300001",
+      "name": "长门",
+      "outfit": "少年",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90300001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90300001/headshot.webp"
+    },
+    {
+      "id": "90106001",
+      "name": "宇智波斑",
+      "outfit": "秽土转生",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90106001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90106001/headshot.webp"
+    },
+    {
+      "id": "90282001",
+      "name": "大和",
+      "outfit": "木叶工匠",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90282001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90282001/headshot.webp"
+    },
+    {
+      "id": "99005001",
+      "name": "结乃岩部",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/99005001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99005001/headshot.webp"
+    },
+    {
+      "id": "90323001",
+      "name": "迈特凯",
+      "outfit": "忍界大战",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90323001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90323001/headshot.webp"
+    },
+    {
+      "id": "90255001",
+      "name": "艾",
+      "outfit": "三代目雷影",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/90255001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90255001/headshot.webp"
+    },
+    {
+      "id": "99004001",
+      "name": "风祭萌黄",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/99004001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99004001/headshot.webp"
+    },
+    {
+      "id": "90251001",
+      "name": "桃地再不斩",
+      "outfit": "漂泊武士",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90251001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90251001/headshot.webp"
+    },
+    {
+      "id": "90248001",
+      "name": "迪达拉",
+      "outfit": "秽土转生",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90248001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90248001/headshot.webp"
+    },
+    {
+      "id": "99002001",
+      "name": "宇智波佐良娜",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/99002001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99002001/headshot.webp"
+    },
+    {
+      "id": "90278001",
+      "name": "油女取根",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90278001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90278001/headshot.webp"
+    },
+    {
+      "id": "90355001",
+      "name": "小南",
+      "outfit": "新春限定",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90355001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90355001/headshot.webp"
+    },
+    {
+      "id": "90354001",
+      "name": "日向宁次",
+      "outfit": "新春限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90354001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90354001/headshot.webp"
+    },
+    {
+      "id": "90353001",
+      "name": "奈良鹿丸",
+      "outfit": "新春限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90353001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90353001/headshot.webp"
+    },
+    {
+      "id": "90288001",
+      "name": "蝎",
+      "outfit": "晓创生",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90288001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90288001/headshot.webp"
+    },
+    {
+      "id": "90081001",
+      "name": "宇智波斑",
+      "outfit": "白面具",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90081001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90081001/headshot.webp"
+    },
+    {
+      "id": "90148001",
+      "name": "并足雷同",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90148001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90148001/headshot.webp"
+    },
+    {
+      "id": "90352001",
+      "name": "春野樱",
+      "outfit": "冬日限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90352001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90352001/headshot.webp"
+    },
+    {
+      "id": "90243001",
+      "name": "旗木卡卡西",
+      "outfit": "忍界大战",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90243001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90243001/headshot.webp"
+    },
+    {
+      "id": "90180001",
+      "name": "狩",
+      "outfit": "秽土转生",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90180001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90180001/headshot.webp"
+    },
+    {
+      "id": "90110001",
+      "name": "宇智波带土",
+      "outfit": "暴怒",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90110001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90110001/headshot.webp"
+    },
+    {
+      "id": "90349001",
+      "name": "天天",
+      "outfit": "忍者少女",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90349001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90349001/headshot.webp"
+    },
+    {
+      "id": "99009001",
+      "name": "猿飞木叶丸",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/99009001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99009001/headshot.webp"
+    },
+    {
+      "id": "90193001",
+      "name": "半藏",
+      "outfit": "秽土转生",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/90193001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90193001/headshot.webp"
+    },
+    {
+      "id": "90284001",
+      "name": "佐井",
+      "outfit": "中秋限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90284001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90284001/headshot.webp"
+    },
+    {
+      "id": "90201001",
+      "name": "左近右近",
+      "outfit": "秽土转生",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90201001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90201001/headshot.webp"
+    },
+    {
+      "id": "99003001",
+      "name": "巳月",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/99003001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99003001/headshot.webp"
+    },
+    {
+      "id": "90283001",
+      "name": "山中井野",
+      "outfit": "忍者少女",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90283001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90283001/headshot.webp"
+    },
+    {
+      "id": "90183001",
+      "name": "千手扉间",
+      "outfit": "秽土转生",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90183001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90183001/headshot.webp"
+    },
+    {
+      "id": "90090001",
+      "name": "枫",
+      "outfit": "七尾人柱力",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90090001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90090001/headshot.webp"
+    },
+    {
+      "id": "90310001",
+      "name": "卯月夕颜",
+      "outfit": "七夕限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90310001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90310001/headshot.webp"
+    },
+    {
+      "id": "90309001",
+      "name": "月光疾风",
+      "outfit": "七夕限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90309001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90309001/headshot.webp"
+    },
+    {
+      "id": "90252001",
+      "name": "白",
+      "outfit": "漂泊武士",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90252001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90252001/headshot.webp"
+    },
+    {
+      "id": "90286001",
+      "name": "照美冥",
+      "outfit": "夏日泳装",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90286001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90286001/headshot.webp"
+    },
+    {
+      "id": "90099001",
+      "name": "漩涡鸣人",
+      "outfit": "九尾查克拉",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90099001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90099001/headshot.webp"
+    },
+    {
+      "id": "90290001",
+      "name": "角都",
+      "outfit": "晓创生",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90290001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90290001/headshot.webp"
+    },
+    {
+      "id": "90298001",
+      "name": "奇拉比",
+      "outfit": "少年",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90298001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90298001/headshot.webp"
+    },
+    {
+      "id": "90254001",
+      "name": "千代",
+      "outfit": "近松十人卫",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90254001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90254001/headshot.webp"
+    },
+    {
+      "id": "90295001",
+      "name": "静香",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90295001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90295001/headshot.webp"
+    },
+    {
+      "id": "99001001",
+      "name": "漩涡博人",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/99001001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/99001001/headshot.webp"
+    },
+    {
+      "id": "90083001",
+      "name": "纲手",
+      "outfit": "百豪",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90083001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90083001/headshot.webp"
+    },
+    {
+      "id": "90161001",
+      "name": "林檎雨由利",
+      "outfit": "忍刀七人众",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90161001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90161001/headshot.webp"
+    },
+    {
+      "id": "90185001",
+      "name": "黄土",
+      "outfit": "忍界大战",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90185001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90185001/headshot.webp"
+    },
+    {
+      "id": "90104001",
+      "name": "无",
+      "outfit": "二代目土影",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/90104001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90104001/headshot.webp"
+    },
+    {
+      "id": "90218001",
+      "name": "香燐",
+      "outfit": "鹰",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90218001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90218001/headshot.webp"
+    },
+    {
+      "id": "90082001",
+      "name": "药师兜",
+      "outfit": "半蛇斗篷",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90082001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90082001/headshot.webp"
+    },
+    {
+      "id": "90296001",
+      "name": "漩涡玖辛奈",
+      "outfit": "少女",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90296001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90296001/headshot.webp"
+    },
+    {
+      "id": "90235001",
+      "name": "犬塚牙",
+      "outfit": "忍界大战",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90235001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90235001/headshot.webp"
+    },
+    {
+      "id": "90281001",
+      "name": "日向雏田",
+      "outfit": "新春限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90281001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90281001/headshot.webp"
+    },
+    {
+      "id": "90280001",
+      "name": "油女志乃",
+      "outfit": "新春限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90280001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90280001/headshot.webp"
+    },
+    {
+      "id": "90147001",
+      "name": "山城青叶",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90147001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90147001/headshot.webp"
+    },
+    {
+      "id": "90279001",
+      "name": "宇智波鼬",
+      "outfit": "新春限定",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90279001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90279001/headshot.webp"
+    },
+    {
+      "id": "90101001",
+      "name": "波风水门",
+      "outfit": "秽土转生",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90101001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90101001/headshot.webp"
+    },
+    {
+      "id": "90197001",
+      "name": "地陆",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90197001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90197001/headshot.webp"
+    },
+    {
+      "id": "90276001",
+      "name": "黑土",
+      "outfit": "冬日限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90276001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90276001/headshot.webp"
+    },
+    {
+      "id": "90274001",
+      "name": "宇智波佐助",
+      "outfit": "疾风传咒印",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90274001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90274001/headshot.webp"
+    },
+    {
+      "id": "90275001",
+      "name": "萨姆伊",
+      "outfit": "忍界大战",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90275001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90275001/headshot.webp"
+    },
+    {
+      "id": "90240001",
+      "name": "我爱罗",
+      "outfit": "忍界大战",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90240001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90240001/headshot.webp"
+    },
+    {
+      "id": "90268001",
+      "name": "日向花火",
+      "outfit": "和服",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90268001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90268001/headshot.webp"
+    },
+    {
+      "id": "90200001",
+      "name": "鬼童丸",
+      "outfit": "秽土转生",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90200001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90200001/headshot.webp"
+    },
+    {
+      "id": "90182001",
+      "name": "金角·银角",
+      "outfit": "秽土转生",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/90182001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90182001/headshot.webp"
+    },
+    {
+      "id": "90089001",
+      "name": "羽高",
+      "outfit": "六尾人柱力",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90089001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90089001/headshot.webp"
+    },
+    {
+      "id": "90207001",
+      "name": "宇智波止水",
+      "outfit": "忍者新秀",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90207001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90207001/headshot.webp"
+    },
+    {
+      "id": "90271001",
+      "name": "天天",
+      "outfit": "中华面点师",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90271001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90271001/headshot.webp"
+    },
+    {
+      "id": "90272001",
+      "name": "猿飞日斩",
+      "outfit": "秽土转生",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90272001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90272001/headshot.webp"
+    },
+    {
+      "id": "90265001",
+      "name": "小南",
+      "outfit": "夏日泳装",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90265001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90265001/headshot.webp"
+    },
+    {
+      "id": "90233001",
+      "name": "秋道丁次",
+      "outfit": "忍界大战",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90233001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90233001/headshot.webp"
+    },
+    {
+      "id": "90189001",
+      "name": "麻布伊",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90189001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90189001/headshot.webp"
+    },
+    {
+      "id": "90241001",
+      "name": "手鞠",
+      "outfit": "忍界大战",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90241001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90241001/headshot.webp"
+    },
+    {
+      "id": "90264001",
+      "name": "李洛克",
+      "outfit": "夏日泳装",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90264001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90264001/headshot.webp"
+    },
+    {
+      "id": "90191001",
+      "name": "大蛇丸",
+      "outfit": "晓",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90191001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90191001/headshot.webp"
+    },
+    {
+      "id": "90246001",
+      "name": "猿飞阿斯玛",
+      "outfit": "秽土转生",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90246001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90246001/headshot.webp"
+    },
+    {
+      "id": "90267001",
+      "name": "自来也",
+      "outfit": "少年",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90267001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90267001/headshot.webp"
+    },
+    {
+      "id": "90219001",
+      "name": "重吾",
+      "outfit": "鹰",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90219001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90219001/headshot.webp"
+    },
+    {
+      "id": "90098001",
+      "name": "长门",
+      "outfit": "秽土转生",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90098001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90098001/headshot.webp"
+    },
+    {
+      "id": "90266001",
+      "name": "野原琳",
+      "outfit": "特别护理",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90266001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90266001/headshot.webp"
+    },
+    {
+      "id": "90199001",
+      "name": "次郎坊",
+      "outfit": "秽土转生",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90199001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90199001/headshot.webp"
+    },
+    {
+      "id": "90103001",
+      "name": "鬼灯幻月",
+      "outfit": "二代目水影",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/90103001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90103001/headshot.webp"
+    },
+    {
+      "id": "90166001",
+      "name": "干柿鬼鲛",
+      "outfit": "鲛肌融合",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90166001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90166001/headshot.webp"
+    },
+    {
+      "id": "90232001",
+      "name": "山中井野",
+      "outfit": "忍界大战",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90232001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90232001/headshot.webp"
+    },
+    {
+      "id": "90236001",
+      "name": "油女志乃",
+      "outfit": "忍界大战",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90236001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90236001/headshot.webp"
+    },
+    {
+      "id": "90062001",
+      "name": "大野木",
+      "outfit": "三代目土影",
+      "rank": "S",
+      "rare": true,
+      "avatar": "/img/ninjas/90062001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90062001/headshot.webp"
+    },
+    {
+      "id": "90230001",
+      "name": "春野樱",
+      "outfit": "百豪",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90230001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90230001/headshot.webp"
+    },
+    {
+      "id": "90157001",
+      "name": "无梨甚八",
+      "outfit": "忍刀七人众",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90157001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90157001/headshot.webp"
+    },
+    {
+      "id": "90263001",
+      "name": "波风水门",
+      "outfit": "新春限定",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90263001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90263001/headshot.webp"
+    },
+    {
+      "id": "90146001",
+      "name": "不知火玄间",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90146001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90146001/headshot.webp"
+    },
+    {
+      "id": "90261001",
+      "name": "静音",
+      "outfit": "新春限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90261001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90261001/headshot.webp"
+    },
+    {
+      "id": "90262001",
+      "name": "漩涡玖辛奈",
+      "outfit": "新春限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90262001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90262001/headshot.webp"
+    },
+    {
+      "id": "90100001",
+      "name": "宇智波斑",
+      "outfit": "",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90100001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90100001/headshot.webp"
+    },
+    {
+      "id": "90088001",
+      "name": "汉",
+      "outfit": "五尾人柱力",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90088001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90088001/headshot.webp"
+    },
+    {
+      "id": "90228001",
+      "name": "香燐",
+      "outfit": "冬日限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90228001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90228001/headshot.webp"
+    },
+    {
+      "id": "90092001",
+      "name": "三船",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90092001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90092001/headshot.webp"
+    },
+    {
+      "id": "90079001",
+      "name": "长十郎",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90079001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90079001/headshot.webp"
+    },
+    {
+      "id": "90061001",
+      "name": "照美冥",
+      "outfit": "五代目水影",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90061001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90061001/headshot.webp"
+    },
+    {
+      "id": "90080001",
+      "name": "青",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90080001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90080001/headshot.webp"
+    },
+    {
+      "id": "90155001",
+      "name": "栗霰串丸",
+      "outfit": "忍刀七人众",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90155001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90155001/headshot.webp"
+    },
+    {
+      "id": "90227001",
+      "name": "君麻吕",
+      "outfit": "恶灵之影",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90227001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90227001/headshot.webp"
+    },
+    {
+      "id": "90242001",
+      "name": "勘九郎",
+      "outfit": "忍界大战",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90242001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90242001/headshot.webp"
+    },
+    {
+      "id": "90179001",
+      "name": "帕库拉",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90179001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90179001/headshot.webp"
+    },
+    {
+      "id": "90206001",
+      "name": "宇智波鼬",
+      "outfit": "忍者新秀",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90206001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90206001/headshot.webp"
+    },
+    {
+      "id": "90223001",
+      "name": "日向宁次",
+      "outfit": "中秋限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90223001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90223001/headshot.webp"
+    },
+    {
+      "id": "90024001",
+      "name": "千手柱间",
+      "outfit": "",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90024001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90024001/headshot.webp"
+    },
+    {
+      "id": "90229001",
+      "name": "佐井",
+      "outfit": "忍界大战",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90229001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90229001/headshot.webp"
+    },
+    {
+      "id": "90225001",
+      "name": "纲手",
+      "outfit": "夏日泳装",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90225001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90225001/headshot.webp"
+    },
+    {
+      "id": "90220001",
+      "name": "猿飞日斩",
+      "outfit": "火影继承人",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90220001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90220001/headshot.webp"
+    },
+    {
+      "id": "90144001",
+      "name": "神月出云",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90144001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90144001/headshot.webp"
+    },
+    {
+      "id": "90177001",
+      "name": "黑土",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90177001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90177001/headshot.webp"
+    },
+    {
+      "id": "90059001",
+      "name": "宇智波佐助",
+      "outfit": "万花筒写轮眼",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90059001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90059001/headshot.webp"
+    },
+    {
+      "id": "90224001",
+      "name": "萨姆伊",
+      "outfit": "夏日泳装",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90224001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90224001/headshot.webp"
+    },
+    {
+      "id": "90217001",
+      "name": "鬼灯水月",
+      "outfit": "鹰",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90217001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90217001/headshot.webp"
+    },
+    {
+      "id": "90063001",
+      "name": "志村团藏",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90063001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90063001/headshot.webp"
+    },
+    {
+      "id": "90173001",
+      "name": "小南",
+      "outfit": "青蛙小队",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90173001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90173001/headshot.webp"
+    },
+    {
+      "id": "90226001",
+      "name": "我爱罗",
+      "outfit": "凭依体",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90226001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90226001/headshot.webp"
+    },
+    {
+      "id": "90184001",
+      "name": "希",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90184001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90184001/headshot.webp"
+    },
+    {
+      "id": "90060001",
+      "name": "艾",
+      "outfit": "四代目雷影",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90060001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90060001/headshot.webp"
+    },
+    {
+      "id": "90190001",
+      "name": "红莲",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90190001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90190001/headshot.webp"
+    },
+    {
+      "id": "90091001",
+      "name": "达鲁伊",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90091001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90091001/headshot.webp"
+    },
+    {
+      "id": "90188001",
+      "name": "卡鲁伊",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90188001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90188001/headshot.webp"
+    },
+    {
+      "id": "90149001",
+      "name": "佩恩",
+      "outfit": "修罗道",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90149001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90149001/headshot.webp"
+    },
+    {
+      "id": "90143001",
+      "name": "森乃伊比喜",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90143001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90143001/headshot.webp"
+    },
+    {
+      "id": "90056001",
+      "name": "奇拉比",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90056001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90056001/headshot.webp"
+    },
+    {
+      "id": "90205001",
+      "name": "山中井野",
+      "outfit": "新春限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90205001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90205001/headshot.webp"
+    },
+    {
+      "id": "90203001",
+      "name": "旗木卡卡西",
+      "outfit": "新春限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90203001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90203001/headshot.webp"
+    },
+    {
+      "id": "90204001",
+      "name": "犬塚牙",
+      "outfit": "新春限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90204001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90204001/headshot.webp"
+    },
+    {
+      "id": "90162001",
+      "name": "奥摩伊",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90162001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90162001/headshot.webp"
+    },
+    {
+      "id": "90066001",
+      "name": "水木",
+      "outfit": "咒印",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90066001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90066001/headshot.webp"
+    },
+    {
+      "id": "90154001",
+      "name": "佩恩",
+      "outfit": "畜生道",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90154001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90154001/headshot.webp"
+    },
+    {
+      "id": "90025001",
+      "name": "千手扉间",
+      "outfit": "",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90025001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90025001/headshot.webp"
+    },
+    {
+      "id": "90087001",
+      "name": "老紫",
+      "outfit": "四尾人柱力",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90087001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90087001/headshot.webp"
+    },
+    {
+      "id": "90202001",
+      "name": "天天",
+      "outfit": "冬日限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90202001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90202001/headshot.webp"
+    },
+    {
+      "id": "90052001",
+      "name": "自来也",
+      "outfit": "仙人模式",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90052001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90052001/headshot.webp"
+    },
+    {
+      "id": "90124001",
+      "name": "绝",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90124001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90124001/headshot.webp"
+    },
+    {
+      "id": "90176001",
+      "name": "夕日红",
+      "outfit": "和服",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90176001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90176001/headshot.webp"
+    },
+    {
+      "id": "90140001",
+      "name": "托斯·砧",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90140001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90140001/headshot.webp"
+    },
+    {
+      "id": "90058001",
+      "name": "漩涡鸣人",
+      "outfit": "仙人模式",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90058001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90058001/headshot.webp"
+    },
+    {
+      "id": "90156001",
+      "name": "通草野饵人",
+      "outfit": "忍刀七人众",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90156001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90156001/headshot.webp"
+    },
+    {
+      "id": "90221001",
+      "name": "药师兜",
+      "outfit": "恶灵之影",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90221001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90221001/headshot.webp"
+    },
+    {
+      "id": "90111001",
+      "name": "漩涡鸣人",
+      "outfit": "第四尾",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90111001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90111001/headshot.webp"
+    },
+    {
+      "id": "90171001",
+      "name": "大蛇丸",
+      "outfit": "木叶三忍",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90171001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90171001/headshot.webp"
+    },
+    {
+      "id": "90141001",
+      "name": "金·槌",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90141001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90141001/headshot.webp"
+    },
+    {
+      "id": "90174001",
+      "name": "神秘面具男",
+      "outfit": "",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90174001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90174001/headshot.webp"
+    },
+    {
+      "id": "90142001",
+      "name": "惠比寿",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90142001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90142001/headshot.webp"
+    },
+    {
+      "id": "90086001",
+      "name": "矢仓",
+      "outfit": "三尾人柱力",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90086001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90086001/headshot.webp"
+    },
+    {
+      "id": "90145001",
+      "name": "钢子铁",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90145001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90145001/headshot.webp"
+    },
+    {
+      "id": "90095001",
+      "name": "旗木卡卡西",
+      "outfit": "万花筒写轮眼",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90095001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90095001/headshot.webp"
+    },
+    {
+      "id": "90168001",
+      "name": "日向雏田",
+      "outfit": "元气夏日",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90168001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90168001/headshot.webp"
+    },
+    {
+      "id": "90163001",
+      "name": "纲手",
+      "outfit": "木叶三忍",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90163001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90163001/headshot.webp"
+    },
+    {
+      "id": "90120001",
+      "name": "卯月夕颜",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90120001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90120001/headshot.webp"
+    },
+    {
+      "id": "90139001",
+      "name": "萨克·镫",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90139001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90139001/headshot.webp"
+    },
+    {
+      "id": "90169001",
+      "name": "李洛克",
+      "outfit": "醉拳",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90169001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90169001/headshot.webp"
+    },
+    {
+      "id": "90132001",
+      "name": "野原琳",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90132001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90132001/headshot.webp"
+    },
+    {
+      "id": "90085001",
+      "name": "二位由木人",
+      "outfit": "二尾人柱力",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90085001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90085001/headshot.webp"
+    },
+    {
+      "id": "90117001",
+      "name": "木叶丸",
+      "outfit": "疾风传",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90117001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90117001/headshot.webp"
+    },
+    {
+      "id": "90172001",
+      "name": "春野樱",
+      "outfit": "忍者新秀",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90172001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90172001/headshot.webp"
+    },
+    {
+      "id": "90164001",
+      "name": "自来也",
+      "outfit": "木叶三忍",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90164001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90164001/headshot.webp"
+    },
+    {
+      "id": "90054001",
+      "name": "宇智波鼬",
+      "outfit": "须佐能乎",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90054001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90054001/headshot.webp"
+    },
+    {
+      "id": "90040001",
+      "name": "蝎",
+      "outfit": "百机操演",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90040001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90040001/headshot.webp"
+    },
+    {
+      "id": "90129001",
+      "name": "飞段",
+      "outfit": "死司凭血",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90129001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90129001/headshot.webp"
+    },
+    {
+      "id": "90170001",
+      "name": "大和",
+      "outfit": "暗部",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90170001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90170001/headshot.webp"
+    },
+    {
+      "id": "90094001",
+      "name": "宇智波止水",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90094001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90094001/headshot.webp"
+    },
+    {
+      "id": "90115001",
+      "name": "犬塚牙",
+      "outfit": "疾风传",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90115001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90115001/headshot.webp"
+    },
+    {
+      "id": "90175001",
+      "name": "御手洗红豆",
+      "outfit": "夏日泳装",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90175001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90175001/headshot.webp"
+    },
+    {
+      "id": "90134001",
+      "name": "漩涡鸣人",
+      "outfit": "新春限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90134001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90134001/headshot.webp"
+    },
+    {
+      "id": "90072001",
+      "name": "月光疾风",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90072001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90072001/headshot.webp"
+    },
+    {
+      "id": "90049001",
+      "name": "鬼灯水月",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90049001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90049001/headshot.webp"
+    },
+    {
+      "id": "90055001",
+      "name": "佩恩",
+      "outfit": "天道",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90055001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90055001/headshot.webp"
+    },
+    {
+      "id": "90138001",
+      "name": "漩涡鸣人",
+      "outfit": "忍者学员",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90138001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90138001/headshot.webp"
+    },
+    {
+      "id": "90026001",
+      "name": "猿飞日斩",
+      "outfit": "",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90026001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90026001/headshot.webp"
+    },
+    {
+      "id": "90041001",
+      "name": "千代",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90041001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90041001/headshot.webp"
+    },
+    {
+      "id": "90116001",
+      "name": "油女志乃",
+      "outfit": "疾风传",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90116001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90116001/headshot.webp"
+    },
+    {
+      "id": "90130001",
+      "name": "角都",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90130001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90130001/headshot.webp"
+    },
+    {
+      "id": "90048001",
+      "name": "香燐",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90048001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90048001/headshot.webp"
+    },
+    {
+      "id": "90125001",
+      "name": "宇智波鼬",
+      "outfit": "暗部",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90125001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90125001/headshot.webp"
+    },
+    {
+      "id": "90112001",
+      "name": "秋道丁次",
+      "outfit": "疾风传",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90112001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90112001/headshot.webp"
+    },
+    {
+      "id": "90135001",
+      "name": "宇智波佐助",
+      "outfit": "新春限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90135001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90135001/headshot.webp"
+    },
+    {
+      "id": "90136001",
+      "name": "春野樱",
+      "outfit": "新春限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90136001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90136001/headshot.webp"
+    },
+    {
+      "id": "90051001",
+      "name": "日向雏田",
+      "outfit": "疾风传",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90051001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90051001/headshot.webp"
+    },
+    {
+      "id": "90133001",
+      "name": "日向雏田",
+      "outfit": "冬日限定",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90133001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90133001/headshot.webp"
+    },
+    {
+      "id": "90131001",
+      "name": "日向花火",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90131001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90131001/headshot.webp"
+    },
+    {
+      "id": "90137001",
+      "name": "手鞠",
+      "outfit": "镰多利",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90137001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90137001/headshot.webp"
+    },
+    {
+      "id": "90077001",
+      "name": "手鞠",
+      "outfit": "疾风传",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90077001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90077001/headshot.webp"
+    },
+    {
+      "id": "90070001",
+      "name": "左近右近",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90070001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90070001/headshot.webp"
+    },
+    {
+      "id": "90128001",
+      "name": "山中井野",
+      "outfit": "夏日泳装",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90128001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90128001/headshot.webp"
+    },
+    {
+      "id": "90126001",
+      "name": "旗木卡卡西",
+      "outfit": "暗部",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90126001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90126001/headshot.webp"
+    },
+    {
+      "id": "90067001",
+      "name": "鬼童丸",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90067001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90067001/headshot.webp"
+    },
+    {
+      "id": "90127001",
+      "name": "春野樱",
+      "outfit": "夏日泳装",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90127001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90127001/headshot.webp"
+    },
+    {
+      "id": "90038001",
+      "name": "迪达拉",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90038001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90038001/headshot.webp"
+    },
+    {
+      "id": "90109001",
+      "name": "李洛克",
+      "outfit": "疾风传",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90109001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90109001/headshot.webp"
+    },
+    {
+      "id": "90107001",
+      "name": "日向宁次",
+      "outfit": "疾风传",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90107001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90107001/headshot.webp"
+    },
+    {
+      "id": "90069001",
+      "name": "次郎坊",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90069001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90069001/headshot.webp"
+    },
+    {
+      "id": "90105001",
+      "name": "海野伊鲁卡",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90105001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90105001/headshot.webp"
+    },
+    {
+      "id": "90043001",
+      "name": "大和",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90043001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90043001/headshot.webp"
+    },
+    {
+      "id": "90042001",
+      "name": "佐井",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90042001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90042001/headshot.webp"
+    },
+    {
+      "id": "90035001",
+      "name": "漩涡鸣人",
+      "outfit": "疾风传",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90035001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90035001/headshot.webp"
+    },
+    {
+      "id": "90123001",
+      "name": "宇智波佐助",
+      "outfit": "写轮眼",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90123001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90123001/headshot.webp"
+    },
+    {
+      "id": "90076001",
+      "name": "漩涡玖辛奈",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90076001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90076001/headshot.webp"
+    },
+    {
+      "id": "90068001",
+      "name": "多由也",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90068001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90068001/headshot.webp"
+    },
+    {
+      "id": "90045001",
+      "name": "角都",
+      "outfit": "地怨虞",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90045001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90045001/headshot.webp"
+    },
+    {
+      "id": "90053001",
+      "name": "阿飞",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90053001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90053001/headshot.webp"
+    },
+    {
+      "id": "90044001",
+      "name": "飞段",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90044001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90044001/headshot.webp"
+    },
+    {
+      "id": "90050001",
+      "name": "重吾",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90050001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90050001/headshot.webp"
+    },
+    {
+      "id": "90022001",
+      "name": "宇智波鼬",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90022001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90022001/headshot.webp"
+    },
+    {
+      "id": "90122001",
+      "name": "李洛克",
+      "outfit": "杜门",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90122001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90122001/headshot.webp"
+    },
+    {
+      "id": "90071001",
+      "name": "静音",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90071001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90071001/headshot.webp"
+    },
+    {
+      "id": "90074001",
+      "name": "旗木卡卡西",
+      "outfit": "少年",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90074001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90074001/headshot.webp"
+    },
+    {
+      "id": "90121001",
+      "name": "天天",
+      "outfit": "新春风旗袍",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90121001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90121001/headshot.webp"
+    },
+    {
+      "id": "90037001",
+      "name": "春野樱",
+      "outfit": "疾风传",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90037001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90037001/headshot.webp"
+    },
+    {
+      "id": "90113001",
+      "name": "山中井野",
+      "outfit": "疾风传",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90113001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90113001/headshot.webp"
+    },
+    {
+      "id": "90108001",
+      "name": "天天",
+      "outfit": "疾风传",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90108001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90108001/headshot.webp"
+    },
+    {
+      "id": "90065001",
+      "name": "宇智波带土",
+      "outfit": "少年",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90065001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90065001/headshot.webp"
+    },
+    {
+      "id": "90078001",
+      "name": "勘九郎",
+      "outfit": "疾风传",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90078001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90078001/headshot.webp"
+    },
+    {
+      "id": "90001001",
+      "name": "漩涡鸣人",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90001001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90001001/headshot.webp"
+    },
+    {
+      "id": "90027001",
+      "name": "漩涡鸣人",
+      "outfit": "第一尾",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90027001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90027001/headshot.webp"
+    },
+    {
+      "id": "90003001",
+      "name": "宇智波佐助",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90003001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90003001/headshot.webp"
+    },
+    {
+      "id": "90036001",
+      "name": "宇智波佐助",
+      "outfit": "疾风传",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90036001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90036001/headshot.webp"
+    },
+    {
+      "id": "90028001",
+      "name": "宇智波佐助",
+      "outfit": "咒印",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90028001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90028001/headshot.webp"
+    },
+    {
+      "id": "90002001",
+      "name": "春野樱",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90002001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90002001/headshot.webp"
+    },
+    {
+      "id": "90004001",
+      "name": "山中井野",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90004001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90004001/headshot.webp"
+    },
+    {
+      "id": "90007001",
+      "name": "奈良鹿丸",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90007001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90007001/headshot.webp"
+    },
+    {
+      "id": "90009001",
+      "name": "旗木卡卡西",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90009001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90009001/headshot.webp"
+    },
+    {
+      "id": "90013001",
+      "name": "迈特凯",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90013001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90013001/headshot.webp"
+    },
+    {
+      "id": "90014001",
+      "name": "秋道丁次",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90014001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90014001/headshot.webp"
+    },
+    {
+      "id": "90046001",
+      "name": "奈良鹿丸",
+      "outfit": "疾风传",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90046001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90046001/headshot.webp"
+    },
+    {
+      "id": "90096001",
+      "name": "迈特凯",
+      "outfit": "惊门",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90096001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90096001/headshot.webp"
+    },
+    {
+      "id": "90006001",
+      "name": "日向雏田",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90006001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90006001/headshot.webp"
+    },
+    {
+      "id": "90047001",
+      "name": "猿飞阿斯玛",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90047001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90047001/headshot.webp"
+    },
+    {
+      "id": "90016001",
+      "name": "犬塚牙",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90016001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90016001/headshot.webp"
+    },
+    {
+      "id": "90018001",
+      "name": "油女志乃",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90018001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90018001/headshot.webp"
+    },
+    {
+      "id": "90015001",
+      "name": "日向宁次",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90015001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90015001/headshot.webp"
+    },
+    {
+      "id": "90005001",
+      "name": "李洛克",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90005001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90005001/headshot.webp"
+    },
+    {
+      "id": "90017001",
+      "name": "天天",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90017001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90017001/headshot.webp"
+    },
+    {
+      "id": "90064001",
+      "name": "木叶丸军团",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90064001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90064001/headshot.webp"
+    },
+    {
+      "id": "90073001",
+      "name": "御手洗红豆",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90073001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90073001/headshot.webp"
+    },
+    {
+      "id": "90075001",
+      "name": "夕日红",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90075001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90075001/headshot.webp"
+    },
+    {
+      "id": "90019001",
+      "name": "手鞠",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90019001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90019001/headshot.webp"
+    },
+    {
+      "id": "90034001",
+      "name": "我爱罗",
+      "outfit": "疾风传",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90034001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90034001/headshot.webp"
+    },
+    {
+      "id": "90008001",
+      "name": "我爱罗",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90008001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90008001/headshot.webp"
+    },
+    {
+      "id": "90020001",
+      "name": "勘九郎",
+      "outfit": "",
+      "rank": "C",
+      "rare": false,
+      "avatar": "/img/ninjas/90020001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90020001/headshot.webp"
+    },
+    {
+      "id": "90032001",
+      "name": "桃地再不斩",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90032001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90032001/headshot.webp"
+    },
+    {
+      "id": "90033001",
+      "name": "白",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90033001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90033001/headshot.webp"
+    },
+    {
+      "id": "90010001",
+      "name": "自来也",
+      "outfit": "",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90010001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90010001/headshot.webp"
+    },
+    {
+      "id": "90021001",
+      "name": "大蛇丸",
+      "outfit": "",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90021001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90021001/headshot.webp"
+    },
+    {
+      "id": "90012001",
+      "name": "纲手",
+      "outfit": "",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90012001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90012001/headshot.webp"
+    },
+    {
+      "id": "90011001",
+      "name": "波风水门",
+      "outfit": "",
+      "rank": "S",
+      "rare": false,
+      "avatar": "/img/ninjas/90011001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90011001/headshot.webp"
+    },
+    {
+      "id": "90029001",
+      "name": "君麻吕",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90029001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90029001/headshot.webp"
+    },
+    {
+      "id": "90030001",
+      "name": "君麻吕",
+      "outfit": "咒印",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90030001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90030001/headshot.webp"
+    },
+    {
+      "id": "90031001",
+      "name": "药师兜",
+      "outfit": "",
+      "rank": "B",
+      "rare": false,
+      "avatar": "/img/ninjas/90031001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90031001/headshot.webp"
+    },
+    {
+      "id": "90057001",
+      "name": "小南",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90057001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90057001/headshot.webp"
+    },
+    {
+      "id": "90039001",
+      "name": "蝎",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90039001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90039001/headshot.webp"
+    },
+    {
+      "id": "90023001",
+      "name": "干柿鬼鲛",
+      "outfit": "",
+      "rank": "A",
+      "rare": false,
+      "avatar": "/img/ninjas/90023001.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/90023001/headshot.webp"
+    }
+  ]
+}

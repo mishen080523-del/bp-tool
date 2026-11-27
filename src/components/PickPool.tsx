@@ -1,0 +1,268 @@
+import { useEffect, useMemo, useState } from 'react';
+import type { CatalogKind, Rank } from '../types';
+import { SIDE_NAME } from '../types';
+import { useCatalogStore } from '../store/catalogStore';
+import { useBpStore, useBpView } from '../store/bpStore';
+import { EntityCard } from './EntityCard';
+
+const TABS: { kind: CatalogKind; label: string }[] = [
+  { kind: 'ninja', label: '忍者' },
+  { kind: 'scroll', label: '秘卷' },
+  { kind: 'summon', label: '通灵' },
+];
+
+/** 顶部轮次横幅：当前阶段 / 轮到哪一方 / 进度 */
+function TurnBanner() {
+  const view = useBpView();
+  const side = view.currentSide;
+  const sideColor =
+    side === 'blue' ? 'text-blue-400' : side === 'red' ? 'text-red-400' : 'text-ninja-gold';
+
+  const actionText = (() => {
+    if (!side) return 'BP 全部完成！可记录本局胜方';
+    switch (view.phase) {
+      case 'ban':
+        return `${SIDE_NAME[side]} 禁用第 ${view.step + 1}/${view.total} 个忍者`;
+      case 'pick':
+        return `${SIDE_NAME[side]} 选择第 ${view.step + 1}/${view.total} 个忍者`;
+      case 'scroll':
+        return `${SIDE_NAME[side]} 选择第 ${view.step + 1}/${view.total} 个秘卷`;
+      case 'summon':
+        return `${SIDE_NAME[side]} 选择第 ${view.step + 1}/${view.total} 个通灵`;
+      default:
+        return 'BP 全部完成！可记录本局胜方';
+    }
+  })();
+
+  return (
+    <div
+      className={`flex items-center justify-between gap-2 rounded-xl border px-4 py-2.5 ${
+        side
+          ? side === 'blue'
+            ? 'border-blue-500/60 bg-blue-950/40'
+            : 'border-red-500/60 bg-red-950/40'
+          : 'border-ninja-gold/60 bg-amber-950/30'
+      }`}
+    >
+      <span className="text-[11px] font-black tracking-widest text-ninja-gold">{view.phaseLabel}</span>
+      <span className={`text-sm font-black sm:text-base ${sideColor} ${side ? 'animate-pulse-glow' : ''}`}>
+        {actionText}
+      </span>
+      {/* 阶段进度点 */}
+      {!view.isDone && (
+        <span className="flex gap-1">
+          {Array.from({ length: view.total }, (_, i) => (
+            <span
+              key={i}
+              className={`h-2 w-2 rounded-full ${
+                i < view.step ? 'bg-ninja-gold' : i === view.step ? 'bg-ninja-gold animate-pulse-glow' : 'bg-slate-600'
+              }`}
+            />
+          ))}
+        </span>
+      )}
+    </div>
+  );
+}
+
+export function PickPool() {
+  const { ninjas, scrolls, summons, loaded, error } = useCatalogStore();
+  const view = useBpView();
+  const { ban, pick, selectScroll, selectSummon } = useBpStore();
+
+  // 阶段变化时 Tab 自动跟随当前阶段；阶段内可自由手动切换浏览
+  const [tab, setTab] = useState<CatalogKind>('ninja');
+  const phaseKind: CatalogKind = view.phase === 'scroll' ? 'scroll' : view.phase === 'summon' ? 'summon' : 'ninja';
+  useEffect(() => {
+    setTab(phaseKind);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [view.phase]);
+
+  const [search, setSearch] = useState('');
+  const [rankFilter, setRankFilter] = useState<Rank | 'all'>('all');
+
+  const clickableKind = view.isDone ? null : phaseKind;
+
+  /**
+   * 忍者列表：搜索 + 稀有度筛选。
+   * 每个形态是独立 BP 单位，全部平铺展示（不做任何按名字折叠）。
+   */
+  const filteredNinjas = useMemo(() => {
+    const q = search.trim();
+    return ninjas.filter((n) => {
+      if (rankFilter !== 'all' && n.rank !== rankFilter) return false;
+      if (q && !n.name.includes(q) && !n.outfit.includes(q)) return false;
+      return true;
+    });
+  }, [ninjas, search, rankFilter]);
+
+  const filteredScrolls = useMemo(() => {
+    const q = search.trim();
+    return q ? scrolls.filter((s) => s.name.includes(q)) : scrolls;
+  }, [scrolls, search]);
+
+  const filteredSummons = useMemo(() => {
+    const q = search.trim();
+    return q ? summons.filter((s) => s.name.includes(q)) : summons;
+  }, [summons, search]);
+
+  /** 单张卡片点击 → 按当前阶段分发动作 */
+  const handleClick = (kind: CatalogKind, id: string) => {
+    if (view.isDone || kind !== phaseKind) return;
+    if (kind === 'ninja') {
+      const n = ninjas.find((x) => x.id === id);
+      if (!n || view.usedNinjaIds.has(id)) return;
+      if (view.phase === 'ban') ban(n);
+      else if (view.phase === 'pick') pick(n);
+    } else if (kind === 'scroll') {
+      const s = scrolls.find((x) => x.id === id);
+      if (!s || view.usedScrollIds.has(id)) return;
+      selectScroll(s);
+    } else {
+      const s = summons.find((x) => x.id === id);
+      if (!s || view.usedSummonIds.has(id)) return;
+      selectSummon(s);
+    }
+  };
+
+  if (error) {
+    return (
+      <div className="flex flex-1 items-center justify-center text-sm text-red-400">
+        数据加载失败：{error}（请先运行 node scripts/scrape.js）
+      </div>
+    );
+  }
+  if (!loaded) {
+    return <div className="flex flex-1 items-center justify-center text-sm text-slate-400">数据加载中…</div>;
+  }
+
+  const usedLabelFor = (kind: CatalogKind): string => {
+    if (kind === 'ninja') return view.phase === 'ban' ? '已Ban' : view.phase === 'pick' ? '已选' : '已Ban';
+    return '已选';
+  };
+
+  return (
+    <section className="flex min-h-0 flex-1 flex-col gap-2 overflow-hidden rounded-xl border border-ninja-line bg-ninja-panel/60 p-2">
+      <TurnBanner />
+
+      {/* 控制条：Tab + 搜索 + 稀有度筛选 */}
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="flex overflow-hidden rounded-lg border border-ninja-line">
+          {TABS.map((t) => (
+            <button
+              key={t.kind}
+              type="button"
+              onClick={() => setTab(t.kind)}
+              className={`px-3 py-1 text-xs font-bold transition-colors ${
+                tab === t.kind
+                  ? 'bg-ninja-gold text-ninja-bg'
+                  : 'bg-ninja-panel2 text-slate-300 hover:text-ninja-gold'
+              }`}
+            >
+              {t.label}
+              {phaseKind === t.kind && !view.isDone && (
+                <span className={`ml-1 ${tab === t.kind ? 'text-ninja-bg' : 'text-ninja-gold'}`}>●</span>
+              )}
+            </button>
+          ))}
+        </div>
+
+        <input
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="搜索名称 / 形态…"
+          className="min-w-0 flex-1 rounded-lg border border-ninja-line bg-ninja-panel2 px-3 py-1 text-xs text-slate-200 placeholder-slate-500 outline-none focus:border-ninja-gold/60"
+        />
+
+        {tab === 'ninja' && (
+          <div className="flex gap-1">
+            {(['all', 'S', 'A', 'B', 'C'] as const).map((r) => (
+              <button
+                key={r}
+                type="button"
+                onClick={() => setRankFilter(r)}
+                className={`rounded-md px-2 py-1 text-[11px] font-black transition-colors ${
+                  rankFilter === r
+                    ? 'bg-ninja-gold text-ninja-bg'
+                    : 'bg-ninja-panel2 text-slate-400 hover:text-ninja-gold'
+                }`}
+              >
+                {r === 'all' ? '全部' : r}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* 卡片网格 */}
+      <div className="min-h-0 flex-1 overflow-y-auto pr-1">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(88px,1fr))] gap-2 pb-2">
+          {tab === 'ninja' &&
+            filteredNinjas.map((n) => {
+              const used = view.usedNinjaIds.has(n.id);
+              return (
+                <EntityCard
+                  key={n.id}
+                  kind="ninja"
+                  id={n.id}
+                  name={n.name}
+                  sub={n.outfit}
+                  rank={n.rank}
+                  rare={n.rare}
+                  img={n.avatar}
+                  usedLabel={used ? usedLabelFor('ninja') : undefined}
+                  disabledReason={
+                    view.isDone
+                      ? 'BP 已结束'
+                      : clickableKind !== 'ninja'
+                        ? `当前是${view.phaseLabel}，不可操作忍者`
+                        : undefined
+                  }
+                  onClick={() => handleClick('ninja', n.id)}
+                />
+              );
+            })}
+          {tab === 'scroll' &&
+            filteredScrolls.map((s) => {
+              const used = view.usedScrollIds.has(s.id);
+              return (
+                <EntityCard
+                  key={s.id}
+                  kind="scroll"
+                  id={s.id}
+                  name={s.name}
+                  img={s.icon}
+                  usedLabel={used ? '已选' : undefined}
+                  disabledReason={
+                    view.isDone ? 'BP 已结束' : clickableKind !== 'scroll' ? `当前是${view.phaseLabel}，不可操作秘卷` : undefined
+                  }
+                  onClick={() => handleClick('scroll', s.id)}
+                />
+              );
+            })}
+          {tab === 'summon' &&
+            filteredSummons.map((s) => {
+              const used = view.usedSummonIds.has(s.id);
+              return (
+                <EntityCard
+                  key={s.id}
+                  kind="summon"
+                  id={s.id}
+                  name={s.name}
+                  img={s.art}
+                  usedLabel={used ? '已选' : undefined}
+                  disabledReason={
+                    view.isDone ? 'BP 已结束' : clickableKind !== 'summon' ? `当前是${view.phaseLabel}，不可操作通灵` : undefined
+                  }
+                  onClick={() => handleClick('summon', s.id)}
+                />
+              );
+            })}
+        </div>
+        {tab === 'ninja' && filteredNinjas.length === 0 && (
+          <p className="py-8 text-center text-xs text-slate-500">没有匹配的忍者</p>
+        )}
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,350 @@
+{
+  "meta": {
+    "scrapedAt": "2026-11-27T09:58:48.204Z",
+    "source": "https://narutomobilehub.com/zh/scrolls/"
+  },
+  "scrolls": [
+    {
+      "id": "93301",
+      "name": "土遁·岩落",
+      "icon": "/img/scrolls/93301.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93301.webp"
+    },
+    {
+      "id": "93201",
+      "name": "水遁·水冲波",
+      "icon": "/img/scrolls/93201.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93201.webp"
+    },
+    {
+      "id": "93601",
+      "name": "通灵·护手里剑",
+      "icon": "/img/scrolls/93601.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93601.webp"
+    },
+    {
+      "id": "93401",
+      "name": "火遁·鬼灯笼",
+      "icon": "/img/scrolls/93401.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93401.webp"
+    },
+    {
+      "id": "93501",
+      "name": "雷遁·雷电击",
+      "icon": "/img/scrolls/93501.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93501.webp"
+    },
+    {
+      "id": "93603",
+      "name": "通灵·返手里剑",
+      "icon": "/img/scrolls/93603.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93603.webp"
+    },
+    {
+      "id": "93102",
+      "name": "风遁·斩空波",
+      "icon": "/img/scrolls/93102.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93102.webp"
+    },
+    {
+      "id": "93303",
+      "name": "土遁·地动",
+      "icon": "/img/scrolls/93303.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93303.webp"
+    },
+    {
+      "id": "93304",
+      "name": "土遁·土柱爆",
+      "icon": "/img/scrolls/93304.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93304.webp"
+    },
+    {
+      "id": "93502",
+      "name": "雷遁·地走",
+      "icon": "/img/scrolls/93502.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93502.webp"
+    },
+    {
+      "id": "93211",
+      "name": "水遁·水龙卷",
+      "icon": "/img/scrolls/93211.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93211.webp"
+    },
+    {
+      "id": "93302",
+      "name": "土遁·土流枪",
+      "icon": "/img/scrolls/93302.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93302.webp"
+    },
+    {
+      "id": "93101",
+      "name": "风遁·真空波",
+      "icon": "/img/scrolls/93101.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93101.webp"
+    },
+    {
+      "id": "93203",
+      "name": "水遁·水贻拿原",
+      "icon": "/img/scrolls/93203.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93203.webp"
+    },
+    {
+      "id": "93403",
+      "name": "火遁·豪炎矢",
+      "icon": "/img/scrolls/93403.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93403.webp"
+    },
+    {
+      "id": "93602",
+      "name": "通灵·雷光剑化",
+      "icon": "/img/scrolls/93602.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93602.webp"
+    },
+    {
+      "id": "93901",
+      "name": "掌仙术·活",
+      "icon": "/img/scrolls/93901.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93901.webp"
+    },
+    {
+      "id": "93404",
+      "name": "火遁·裂炎弹",
+      "icon": "/img/scrolls/93404.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93404.webp"
+    },
+    {
+      "id": "93702",
+      "name": "幻术·此处非之术",
+      "icon": "/img/scrolls/93702.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93702.webp"
+    },
+    {
+      "id": "93902",
+      "name": "冰遁·冻雪",
+      "icon": "/img/scrolls/93902.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93902.webp"
+    },
+    {
+      "id": "93701",
+      "name": "幻术·黑暗行之术",
+      "icon": "/img/scrolls/93701.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93701.webp"
+    },
+    {
+      "id": "93103",
+      "name": "风遁·风杀阵",
+      "icon": "/img/scrolls/93103.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93103.webp"
+    },
+    {
+      "id": "93703",
+      "name": "解术·散",
+      "icon": "/img/scrolls/93703.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93703.webp"
+    },
+    {
+      "id": "93903",
+      "name": "封印术·除魔",
+      "icon": "/img/scrolls/93903.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93903.webp"
+    },
+    {
+      "id": "93904",
+      "name": "禁术·阴愈伤灭",
+      "icon": "/img/scrolls/93904.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93904.webp"
+    },
+    {
+      "id": "93907",
+      "name": "冰遁·燕吹雪",
+      "icon": "/img/scrolls/93907.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93907.webp"
+    },
+    {
+      "id": "93908",
+      "name": "木遁·一字连柱",
+      "icon": "/img/scrolls/93908.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93908.webp"
+    },
+    {
+      "id": "93204",
+      "name": "水遁·水盾",
+      "icon": "/img/scrolls/93204.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93204.webp"
+    },
+    {
+      "id": "93905",
+      "name": "木遁·扦插之术",
+      "icon": "/img/scrolls/93905.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93905.webp"
+    },
+    {
+      "id": "93906",
+      "name": "封印术·四肢重封印",
+      "icon": "/img/scrolls/93906.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93906.webp"
+    },
+    {
+      "id": "93909",
+      "name": "忍体术·御",
+      "icon": "/img/scrolls/93909.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93909.webp"
+    },
+    {
+      "id": "93910",
+      "name": "忍体术·怒",
+      "icon": "/img/scrolls/93910.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93910.webp"
+    },
+    {
+      "id": "93704",
+      "name": "解术·复",
+      "icon": "/img/scrolls/93704.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93704.webp"
+    },
+    {
+      "id": "93911",
+      "name": "秘卷·查克拉",
+      "icon": "/img/scrolls/93911.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93911.webp"
+    },
+    {
+      "id": "93503",
+      "name": "岚遁·雷云",
+      "icon": "/img/scrolls/93503.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93503.webp"
+    },
+    {
+      "id": "93104",
+      "name": "风遁·气旋",
+      "icon": "/img/scrolls/93104.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93104.webp"
+    },
+    {
+      "id": "93912",
+      "name": "忍体术·反",
+      "icon": "/img/scrolls/93912.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93912.webp"
+    },
+    {
+      "id": "93205",
+      "name": "冰遁·爆雪",
+      "icon": "/img/scrolls/93205.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93205.webp"
+    },
+    {
+      "id": "93206",
+      "name": "水遁·雾隐之术",
+      "icon": "/img/scrolls/93206.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93206.webp"
+    },
+    {
+      "id": "93913",
+      "name": "时空间忍术",
+      "icon": "/img/scrolls/93913.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93913.webp"
+    },
+    {
+      "id": "93207",
+      "name": "水遁·水连弹",
+      "icon": "/img/scrolls/93207.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93207.webp"
+    },
+    {
+      "id": "93208",
+      "name": "冰遁·冰牢",
+      "icon": "/img/scrolls/93208.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93208.webp"
+    },
+    {
+      "id": "93604",
+      "name": "通灵·操手里剑",
+      "icon": "/img/scrolls/93604.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93604.webp"
+    },
+    {
+      "id": "93917",
+      "name": "影分身之术",
+      "icon": "/img/scrolls/93917.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93917.webp"
+    },
+    {
+      "id": "93801",
+      "name": "忍法·蛙变之术",
+      "icon": "/img/scrolls/93801.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93801.webp"
+    },
+    {
+      "id": "93805",
+      "name": "忍体术·毅力",
+      "icon": "/img/scrolls/93805.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93805.webp"
+    },
+    {
+      "id": "93807",
+      "name": "掌仙术·振奋",
+      "icon": "/img/scrolls/93807.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93807.webp"
+    },
+    {
+      "id": "93823",
+      "name": "幻术·一叶障",
+      "icon": "/img/scrolls/93823.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93823.webp"
+    },
+    {
+      "id": "93825",
+      "name": "雷遁·雷电门",
+      "icon": "/img/scrolls/93825.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93825.webp"
+    },
+    {
+      "id": "93826",
+      "name": "水遁·水气球",
+      "icon": "/img/scrolls/93826.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93826.webp"
+    },
+    {
+      "id": "93828",
+      "name": "火遁·火炎阵",
+      "icon": "/img/scrolls/93828.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93828.webp"
+    },
+    {
+      "id": "93829",
+      "name": "雷遁·磁暴术",
+      "icon": "/img/scrolls/93829.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93829.webp"
+    },
+    {
+      "id": "93833",
+      "name": "细患抽离之术",
+      "icon": "/img/scrolls/93833.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93833.webp"
+    },
+    {
+      "id": "93827",
+      "name": "雷遁·四柱束缚",
+      "icon": "/img/scrolls/93827.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93827.webp"
+    },
+    {
+      "id": "93835",
+      "name": "幻术·时间回溯",
+      "icon": "/img/scrolls/93835.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93835.webp"
+    },
+    {
+      "id": "93832",
+      "name": "通灵·操袭刃",
+      "icon": "/img/scrolls/93832.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93832.webp"
+    },
+    {
+      "id": "93831",
+      "name": "手里剑影分身之术",
+      "icon": "/img/scrolls/93831.webp",
+      "sourceUrl": "https://narutomobilehub.com/img/spells/93831.webp"
+    }
+  ]
+}
