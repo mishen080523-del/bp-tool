@@ -11,7 +11,9 @@ const TABS: { kind: CatalogKind; label: string }[] = [
   { kind: 'summon', label: '通灵' },
 ];
 
-/** 顶部轮次横幅：当前阶段 / 轮到哪一方 / 进度 */
+const EMPTY_SET = new Set<string>();
+
+/** 顶部轮次横幅：当前局 / 当前阶段 / 轮到哪一方 / 进度 */
 function TurnBanner() {
   const view = useBpView();
   const side = view.currentSide;
@@ -34,6 +36,10 @@ function TurnBanner() {
     }
   })();
 
+  const blind =
+    (view.phase === 'scroll' && !view.scrollsRevealed) ||
+    (view.phase === 'summon' && !view.summonsRevealed);
+
   return (
     <div
       className={`flex items-center justify-between gap-2 rounded-xl border px-4 py-2.5 ${
@@ -44,7 +50,12 @@ function TurnBanner() {
           : 'border-ninja-gold/60 bg-amber-950/30'
       }`}
     >
-      <span className="text-[11px] font-black tracking-widest text-ninja-gold">{view.phaseLabel}</span>
+      <span className="flex items-center gap-1.5 text-[11px] font-black tracking-widest text-ninja-gold">
+        <span className="rounded bg-ninja-gold/15 px-1.5 py-0.5 text-[10px] text-ninja-gold">
+          第 {view.roundIndex + 1} 局
+        </span>
+        {view.phaseLabel}
+      </span>
       <span className={`text-sm font-black sm:text-base ${sideColor} ${side ? 'animate-pulse-glow' : ''}`}>
         {actionText}
       </span>
@@ -59,6 +70,11 @@ function TurnBanner() {
               }`}
             />
           ))}
+        </span>
+      )}
+      {blind && (
+        <span className="rounded border border-ninja-gold/40 bg-ninja-bg/60 px-1.5 py-0.5 text-[10px] font-black text-ninja-gold">
+          🔒 盲选 · 双方选完前互不可见
         </span>
       )}
     </div>
@@ -82,6 +98,21 @@ export function PickPool() {
   const [rankFilter, setRankFilter] = useState<Rank | 'all'>('all');
 
   const clickableKind = view.isDone ? null : phaseKind;
+
+  const currentSide = view.currentSide;
+  // 秘卷/通灵为个人独立池：仅灰显「当前行动方自己」已选过的（对方选过的不影响自己）
+  const usedScrollIds =
+    view.phase === 'scroll' && currentSide
+      ? currentSide === 'blue'
+        ? view.blueUsedScrollIds
+        : view.redUsedScrollIds
+      : EMPTY_SET;
+  const usedSummonIds =
+    view.phase === 'summon' && currentSide
+      ? currentSide === 'blue'
+        ? view.blueUsedSummonIds
+        : view.redUsedSummonIds
+      : EMPTY_SET;
 
   /**
    * 忍者列表：搜索 + 稀有度筛选。
@@ -116,11 +147,11 @@ export function PickPool() {
       else if (view.phase === 'pick') pick(n);
     } else if (kind === 'scroll') {
       const s = scrolls.find((x) => x.id === id);
-      if (!s || view.usedScrollIds.has(id)) return;
+      if (!s || usedScrollIds.has(id)) return;
       selectScroll(s);
     } else {
       const s = summons.find((x) => x.id === id);
-      if (!s || view.usedSummonIds.has(id)) return;
+      if (!s || usedSummonIds.has(id)) return;
       selectSummon(s);
     }
   };
@@ -135,11 +166,6 @@ export function PickPool() {
   if (!loaded) {
     return <div className="flex flex-1 items-center justify-center text-sm text-slate-400">数据加载中…</div>;
   }
-
-  const usedLabelFor = (kind: CatalogKind): string => {
-    if (kind === 'ninja') return view.phase === 'ban' ? '已Ban' : view.phase === 'pick' ? '已选' : '已Ban';
-    return '已选';
-  };
 
   return (
     <section className="flex min-h-0 flex-1 flex-col gap-2 overflow-hidden rounded-xl border border-ninja-line bg-ninja-panel/60 p-2">
@@ -199,6 +225,7 @@ export function PickPool() {
         <div className="grid grid-cols-[repeat(auto-fill,minmax(88px,1fr))] gap-2 pb-2">
           {tab === 'ninja' &&
             filteredNinjas.map((n) => {
+              const banned = view.bannedNinjaIds.has(n.id);
               const used = view.usedNinjaIds.has(n.id);
               return (
                 <EntityCard
@@ -210,7 +237,7 @@ export function PickPool() {
                   rank={n.rank}
                   rare={n.rare}
                   img={n.avatar}
-                  usedLabel={used ? usedLabelFor('ninja') : undefined}
+                  usedLabel={used ? (banned ? '已Ban' : '已选') : undefined}
                   disabledReason={
                     view.isDone
                       ? 'BP 已结束'
@@ -224,7 +251,7 @@ export function PickPool() {
             })}
           {tab === 'scroll' &&
             filteredScrolls.map((s) => {
-              const used = view.usedScrollIds.has(s.id);
+              const used = usedScrollIds.has(s.id);
               return (
                 <EntityCard
                   key={s.id}
@@ -242,7 +269,7 @@ export function PickPool() {
             })}
           {tab === 'summon' &&
             filteredSummons.map((s) => {
-              const used = view.usedSummonIds.has(s.id);
+              const used = usedSummonIds.has(s.id);
               return (
                 <EntityCard
                   key={s.id}

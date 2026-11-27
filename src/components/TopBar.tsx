@@ -10,7 +10,7 @@ function ScoreButton({ side, onClick, disabled }: { side: Side; onClick: () => v
       type="button"
       onClick={onClick}
       disabled={disabled}
-      title={disabled ? '完成 Pick 后可记录胜方' : `记录${isBlue ? '蓝' : '红'}方本局胜利`}
+      title={disabled ? '完成本局 BP（Ban/Pick/秘卷/通灵）后可记录胜方' : `记录${isBlue ? '蓝' : '红'}方本局胜利`}
       className={`rounded-lg border px-2.5 py-1 text-xs font-black transition-colors disabled:cursor-not-allowed disabled:opacity-30 ${
         isBlue
           ? 'border-blue-500/60 bg-blue-950/50 text-blue-300 hover:bg-blue-900/60'
@@ -73,12 +73,12 @@ export function TopBar({ onOpenHistory, onOpenRoom }: { onOpenHistory: () => voi
         <div className="flex items-center gap-1">
           <ScoreButton
             side="blue"
-            disabled={!view.picksComplete || over || (connected && !isHostInRoom)}
+            disabled={!view.isDone || over || (connected && !isHostInRoom)}
             onClick={() => recordRound('blue')}
           />
           <ScoreButton
             side="red"
-            disabled={!view.picksComplete || over || (connected && !isHostInRoom)}
+            disabled={!view.isDone || over || (connected && !isHostInRoom)}
             onClick={() => recordRound('red')}
           />
         </div>

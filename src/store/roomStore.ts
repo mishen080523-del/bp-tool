@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import type { Mode, RoundRecord, Side } from '../types';
-import { deriveView, useBpStore } from './bpStore';
+import { deriveView } from './bpLogic';
+import { useBpStore } from './bpStore';
 import { useHistoryStore } from './historyStore';
 
 /** 目标胜局数：BO3 先得 2 胜，BO5 先得 3 胜 */
@@ -11,11 +12,12 @@ interface RoomStore {
   isHost: boolean;
   mode: Mode;
   score: { blue: number; red: number };
+  /** 已完成小局快照（大场累计池据此推导） */
   rounds: RoundRecord[];
 
   setRole: (isHost: boolean) => void;
   setMode: (mode: Mode) => void;
-  /** 记录本局胜利方：快照当前 BP 并计入大比分 */
+  /** 记录本局胜利方：快照当前 BP 计入 rounds，并累加比分 */
   recordRound: (winner: Side) => void;
   /** 比赛结束：整场存入历史并重置 */
   endMatch: () => void;
@@ -42,8 +44,10 @@ export const useRoomStore = create<RoomStore>()((set, get) => ({
 
   recordRound: (winner) => {
     const { journal } = useBpStore.getState();
-    const view = deriveView(journal);
-    if (!view.picksComplete) return; // Pick 未完成不可记分
+    const { rounds } = get();
+    const view = deriveView(journal, rounds);
+    // 秘卷/通灵同属本局 BP，须全部选完（isDone）才可记分
+    if (!view.isDone) return;
 
     const round: RoundRecord = {
       winner,
@@ -54,9 +58,9 @@ export const useRoomStore = create<RoomStore>()((set, get) => ({
       summons: view.summons,
     };
     const score = { ...get().score, [winner]: get().score[winner] + 1 };
-    set({ rounds: [...get().rounds, round], score });
+    set({ rounds: [...rounds, round], score });
 
-    // 记完分自动清空 BP，开始下一小局
+    // 记完分自动清空当前局流水，进入下一小局（累计池由 rounds 自动推导）
     useBpStore.getState().reset();
   },
 

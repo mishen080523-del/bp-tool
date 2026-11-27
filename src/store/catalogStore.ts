@@ -30,7 +30,7 @@ export const useCatalogStore = create<CatalogStore>()((set, get) => ({
     try {
       // GitHub Pages 部署在子路径（如 /bp-tool/），绝对路径 /data、/img 都会 404。
       // import.meta.env.BASE_URL 在 base:'./' 下为 './'，据此把绝对路径转成相对路径。
-      const BASE = import.meta.env.BASE_URL;
+      const BASE = import.meta.env?.BASE_URL ?? './';
       const toBase = (p: string) => (p.startsWith('/') ? BASE + p.slice(1) : p);
 
       const [ninjas, scrolls, summons] = await Promise.all([

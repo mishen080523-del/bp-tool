@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import type { Item, Phase, Side } from '../types';
 import { SIDE_NAME } from '../types';
-import type { BpView } from '../store/bpStore';
+import type { BpView } from '../store/bpLogic';
+import { useRoomStore } from '../store/roomStore';
 
 /** 已选条目小卡（含首字占位） */
 function SlotChip({ item, tone }: { item: Item; tone: 'blue' | 'red' }) {
@@ -27,6 +28,18 @@ function SlotChip({ item, tone }: { item: Item; tone: 'blue' | 'red' }) {
   );
 }
 
+/** 盲选未公开占位：对方已选但未互相公开前不可见 */
+function HiddenSlot() {
+  return (
+    <div
+      title="盲选阶段，对方选择尚未公开"
+      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-dashed border-slate-600/60 bg-ninja-bg/60"
+    >
+      <span className="text-[10px] font-black text-slate-500">🔒</span>
+    </div>
+  );
+}
+
 function Section({
   title,
   phase,
@@ -35,6 +48,7 @@ function Section({
   active,
   tone,
   currentStep,
+  hidden,
 }: {
   title: string;
   phase: Phase;
@@ -43,8 +57,9 @@ function Section({
   active: boolean;
   tone: 'blue' | 'red';
   currentStep: number;
+  hidden?: boolean;
 }) {
-  const slots = Array.from({ length: total }, (_, i) => items[i] ?? null);
+  const slots = hidden ? Array.from({ length: total }, () => null) : Array.from({ length: total }, (_, i) => items[i] ?? null);
   const toneText = tone === 'blue' ? 'text-blue-400' : 'text-red-400';
   const toneBorder = tone === 'blue' ? 'border-blue-500/40' : 'border-red-500/40';
   return (
@@ -59,15 +74,18 @@ function Section({
         <span className={`text-xs font-black tracking-wide ${toneText}`}>
           {title}
           {active && <span className="ml-1.5 rounded bg-ninja-gold px-1 py-px text-[10px] font-black text-ninja-bg">当前 · 第 {currentStep + 1} 步</span>}
+          {hidden && <span className="ml-1.5 rounded bg-slate-700 px-1 py-px text-[10px] font-black text-slate-300">未公开</span>}
         </span>
         <span className="text-[10px] text-slate-500">
-          {items.length}/{total}
+          {hidden ? '盲选中' : `${items.length}/${total}`}
         </span>
       </div>
       <div className="flex flex-wrap gap-1.5">
         {slots.map((item, i) =>
           item ? (
             <SlotChip key={item.id} item={item} tone={tone} />
+          ) : hidden ? (
+            <HiddenSlot key={`hidden-${phase}-${i}`} />
           ) : (
             <div
               key={`empty-${phase}-${i}`}
@@ -81,9 +99,16 @@ function Section({
 }
 
 export function TeamPanel({ side, view }: { side: Side; view: BpView }) {
+  const isHost = useRoomStore((s) => s.isHost);
+  const localSide: Side = isHost ? 'blue' : 'red';
   const isBlue = side === 'blue';
   const isTurn = view.currentSide === side && !view.isDone;
   const tone = isBlue ? 'blue' : 'red';
+
+  // 盲选：秘卷/通灵在「对方」面板上隐藏，直到本局双方各选完 3 个才互相公开
+  const opponent = side !== localSide;
+  const scrollHidden = opponent && !view.scrollsRevealed;
+  const summonHidden = opponent && !view.summonsRevealed;
 
   return (
     <aside
@@ -141,6 +166,7 @@ export function TeamPanel({ side, view }: { side: Side; view: BpView }) {
         active={view.phase === 'scroll' && isTurn}
         tone={tone}
         currentStep={view.step}
+        hidden={scrollHidden}
       />
       <Section
         title="🐾 通灵"
@@ -150,6 +176,7 @@ export function TeamPanel({ side, view }: { side: Side; view: BpView }) {
         active={view.phase === 'summon' && isTurn}
         tone={tone}
         currentStep={view.step}
+        hidden={summonHidden}
       />
     </aside>
   );

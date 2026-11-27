@@ -25,20 +25,23 @@ function bundle(entry, outfile, extra = []) {
 }
 
 try {
-  /* ============ Part A: 状态机逻辑 ============ */
-  console.log('== Part A: BP 状态机逻辑 ==');
-  const bpBundle = path.join(TMP, 'bpStore.mjs');
-  bundle('src/store/bpStore.ts', bpBundle);
+  /* ============ Part A: BP 状态机逻辑（BO3 大场规则） ============ */
+  console.log('== Part A: BP 状态机逻辑（BO3 大场规则） ==');
+  const bpBundle = path.join(TMP, 'bpLogic.mjs');
+  bundle('src/store/bpLogic.ts', bpBundle);
 
   const logicTest = path.join(TMP, 'logic-test.mjs');
   writeFileSync(
     logicTest,
     `
-import { useBpStore, deriveView } from ${JSON.stringify(bpBundle)};
+import { deriveView, commitEntry, usedIdsFor, BAN_ORDER, PICK_ORDER, ALT_ORDER, BAN_TOTAL, PICK_TOTAL, ALT_TOTAL } from ${JSON.stringify(bpBundle)};
 
-const N = (id) => ({ id, name: '忍者' + id, outfit: '', rank: 'A', rare: false, avatar: '/img/ninjas/' + id + '.webp' });
-const S = (id) => ({ id, name: '秘卷' + id, icon: '/img/scrolls/' + id + '.webp' });
-const M = (id) => ({ id, name: '通灵' + id, art: '/img/summons/' + id + '.webp' });
+const item = (kind, id) => ({ kind, id, name: id, sub: '', rank: kind === 'ninja' ? 'A' : null, rare: false, img: '/i.webp' });
+const N = (id) => item('ninja', id);
+const S = (id) => item('scroll', id);
+const M = (id) => item('summon', id);
+const E = (phase, side, it) => ({ phase, side, item: it });
+const sideItems = (kind, blueIds, redIds) => ({ blue: blueIds.map((id) => item(kind, id)), red: redIds.map((id) => item(kind, id)) });
 
 let pass = 0, fail = 0;
 const eq = (got, want, label) => {
@@ -46,66 +49,105 @@ const eq = (got, want, label) => {
   ok ? pass++ : (fail++, console.log('  ✗', label, 'got=', got, 'want=', want));
 };
 const ok = (cond, label) => { cond ? pass++ : (fail++, console.log('  ✗', label)); };
-const st = () => useBpStore.getState();
-st().reset();
 
-// 1. 初始状态
-let v = deriveView(st().journal);
+// 完整打完第 1 局（ban→pick→scroll→summon），返回 journal 与 RoundRecord 快照
+function playRound1() {
+  let j = [];
+  for (const id of ['b1','b2','b3','b4']) j = commitEntry(j, [], 'ban', N(id));
+  for (const id of ['p1','p2','p3','p4','p5','p6']) j = commitEntry(j, [], 'pick', N(id));
+  for (const id of ['sb1','sr1','sb2','sr2','sb3','sr3']) j = commitEntry(j, [], 'scroll', S(id));
+  for (const id of ['mb1','mr1','mb2','mr2','mb3','mr3']) j = commitEntry(j, [], 'summon', M(id));
+  const v = deriveView(j, []);
+  return { j, round: { winner: 'blue', timestamp: 0, bans: v.bans, picks: v.picks, scrolls: v.scrolls, summons: v.summons } };
+}
+
+// 1. 初始状态（第 1 局，有 Ban）
+let v = deriveView([], []);
 eq(v.phase, 'ban', '初始 phase=ban');
 eq(v.currentSide, 'blue', '初始轮到蓝方');
+eq(v.roundIndex, 0, '初始第 1 局');
+ok(v.hasBan, '第 1 局有 Ban 阶段');
 
 // 2. Ban 顺序：蓝→红→红→蓝
-st().ban(N('b1')); v = deriveView(st().journal); eq(v.currentSide, 'red', '第1ban后红方');
-st().ban(N('b2')); v = deriveView(st().journal); eq(v.currentSide, 'red', '第2ban后红方');
-st().ban(N('b3')); v = deriveView(st().journal); eq(v.currentSide, 'blue', '第3ban后蓝方');
-st().ban(N('b4')); v = deriveView(st().journal); eq(v.phase, 'pick', '4ban后进入pick');
+let j = [];
+for (const [i, id] of ['b1','b2','b3','b4'].entries()) {
+  v = deriveView(j, []);
+  eq(v.currentSide, BAN_ORDER[i], 'ban 第' + (i+1) + '步=' + BAN_ORDER[i]);
+  j = commitEntry(j, [], 'ban', N(id));
+}
+v = deriveView(j, []);
+eq(v.phase, 'pick', '4ban后进入pick');
 
 // 3. Pick 顺序：蓝→红→红→蓝→蓝→红
-const expectPick = ['blue','red','red','blue','blue','red'];
-for (let i = 0; i < 6; i++) {
-  eq(v.currentSide, expectPick[i], 'pick第' + (i+1) + '步= ' + expectPick[i]);
-  st().pick(N('p'+(i+1))); v = deriveView(st().journal);
+for (const [i, id] of ['p1','p2','p3','p4','p5','p6'].entries()) {
+  v = deriveView(j, []);
+  eq(v.currentSide, PICK_ORDER[i], 'pick第' + (i+1) + '步=' + PICK_ORDER[i]);
+  j = commitEntry(j, [], 'pick', N(id));
 }
+v = deriveView(j, []);
 eq(v.phase, 'scroll', '6pick后进入秘卷');
 
 // 4-5. 秘卷/通灵蓝红交替各3 → done
-const expectAlt = ['blue','red','blue','red','blue','red'];
-for (let i = 0; i < 6; i++) { eq(v.currentSide, expectAlt[i], '秘卷第'+(i+1)+'步'); st().selectScroll(S('s'+(i+1))); v = deriveView(st().journal); }
+for (const [i, id] of ['sb1','sr1','sb2','sr2','sb3','sr3'].entries()) {
+  v = deriveView(j, []);
+  eq(v.currentSide, ALT_ORDER[i], '秘卷第'+(i+1)+'步='+ALT_ORDER[i]);
+  j = commitEntry(j, [], 'scroll', S(id));
+}
+v = deriveView(j, []);
 eq(v.phase, 'summon', '6秘卷后进入通灵');
-for (let i = 0; i < 6; i++) st().selectSummon(M('m'+(i+1)));
-v = deriveView(st().journal); eq(v.phase, 'done', '通灵选完后 done'); ok(v.isDone, 'isDone=true');
+ok(v.scrollsRevealed, '6秘卷后盲选公开 scrollsRevealed=true');
+for (const id of ['mb1','mr1','mb2','mr2','mb3','mr3']) j = commitEntry(j, [], 'summon', M(id));
+v = deriveView(j, []);
+eq(v.phase, 'done', '通灵选完后 done');
+ok(v.isDone, 'isDone=true');
+ok(v.summonsRevealed, '6通灵后盲选公开 summonsRevealed=true');
 
-// 6. 去重
-st().reset(); st().ban(N('dup1'));
-const len1 = st().journal.length;
-st().ban(N('dup1')); eq(st().journal.length, len1, '重复ban被拒绝');
-st().pick(N('dup1')); eq(st().journal.length, len1, '已ban忍者不可pick');
+// 6. 第 1 局去重 + 跨阶段
+eq(commitEntry([], [], 'pick', N('x')), null, 'ban阶段选忍者(pick)被拒绝');
+let jb = commitEntry([], [], 'ban', N('dup'));
+ok(commitEntry(jb, [], 'ban', N('dup')) === null, '重复 ban 被拒绝');
+ok(commitEntry(jb, [], 'pick', N('dup')) === null, '已 ban 忍者不可 pick');
 
-// 7. 跨阶段
-st().reset(); st().selectScroll(S('early'));
-eq(st().journal.length, 0, 'ban阶段选秘卷被拒绝');
+// 7. 打完第 1 局 → 第 2 局直接跳过 Ban，进入 Pick
+const r1 = playRound1();
+v = deriveView([], [r1.round]);
+eq(v.roundIndex, 1, '第 2 局 roundIndex=1');
+ok(!v.hasBan, '第 2 局无 Ban 阶段');
+eq(v.phase, 'pick', '第 2 局直接进入 pick');
+ok(commitEntry([], [r1.round], 'ban', N('z')) === null, '第 2 局 ban 被拒绝');
 
-// 8. undo
-st().reset();
-for (let i = 0; i < 4; i++) st().ban(N('x'+(i+1)));
-st().pick(N('y1')); st().undo();
-v = deriveView(st().journal);
-eq(v.phase, 'pick', 'undo回到pick'); eq(v.currentSide, 'blue', 'undo后蓝方第1步');
+// 8. 忍者池全局共用（跨小局）
+ok(commitEntry([], [r1.round], 'pick', N('b1')) === null, '第 2 局不可 pick 第 1 局已 ban 的 b1');
+ok(commitEntry([], [r1.round], 'pick', N('p1')) === null, '第 2 局不可 pick 第 1 局已选的 p1');
+ok(commitEntry([], [r1.round], 'pick', N('n1')) !== null, '第 2 局可 pick 全新忍者 n1');
 
-// 9. 蓝红分配
-st().reset();
-for (let i = 0; i < 4; i++) st().ban(N('c'+(i+1)));
-v = deriveView(st().journal);
-eq([v.bans.blue.length, v.bans.red.length], [2, 2], 'ban 蓝2红2');
+// 9. 秘卷/通灵为个人独立池（自己不可复用，对方不受限）
+let j2 = [];
+for (const id of ['n1','n2','n3','n4','n5','n6']) j2 = commitEntry(j2, [r1.round], 'pick', N(id));
+v = deriveView(j2, [r1.round]);
+eq(v.phase, 'scroll', '第 2 局 pick 完成后进入秘卷');
+eq(v.currentSide, 'blue', '第 2 局秘卷轮到蓝方');
+ok(commitEntry(j2, [r1.round], 'scroll', S('sb1')) === null, '蓝方不可复用自己第 1 局的 sb1');
+ok(commitEntry(j2, [r1.round], 'scroll', S('sr1')) !== null, '蓝方可用红方第 1 局选过的 sr1（独立池）');
+j2 = commitEntry(j2, [r1.round], 'scroll', S('sr1'));
+v = deriveView(j2, [r1.round]);
+eq(v.currentSide, 'red', '第 2 局秘卷第 2 步轮到红方');
+ok(commitEntry(j2, [r1.round], 'scroll', S('sr1')) === null, '红方不可复用自己第 1 局的 sr1');
+ok(commitEntry(j2, [r1.round], 'scroll', S('sb2')) !== null, '红方可用蓝方第 1 局选过的 sb2（独立池）');
 
-// 10. ⭐ getSnapshot 引用稳定性（useSyncExternalStore 防无限循环的核心）
-const j = st().journal;
-ok(deriveView(j) === deriveView(j), '同 journal 引用 → deriveView 返回同一引用');
-const before = deriveView(j);
-st().pick(N('z1')); // 当前处于 pick 阶段，此动作会真实改变流水
-ok(deriveView(st().journal) !== before, 'journal 变化后 → 新引用');
-st().undo();
-ok(deriveView(st().journal) === deriveView(st().journal), 'undo 后再次稳定');
+// 10. 盲选公开条件：本局双方各 3 选完才公开
+v = deriveView(j2, [r1.round]);
+ok(!v.scrollsRevealed, '秘卷未选完时 scrollsRevealed=false');
+let j2b = j2;
+for (const id of ['sb1','sr2','sb2','sr3','sb3']) j2b = commitEntry(j2b, [r1.round], 'scroll', S(id));
+v = deriveView(j2b, [r1.round]);
+ok(v.scrollsRevealed, '双方各 3 秘卷选完后 scrollsRevealed=true');
+
+// 11. usedIdsFor：忍者走全局池，秘卷/通灵走各自池
+const vv = deriveView([], [r1.round]);
+ok(usedIdsFor(vv, 'pick', 'blue').has('b1'), 'pick 全局池含已 ban 忍者');
+ok(!usedIdsFor(vv, 'scroll', 'blue').has('sr1'), '蓝方秘卷池不含红方已用 sr1');
+ok(usedIdsFor(vv, 'scroll', 'red').has('sr1'), '红方秘卷池含自己已用 sr1');
 
 console.log('  [logic] ' + pass + ' 通过, ' + fail + ' 失败');
 process.exitCode = fail ? 1 : 0;
