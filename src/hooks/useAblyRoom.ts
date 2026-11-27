@@ -237,14 +237,8 @@ export function initAblyRoom(): void {
 /* ---------- 加入 / 离开房间 ---------- */
 
 async function connectAndJoin(code: string, role: 'host' | 'client'): Promise<boolean> {
-  const key = import.meta.env.VITE_ABLY_KEY as string | undefined;
-  if (!key) {
-    setStatus({
-      status: 'error',
-      error: '未配置 VITE_ABLY_KEY：请复制 .env.example 为 .env 并填入 Ably API Key，然后重启 dev server。',
-    });
-    return false;
-  }
+  // GitHub Pages 读不到 .env，Ably Key 直接硬编码（部署后无需环境变量）
+  const key = 'WvoKbA.6x-slQ:l38JNWJsfmwEYMf0kwPl62fV69bmDi_4bm4YVyyTHeQ';
 
   setStatus({ status: 'connecting', error: null });
   try {
