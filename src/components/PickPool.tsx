@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { CatalogKind, Rank } from '../types';
+import type { CatalogKind, Rank, Side } from '../types';
 import { SIDE_NAME } from '../types';
 import { useCatalogStore } from '../store/catalogStore';
 import { useBpStore, useBpView } from '../store/bpStore';
+import { useRoomStore } from '../store/roomStore';
 import { EntityCard } from './EntityCard';
 
 const TABS: { kind: CatalogKind; label: string }[] = [
@@ -20,25 +21,26 @@ function TurnBanner() {
   const sideColor =
     side === 'blue' ? 'text-blue-400' : side === 'red' ? 'text-red-400' : 'text-ninja-gold';
 
+  const blind =
+    (view.phase === 'scroll' && !view.scrollsRevealed) ||
+    (view.phase === 'summon' && !view.summonsRevealed);
+
   const actionText = (() => {
+    if (view.phase === 'scroll' || view.phase === 'summon') {
+      const label = view.phase === 'scroll' ? '秘卷' : '通灵';
+      const items = view.phase === 'scroll' ? view.scrolls : view.summons;
+      return `${label}盲选 · 蓝方 ${items.blue.length}/3 · 红方 ${items.red.length}/3（各自选满后点“准备就绪”）`;
+    }
     if (!side) return 'BP 全部完成！可记录本局胜方';
     switch (view.phase) {
       case 'ban':
         return `${SIDE_NAME[side]} 禁用第 ${view.step + 1}/${view.total} 个忍者`;
       case 'pick':
         return `${SIDE_NAME[side]} 选择第 ${view.step + 1}/${view.total} 个忍者`;
-      case 'scroll':
-        return `${SIDE_NAME[side]} 选择第 ${view.step + 1}/${view.total} 个秘卷`;
-      case 'summon':
-        return `${SIDE_NAME[side]} 选择第 ${view.step + 1}/${view.total} 个通灵`;
       default:
         return 'BP 全部完成！可记录本局胜方';
     }
   })();
-
-  const blind =
-    (view.phase === 'scroll' && !view.scrollsRevealed) ||
-    (view.phase === 'summon' && !view.summonsRevealed);
 
   return (
     <div
@@ -59,8 +61,8 @@ function TurnBanner() {
       <span className={`text-sm font-black sm:text-base ${sideColor} ${side ? 'animate-pulse-glow' : ''}`}>
         {actionText}
       </span>
-      {/* 阶段进度点 */}
-      {!view.isDone && (
+      {/* 阶段进度点（仅顺序回合阶段展示） */}
+      {!view.isDone && side && (
         <span className="flex gap-1">
           {Array.from({ length: view.total }, (_, i) => (
             <span
@@ -74,7 +76,7 @@ function TurnBanner() {
       )}
       {blind && (
         <span className="rounded border border-ninja-gold/40 bg-ninja-bg/60 px-1.5 py-0.5 text-[10px] font-black text-ninja-gold">
-          🔒 盲选 · 双方选完前互不可见
+          🔒 盲选 · 双方就绪前互不可见
         </span>
       )}
     </div>
@@ -85,6 +87,8 @@ export function PickPool() {
   const { ninjas, scrolls, summons, loaded, error } = useCatalogStore();
   const view = useBpView();
   const { ban, pick, selectScroll, selectSummon } = useBpStore();
+  const isHost = useRoomStore((s) => s.isHost);
+  const localSide: Side = isHost ? 'blue' : 'red';
 
   // 阶段变化时 Tab 自动跟随当前阶段；阶段内可自由手动切换浏览
   const [tab, setTab] = useState<CatalogKind>('ninja');
@@ -99,20 +103,24 @@ export function PickPool() {
 
   const clickableKind = view.isDone ? null : phaseKind;
 
-  const currentSide = view.currentSide;
-  // 秘卷/通灵为个人独立池：仅灰显「当前行动方自己」已选过的（对方选过的不影响自己）
+  // 盲选：秘卷/通灵为个人独立池，仅灰显「本地用户自己」已选过的（对方选过的不影响自己）
   const usedScrollIds =
-    view.phase === 'scroll' && currentSide
-      ? currentSide === 'blue'
+    view.phase === 'scroll'
+      ? localSide === 'blue'
         ? view.blueUsedScrollIds
         : view.redUsedScrollIds
       : EMPTY_SET;
   const usedSummonIds =
-    view.phase === 'summon' && currentSide
-      ? currentSide === 'blue'
+    view.phase === 'summon'
+      ? localSide === 'blue'
         ? view.blueUsedSummonIds
         : view.redUsedSummonIds
       : EMPTY_SET;
+
+  // 本地用户是否已锁死（就绪），锁死期间禁止再点候选池
+  const localReady =
+    (view.phase === 'scroll' || view.phase === 'summon') &&
+    (localSide === 'blue' ? view.isBlueReady : view.isRedReady);
 
   /**
    * 忍者列表：搜索 + 稀有度筛选。
@@ -137,7 +145,10 @@ export function PickPool() {
     return q ? summons.filter((s) => s.name.includes(q)) : summons;
   }, [summons, search]);
 
-  /** 单张卡片点击 → 按当前阶段分发动作 */
+  /**
+   * 单张卡片点击 → 按当前阶段分发动作。
+   * 关键：盲选（秘卷/通灵）只允许修改「本地用户自己」这一方，绝不写入对方数据。
+   */
   const handleClick = (kind: CatalogKind, id: string) => {
     if (view.isDone || kind !== phaseKind) return;
     if (kind === 'ninja') {
@@ -146,13 +157,15 @@ export function PickPool() {
       if (view.phase === 'ban') ban(n);
       else if (view.phase === 'pick') pick(n);
     } else if (kind === 'scroll') {
+      if (localReady || view.scrollsRevealed) return;
       const s = scrolls.find((x) => x.id === id);
       if (!s || usedScrollIds.has(id)) return;
-      selectScroll(s);
+      selectScroll(localSide, s);
     } else {
+      if (localReady || view.summonsRevealed) return;
       const s = summons.find((x) => x.id === id);
       if (!s || usedSummonIds.has(id)) return;
-      selectSummon(s);
+      selectSummon(localSide, s);
     }
   };
 
@@ -261,7 +274,13 @@ export function PickPool() {
                   img={s.icon}
                   usedLabel={used ? '已选' : undefined}
                   disabledReason={
-                    view.isDone ? 'BP 已结束' : clickableKind !== 'scroll' ? `当前是${view.phaseLabel}，不可操作秘卷` : undefined
+                    view.isDone
+                      ? 'BP 已结束'
+                      : clickableKind !== 'scroll'
+                        ? `当前是${view.phaseLabel}，不可操作秘卷`
+                        : localReady
+                          ? '已就绪，等待对方'
+                          : undefined
                   }
                   onClick={() => handleClick('scroll', s.id)}
                 />
@@ -279,7 +298,13 @@ export function PickPool() {
                   img={s.art}
                   usedLabel={used ? '已选' : undefined}
                   disabledReason={
-                    view.isDone ? 'BP 已结束' : clickableKind !== 'summon' ? `当前是${view.phaseLabel}，不可操作通灵` : undefined
+                    view.isDone
+                      ? 'BP 已结束'
+                      : clickableKind !== 'summon'
+                        ? `当前是${view.phaseLabel}，不可操作通灵`
+                        : localReady
+                          ? '已就绪，等待对方'
+                          : undefined
                   }
                   onClick={() => handleClick('summon', s.id)}
                 />

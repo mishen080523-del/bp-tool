@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import type { JournalEntry, Mode, RoundRecord } from '../types';
-import { useBpStore } from '../store/bpStore';
+import type { BpUiState } from '../store/bpLogic';
+import { bpUiOf, useBpStore } from '../store/bpStore';
 import { useRoomStore } from '../store/roomStore';
 
 /* =========================================================================
@@ -17,12 +18,14 @@ import { useRoomStore } from '../store/roomStore';
  * 事件约定（对应原 src/lib/realtime.ts 的预留设计）：
  *   action     : { type: 'entry' | 'undo' | 'reset', entry? }
  *   room       : { mode, score, rounds }
- *   full-state : { journal, mode, score, rounds }
+ *   bp-ui      : { isBlueReady, isRedReady, scrollsRevealed, summonsRevealed }
+ *   full-state : { journal, mode, score, rounds, bpUi }
  * ========================================================================= */
 
 export const ROOM_EVENTS = {
   ACTION: 'action',
   ROOM: 'room',
+  BP_UI: 'bp-ui',
   FULL_STATE: 'full-state',
 } as const;
 
@@ -39,6 +42,7 @@ export interface WireRoom {
 
 export interface WireFullState extends WireRoom {
   journal: JournalEntry[];
+  bpUi?: BpUiState;
 }
 
 export type ConnectionStatus = 'idle' | 'connecting' | 'connected' | 'error';
@@ -144,12 +148,28 @@ async function publishRoom(room: WireRoom): Promise<void> {
   }
 }
 
+async function publishBpUi(bpUi: BpUiState): Promise<void> {
+  if (!channel) return;
+  try {
+    await channel.publish(ROOM_EVENTS.BP_UI, bpUi);
+  } catch (e) {
+    console.warn('[ably] 广播 bp-ui 失败:', e);
+  }
+}
+
 async function publishFullState(): Promise<void> {
   if (!channel) return;
-  const { journal } = useBpStore.getState();
+  const bp = useBpStore.getState();
+  const { journal } = bp;
   const { mode, score, rounds } = useRoomStore.getState();
   try {
-    await channel.publish(ROOM_EVENTS.FULL_STATE, { journal, mode, score, rounds } satisfies WireFullState);
+    await channel.publish(ROOM_EVENTS.FULL_STATE, {
+      journal,
+      mode,
+      score,
+      rounds,
+      bpUi: bpUiOf(bp),
+    } satisfies WireFullState);
   } catch (e) {
     console.warn('[ably] 发布全量状态失败:', e);
   }
@@ -197,10 +217,19 @@ function applyWireRoom(room: WireRoom): void {
   }
 }
 
+function applyWireBpUi(bpUi: BpUiState): void {
+  applyingRemote = true;
+  try {
+    useBpStore.getState().applyRemoteUi(bpUi);
+  } finally {
+    applyingRemote = false;
+  }
+}
+
 function applyWireFullState(fs: WireFullState): void {
   applyingRemote = true;
   try {
-    if (Array.isArray(fs.journal)) useBpStore.getState().hydrate(fs.journal);
+    if (Array.isArray(fs.journal)) useBpStore.getState().hydrate(fs.journal, fs.bpUi);
     useRoomStore.getState().hydrateRemote({
       mode: fs.mode,
       score: fs.score ?? { blue: 0, red: 0 },
@@ -231,6 +260,20 @@ export function initAblyRoom(): void {
   useRoomStore.subscribe((s, prev) => {
     if (applyingRemote || !channel || s === prev) return;
     void publishRoom({ mode: s.mode, score: s.score, rounds: s.rounds });
+  });
+
+  // 盲选就绪/公开 UI 态变化 → 全量快照广播（双方各自锁死与公开状态需实时同步）
+  useBpStore.subscribe((s, prev) => {
+    if (applyingRemote || !channel) return;
+    if (
+      s.isBlueReady === prev.isBlueReady &&
+      s.isRedReady === prev.isRedReady &&
+      s.scrollsRevealed === prev.scrollsRevealed &&
+      s.summonsRevealed === prev.summonsRevealed
+    ) {
+      return;
+    }
+    void publishBpUi(bpUiOf(s));
   });
 }
 
@@ -294,6 +337,7 @@ function registerMessageHandlers(): void {
   if (!channel) return;
   channel.subscribe(ROOM_EVENTS.ACTION, (msg) => applyWireAction(msg.data as WireAction));
   channel.subscribe(ROOM_EVENTS.ROOM, (msg) => applyWireRoom(msg.data as WireRoom));
+  channel.subscribe(ROOM_EVENTS.BP_UI, (msg) => applyWireBpUi(msg.data as BpUiState));
   channel.subscribe(ROOM_EVENTS.FULL_STATE, (msg) => applyWireFullState(msg.data as WireFullState));
 }
 

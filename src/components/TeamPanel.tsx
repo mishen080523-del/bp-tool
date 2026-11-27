@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import type { ReactNode } from 'react';
 import type { Item, Phase, Side } from '../types';
 import { SIDE_NAME } from '../types';
 import type { BpView } from '../store/bpLogic';
+import { useBpStore } from '../store/bpStore';
 import { useRoomStore } from '../store/roomStore';
 
 /** 已选条目小卡（含首字占位） */
@@ -35,7 +37,7 @@ function HiddenSlot() {
       title="盲选阶段，对方选择尚未公开"
       className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-dashed border-slate-600/60 bg-ninja-bg/60"
     >
-      <span className="text-[10px] font-black text-slate-500">🔒</span>
+      <span className="text-[10px] font-black text-slate-500">？？？</span>
     </div>
   );
 }
@@ -49,6 +51,8 @@ function Section({
   tone,
   currentStep,
   hidden,
+  activeText,
+  footer,
 }: {
   title: string;
   phase: Phase;
@@ -58,6 +62,8 @@ function Section({
   tone: 'blue' | 'red';
   currentStep: number;
   hidden?: boolean;
+  activeText?: string;
+  footer?: ReactNode;
 }) {
   const slots = hidden ? Array.from({ length: total }, () => null) : Array.from({ length: total }, (_, i) => items[i] ?? null);
   const toneText = tone === 'blue' ? 'text-blue-400' : 'text-red-400';
@@ -73,7 +79,11 @@ function Section({
       <div className="mb-1.5 flex items-center justify-between">
         <span className={`text-xs font-black tracking-wide ${toneText}`}>
           {title}
-          {active && <span className="ml-1.5 rounded bg-ninja-gold px-1 py-px text-[10px] font-black text-ninja-bg">当前 · 第 {currentStep + 1} 步</span>}
+          {active && (
+            <span className="ml-1.5 rounded bg-ninja-gold px-1 py-px text-[10px] font-black text-ninja-bg">
+              {activeText ?? `当前 · 第 ${currentStep + 1} 步`}
+            </span>
+          )}
           {hidden && <span className="ml-1.5 rounded bg-slate-700 px-1 py-px text-[10px] font-black text-slate-300">未公开</span>}
         </span>
         <span className="text-[10px] text-slate-500">
@@ -94,21 +104,110 @@ function Section({
           ),
         )}
       </div>
+      {footer}
+    </div>
+  );
+}
+
+/** 盲选阶段的就绪按钮 / 状态（仅在到达秘卷/通灵阶段后展示） */
+function ReadyFooter({
+  isLocal,
+  count,
+  ready,
+  revealed,
+  onReady,
+}: {
+  isLocal: boolean;
+  count: number;
+  ready: boolean;
+  revealed: boolean;
+  onReady: () => void;
+}) {
+  if (revealed) {
+    return <div className="mt-1.5 text-center text-[10px] font-black text-emerald-400">🔓 已公开</div>;
+  }
+  if (!isLocal) {
+    return (
+      <div className="mt-1.5 text-center text-[10px] font-bold text-slate-500">
+        {ready ? '✅ 对方已就绪' : '对方选择中…'}
+      </div>
+    );
+  }
+  if (count >= 3) {
+    return ready ? (
+      <div className="mt-1.5 rounded-md border border-amber-500/40 bg-amber-950/30 py-1.5 text-center text-[10px] font-black text-amber-400">
+        ⏳ 已就绪 · 等待对方
+      </div>
+    ) : (
+      <button
+        type="button"
+        onClick={onReady}
+        className="mt-1.5 w-full rounded-md bg-ninja-gold py-1.5 text-xs font-black text-ninja-bg transition-colors hover:bg-ninja-gold2"
+      >
+        ✅ 准备就绪
+      </button>
+    );
+  }
+  return (
+    <div className="mt-1.5 text-center text-[10px] text-slate-500">
+      已选 {count}/3
     </div>
   );
 }
 
 export function TeamPanel({ side, view }: { side: Side; view: BpView }) {
   const isHost = useRoomStore((s) => s.isHost);
+  const setReady = useBpStore((s) => s.setReady);
   const localSide: Side = isHost ? 'blue' : 'red';
   const isBlue = side === 'blue';
+  const isLocal = side === localSide;
   const isTurn = view.currentSide === side && !view.isDone;
   const tone = isBlue ? 'blue' : 'red';
 
-  // 盲选：秘卷/通灵在「对方」面板上隐藏，直到本局双方各选完 3 个才互相公开
+  // 盲选：秘卷/通灵在「对方」面板上隐藏，直到双方都点击“准备就绪”才互相公开
   const opponent = side !== localSide;
   const scrollHidden = opponent && !view.scrollsRevealed;
   const summonHidden = opponent && !view.summonsRevealed;
+
+  // 盲选阶段该方是否已就绪（锁死）
+  const sideReady = isBlue ? view.isBlueReady : view.isRedReady;
+  const reachedAlt = view.phase === 'scroll' || view.phase === 'summon' || view.isDone;
+
+  const scrollFooter = reachedAlt ? (
+    <ReadyFooter
+      isLocal={isLocal}
+      count={view.scrolls[side].length}
+      ready={sideReady}
+      revealed={view.scrollsRevealed}
+      onReady={() => setReady(side)}
+    />
+  ) : null;
+
+  const summonFooter = reachedAlt ? (
+    <ReadyFooter
+      isLocal={isLocal}
+      count={view.summons[side].length}
+      ready={sideReady}
+      revealed={view.summonsRevealed}
+      onReady={() => setReady(side)}
+    />
+  ) : null;
+
+  // 盲选阶段：本地方在自己的面板上高亮，直到其点下“就绪”
+  const scrollActive = view.phase === 'scroll' && isLocal && !view.scrollsRevealed && !sideReady;
+  const summonActive = view.phase === 'summon' && isLocal && !view.summonsRevealed && !sideReady;
+
+  const headerHint = isTurn
+    ? '⚡ 轮到本队行动'
+    : scrollActive || summonActive
+      ? '🔒 本队盲选中'
+      : sideReady && !view.isDone
+        ? '⏳ 已就绪 · 等待对方'
+        : view.isDone
+          ? '—'
+          : opponent
+            ? '等待对方…'
+            : '等待中…';
 
   return (
     <aside
@@ -117,7 +216,11 @@ export function TeamPanel({ side, view }: { side: Side; view: BpView }) {
           ? isBlue
             ? 'border-blue-500/70 bg-ninja-panel turn-glow-blue'
             : 'border-red-500/70 bg-ninja-panel turn-glow-red'
-          : 'border-ninja-line bg-ninja-panel/70'
+          : scrollActive || summonActive
+            ? isBlue
+              ? 'border-blue-500/50 bg-ninja-panel'
+              : 'border-red-500/50 bg-ninja-panel'
+            : 'border-ninja-line bg-ninja-panel/70'
       }`}
     >
       {/* 头部 */}
@@ -132,11 +235,11 @@ export function TeamPanel({ side, view }: { side: Side; view: BpView }) {
         <div className="flex-1">
           <div className={`text-base font-black ${isBlue ? 'text-blue-400' : 'text-red-400'}`}>
             {SIDE_NAME[side]}
-            <span className="ml-2 text-[10px] font-normal text-slate-500">{isBlue ? '房主' : '客机'}</span>
+            <span className="ml-2 text-[10px] font-normal text-slate-500">
+              {isLocal ? (isBlue ? '房主' : '客机') : '对方'}
+            </span>
           </div>
-          <div className="text-[10px] text-slate-500">
-            {isTurn ? '⚡ 轮到本队行动' : view.isDone ? '—' : '等待中…'}
-          </div>
+          <div className="text-[10px] text-slate-500">{headerHint}</div>
         </div>
       </header>
 
@@ -163,20 +266,24 @@ export function TeamPanel({ side, view }: { side: Side; view: BpView }) {
         phase="scroll"
         total={3}
         items={view.scrolls[side]}
-        active={view.phase === 'scroll' && isTurn}
+        active={scrollActive}
         tone={tone}
         currentStep={view.step}
+        activeText={`盲选中 · ${view.scrolls[side].length}/3`}
         hidden={scrollHidden}
+        footer={scrollFooter}
       />
       <Section
         title="🐾 通灵"
         phase="summon"
         total={3}
         items={view.summons[side]}
-        active={view.phase === 'summon' && isTurn}
+        active={summonActive}
         tone={tone}
         currentStep={view.step}
+        activeText={`盲选中 · ${view.summons[side].length}/3`}
         hidden={summonHidden}
+        footer={summonFooter}
       />
     </aside>
   );

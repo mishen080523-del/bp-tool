@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import type { Mode, RoundRecord, Side } from '../types';
 import { deriveView } from './bpLogic';
-import { useBpStore } from './bpStore';
+import { bpUiOf, useBpStore } from './bpStore';
 import { useHistoryStore } from './historyStore';
 
 /** 目标胜局数：BO3 先得 2 胜，BO5 先得 3 胜 */
@@ -43,10 +43,11 @@ export const useRoomStore = create<RoomStore>()((set, get) => ({
   },
 
   recordRound: (winner) => {
-    const { journal } = useBpStore.getState();
+    const bp = useBpStore.getState();
+    const { journal } = bp;
     const { rounds } = get();
-    const view = deriveView(journal, rounds);
-    // 秘卷/通灵同属本局 BP，须全部选完（isDone）才可记分
+    const view = deriveView(journal, rounds, bpUiOf(bp));
+    // 秘卷/通灵同属本局 BP，须全部选完且双方都公开（isDone）才可记分
     if (!view.isDone) return;
 
     const round: RoundRecord = {
