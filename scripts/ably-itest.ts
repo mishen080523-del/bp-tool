@@ -46,8 +46,8 @@ async function waitFor(cond: () => boolean, label: string, timeoutMs = 15000): P
 
 async function hostFlow(): Promise<number> {
   // 1. 预置本地状态（进入房间前的历史状态）
-  useBpStore.getState().ban(NINJA(1)); // 蓝方第1ban
-  useBpStore.getState().ban(NINJA(2)); // 红方第1ban
+  useBpStore.getState().ban('blue', NINJA(1)); // 蓝方第1ban
+  useBpStore.getState().ban('red', NINJA(2)); // 红方第1ban
   useRoomStore.setState({ mode: 'BO5', score: { blue: 1, red: 0 } });
 
   // 2. 创建房间
@@ -65,7 +65,7 @@ async function hostFlow(): Promise<number> {
 
   // 4. 客机加入后，房主再执行一步操作（应实时广播给客机）
   await new Promise((r) => setTimeout(r, 800)); // 留出全量快照下发时间
-  useBpStore.getState().ban(NINJA(3)); // 红方第2ban
+  useBpStore.getState().ban('red', NINJA(3)); // 红方第2ban
 
   // 5. 等待客机的操作到达（第4个 ban，由客机发起）
   const gotClientAction = await waitFor(
@@ -108,7 +108,7 @@ async function clientFlow(): Promise<number> {
   if (!gotHostAction) return 1;
 
   // 4. 客机发起第4个 ban → 广播给房主
-  useBpStore.getState().ban(NINJA(4));
+  useBpStore.getState().ban('blue', NINJA(4));
   mark(true, '客机执行 ban 并广播');
 
   // 5. 房主的 undo 到达 → 流水回落

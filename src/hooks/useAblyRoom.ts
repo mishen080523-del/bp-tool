@@ -112,14 +112,16 @@ let initDone = false;
 function getOrCreateClientId(): string {
   if (myClientId) return myClientId;
   try {
-    myClientId = localStorage.getItem('naruto-bp-ably-client-id') ?? '';
+    // sessionStorage 按标签页隔离：同一浏览器开多个标签页联机时，房主/客机各自身份独立，
+    // 避免共用 localStorage 的同一个 clientId 触发 Ably「单 clientId 并发上限」而互相挤下线。
+    myClientId = sessionStorage.getItem('naruto-bp-ably-client-id') ?? '';
   } catch {
     myClientId = '';
   }
   if (!myClientId) {
     myClientId = crypto.randomUUID ? crypto.randomUUID() : `c-${Date.now()}-${Math.random().toString(36).slice(2)}`;
     try {
-      localStorage.setItem('naruto-bp-ably-client-id', myClientId);
+      sessionStorage.setItem('naruto-bp-ably-client-id', myClientId);
     } catch {
       /* 忽略 */
     }
