@@ -83,20 +83,20 @@ try {
   ok(bodyText().includes('秽土转生'), '形态变体独立显示在候选池（不被折叠）');
 
   // 交互：蓝方 ban 一个忍者 → 横幅应切到红方
-  useBpStore.getState().ban(MOCK_NINJAS[0] as never);
+  useBpStore.getState().ban('blue', MOCK_NINJAS[0] as never);
   await sleep(100);
   ok(bodyText().includes('红方 禁用第 2/4 个忍者'), 'ban 后轮次推进到红方');
   ok(bodyText().includes('测试忍者甲'), '蓝方面板出现已 ban 忍者');
 
   // ⭐ BP 规则回归：同一角色的另一形态是独立单位，可被单独 Ban
-  useBpStore.getState().ban(MOCK_NINJAS[1] as never);
+  useBpStore.getState().ban('red', MOCK_NINJAS[1] as never);
   await sleep(100);
   ok(useBpStore.getState().journal.length === 2, '甲·秽土转生 作为独立单位可再 Ban（流水=2）');
   ok(bodyText().includes('红方 禁用第 3/4 个忍者'), '轮次推进到第 3 步');
 
   // 重复 ban 同一 id → 拒绝
   const len = useBpStore.getState().journal.length;
-  useBpStore.getState().ban(MOCK_NINJAS[0] as never);
+  useBpStore.getState().ban('red', MOCK_NINJAS[0] as never);
   await sleep(50);
   ok(useBpStore.getState().journal.length === len, '重复 ban 被拒绝（流水不变）');
 

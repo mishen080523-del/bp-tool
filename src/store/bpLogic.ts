@@ -222,17 +222,22 @@ export function usedIdsFor(view: BpView, phase: Phase, side: Side): Set<string> 
   }
 }
 
-/** 提交一步「顺序回合」动作（ban/pick）：阶段 + 轮次方 + 池内未占用，通过则返回新流水。 */
+/**
+ * 提交一步「顺序回合」动作（ban/pick）：忍者全局唯一，受当前回合方限制。
+ * 调用方必须显式传入己方 side，且该 side 必须等于当前回合方（currentSide），
+ * 否则拒绝 —— 杜绝「红方视角点击却写入蓝方」的串台。
+ */
 export function commitEntry(
   journal: JournalEntry[],
   rounds: RoundRecord[],
   phase: 'ban' | 'pick',
+  side: Side,
   item: Item,
 ): JournalEntry[] | null {
   const view = deriveView(journal, rounds);
-  if (view.phase !== phase || !view.currentSide) return null;
-  if (usedIdsFor(view, phase, view.currentSide).has(item.id)) return null;
-  return [...journal, { phase, side: view.currentSide, item }];
+  if (view.phase !== phase || view.currentSide !== side) return null;
+  if (usedIdsFor(view, phase, side).has(item.id)) return null;
+  return [...journal, { phase, side, item }];
 }
 
 /**

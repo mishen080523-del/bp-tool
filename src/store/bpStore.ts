@@ -23,8 +23,9 @@ interface BpStore {
   isRedReady: boolean;
   scrollsRevealed: boolean;
   summonsRevealed: boolean;
-  ban: (n: Ninja) => void;
-  pick: (n: Ninja) => void;
+  /** 顺序回合（ban/pick）：side 必须等于当前回合方，否则拒绝 */
+  ban: (side: Side, n: Ninja) => void;
+  pick: (side: Side, n: Ninja) => void;
   /** 盲选：由本地用户（side）选择秘卷/通灵，只改己方数据，绝不改对方 */
   selectScroll: (side: Side, s: Scroll) => void;
   selectSummon: (side: Side, s: Summon) => void;
@@ -61,15 +62,15 @@ export const useBpStore = create<BpStore>()((set) => ({
   scrollsRevealed: false,
   summonsRevealed: false,
 
-  ban: (n) =>
+  ban: (side, n) =>
     set((s) => {
-      const next = commitEntry(s.journal, currentRounds(), 'ban', ninjaToItem(n));
+      const next = commitEntry(s.journal, currentRounds(), 'ban', side, ninjaToItem(n));
       return next ? { journal: next } : s;
     }),
 
-  pick: (n) =>
+  pick: (side, n) =>
     set((s) => {
-      const next = commitEntry(s.journal, currentRounds(), 'pick', ninjaToItem(n));
+      const next = commitEntry(s.journal, currentRounds(), 'pick', side, ninjaToItem(n));
       return next ? { journal: next } : s;
     }),
 
@@ -144,10 +145,8 @@ export const useBpStore = create<BpStore>()((set) => ({
     set((s) => {
       const rounds = currentRounds();
       if (entry.phase === 'ban' || entry.phase === 'pick') {
-        const view = deriveView(s.journal, rounds);
-        // 阶段与轮次方必须与本地推导一致，防止两端状态漂移
-        if (view.phase !== entry.phase || view.currentSide !== entry.side) return s;
-        const next = commitEntry(s.journal, rounds, entry.phase, entry.item);
+        // 顺序回合：阶段 + 回合方必须匹配（commitEntry 内部校验 currentSide === side）
+        const next = commitEntry(s.journal, rounds, entry.phase, entry.side, entry.item);
         return next ? { journal: next } : s;
       }
       if (entry.phase === 'scroll' || entry.phase === 'summon') {

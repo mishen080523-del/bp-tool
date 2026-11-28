@@ -188,15 +188,23 @@ export function PickPool() {
 
   /**
    * 单张卡片点击 → 按当前阶段分发动作。
-   * 关键：盲选（秘卷/通灵）只允许修改「本地用户自己」这一方，绝不写入对方数据。
+   *
+   * 【逻辑A · 忍者】受回合限制：读取 currentTurn（view.currentSide），
+   *   仅当 currentTurn === 本地视角（localSide）时才允许，并把忍者加入该回合方阵容。
+   *   绝不出现红方视角点击却写入蓝方。
+   *
+   * 【逻辑B · 秘卷/通灵】盲选独立：不使用 currentTurn，只写本地视角自己一方，
+   *   与回合无关；遮挡逻辑由 TeamPanel 的 view.scrollsRevealed / summonsRevealed 控制。
    */
   const handleClick = (kind: CatalogKind, id: string) => {
     if (view.isDone || kind !== phaseKind) return;
     if (kind === 'ninja') {
+      // 顺序回合：非本队回合直接忽略
+      if (view.currentSide !== localSide) return;
       const n = ninjas.find((x) => x.id === id);
       if (!n || view.usedNinjaIds.has(id)) return;
-      if (view.phase === 'ban') ban(n);
-      else if (view.phase === 'pick') pick(n);
+      if (view.phase === 'ban') ban(localSide, n);
+      else if (view.phase === 'pick') pick(localSide, n);
     } else if (kind === 'scroll') {
       if (localReady || view.scrollsRevealed) return;
       const s = scrolls.find((x) => x.id === id);
@@ -297,7 +305,9 @@ export function PickPool() {
                       ? 'BP 已结束'
                       : clickableKind !== 'ninja'
                         ? `当前是${view.phaseLabel}，不可操作忍者`
-                        : undefined
+                        : view.currentSide !== localSide
+                          ? '非本队回合 · 等待对方'
+                          : undefined
                   }
                   onClick={() => handleClick('ninja', n.id)}
                 />

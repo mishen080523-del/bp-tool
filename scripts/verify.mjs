@@ -54,8 +54,8 @@ const ok = (cond, label) => { cond ? pass++ : (fail++, console.log('  ✗', labe
 // 完整打完第 1 局（ban→pick→scroll→summon），返回 journal 与 RoundRecord 快照
 function playRound1() {
   let j = [];
-  for (const id of ['b1','b2','b3','b4']) j = commitEntry(j, [], 'ban', N(id));
-  for (const id of ['p1','p2','p3','p4','p5','p6']) j = commitEntry(j, [], 'pick', N(id));
+  for (const [side, id] of [['blue','b1'],['red','b2'],['red','b3'],['blue','b4']]) j = commitEntry(j, [], 'ban', side, N(id));
+  for (const [side, id] of [['blue','p1'],['red','p2'],['red','p3'],['blue','p4'],['blue','p5'],['red','p6']]) j = commitEntry(j, [], 'pick', side, N(id));
   for (const id of ['sb1','sb2','sb3']) j = commitAltEntry(j, [], 'scroll', 'blue', S(id));
   for (const id of ['sr1','sr2','sr3']) j = commitAltEntry(j, [], 'scroll', 'red', S(id));
   for (const id of ['mb1','mb2','mb3']) j = commitAltEntry(j, [], 'summon', 'blue', M(id));
@@ -71,21 +71,21 @@ eq(v.currentSide, 'blue', '初始轮到蓝方');
 eq(v.roundIndex, 0, '初始第 1 局');
 ok(v.hasBan, '第 1 局有 Ban 阶段');
 
-// 2. Ban 顺序：蓝→红→红→蓝
+// 2. Ban 顺序：蓝→红→红→蓝（显式传入当前回合方 side）
 let j = [];
 for (const [i, id] of ['b1','b2','b3','b4'].entries()) {
   v = deriveView(j, []);
   eq(v.currentSide, BAN_ORDER[i], 'ban 第' + (i+1) + '步=' + BAN_ORDER[i]);
-  j = commitEntry(j, [], 'ban', N(id));
+  j = commitEntry(j, [], 'ban', BAN_ORDER[i], N(id));
 }
 v = deriveView(j, []);
 eq(v.phase, 'pick', '4ban后进入pick');
 
-// 3. Pick 顺序：蓝→红→红→蓝→蓝→红
+// 3. Pick 顺序：蓝→红→红→蓝→蓝→红（显式传入当前回合方 side）
 for (const [i, id] of ['p1','p2','p3','p4','p5','p6'].entries()) {
   v = deriveView(j, []);
   eq(v.currentSide, PICK_ORDER[i], 'pick第' + (i+1) + '步=' + PICK_ORDER[i]);
-  j = commitEntry(j, [], 'pick', N(id));
+  j = commitEntry(j, [], 'pick', PICK_ORDER[i], N(id));
 }
 v = deriveView(j, []);
 eq(v.phase, 'scroll', '6pick后进入秘卷');
@@ -114,11 +114,12 @@ eq(v.phase, 'done', '双方通灵就绪后 done');
 ok(v.isDone, 'isDone=true');
 ok(v.summonsRevealed, '双方就绪后 summonsRevealed=true');
 
-// 6. 第 1 局去重 + 跨阶段
-eq(commitEntry([], [], 'pick', N('x')), null, 'ban阶段选忍者(pick)被拒绝');
-let jb = commitEntry([], [], 'ban', N('dup'));
-ok(commitEntry(jb, [], 'ban', N('dup')) === null, '重复 ban 被拒绝');
-ok(commitEntry(jb, [], 'pick', N('dup')) === null, '已 ban 忍者不可 pick');
+// 6. 第 1 局去重 + 跨阶段 + 回合校验（逻辑A：非当前回合方不可操作）
+ok(commitEntry([], [], 'ban', 'red', N('x')) === null, '蓝方回合红方不可 ban（回合校验，防串台）');
+eq(commitEntry([], [], 'pick', 'blue', N('x')), null, 'ban阶段选忍者(pick)被拒绝');
+let jb = commitEntry([], [], 'ban', 'blue', N('dup'));
+ok(commitEntry(jb, [], 'ban', 'red', N('dup')) === null, '重复 ban 被拒绝');
+ok(commitEntry(jb, [], 'pick', 'blue', N('dup')) === null, '已 ban 忍者不可 pick');
 
 // 7. 打完第 1 局 → 第 2 局直接跳过 Ban，进入 Pick
 const r1 = playRound1();
@@ -126,16 +127,16 @@ v = deriveView([], [r1.round]);
 eq(v.roundIndex, 1, '第 2 局 roundIndex=1');
 ok(!v.hasBan, '第 2 局无 Ban 阶段');
 eq(v.phase, 'pick', '第 2 局直接进入 pick');
-ok(commitEntry([], [r1.round], 'ban', N('z')) === null, '第 2 局 ban 被拒绝');
+ok(commitEntry([], [r1.round], 'ban', 'blue', N('z')) === null, '第 2 局 ban 被拒绝');
 
 // 8. 忍者池全局共用（跨小局）
-ok(commitEntry([], [r1.round], 'pick', N('b1')) === null, '第 2 局不可 pick 第 1 局已 ban 的 b1');
-ok(commitEntry([], [r1.round], 'pick', N('p1')) === null, '第 2 局不可 pick 第 1 局已选的 p1');
-ok(commitEntry([], [r1.round], 'pick', N('n1')) !== null, '第 2 局可 pick 全新忍者 n1');
+ok(commitEntry([], [r1.round], 'pick', 'blue', N('b1')) === null, '第 2 局不可 pick 第 1 局已 ban 的 b1');
+ok(commitEntry([], [r1.round], 'pick', 'blue', N('p1')) === null, '第 2 局不可 pick 第 1 局已选的 p1');
+ok(commitEntry([], [r1.round], 'pick', 'blue', N('n1')) !== null, '第 2 局可 pick 全新忍者 n1');
 
 // 9. 秘卷/通灵为个人独立池（自己不可复用，对方不受限）
 let j2 = [];
-for (const id of ['n1','n2','n3','n4','n5','n6']) j2 = commitEntry(j2, [r1.round], 'pick', N(id));
+for (const [side, id] of [['blue','n1'],['red','n2'],['red','n3'],['blue','n4'],['blue','n5'],['red','n6']]) j2 = commitEntry(j2, [r1.round], 'pick', side, N(id));
 v = deriveView(j2, [r1.round], UI0);
 eq(v.phase, 'scroll', '第 2 局 pick 完成后进入秘卷');
 eq(v.currentSide, null, '第 2 局秘卷无单一行动方');
@@ -147,8 +148,8 @@ ok(commitAltEntry(j2, [r1.round], 'scroll', 'red', S('sb2')) !== null, '红方�
 
 // 10. 盲选：每方最多 3 个；公开条件 = 双方各 3 选完且双方都 Ready
 let j2b = [];
-for (const id of ['b1','b2','b3','b4']) j2b = commitEntry(j2b, [], 'ban', N(id));
-for (const id of ['p1','p2','p3','p4','p5','p6']) j2b = commitEntry(j2b, [], 'pick', N(id));
+for (const [side, id] of [['blue','b1'],['red','b2'],['red','b3'],['blue','b4']]) j2b = commitEntry(j2b, [], 'ban', side, N(id));
+for (const [side, id] of [['blue','p1'],['red','p2'],['red','p3'],['blue','p4'],['blue','p5'],['red','p6']]) j2b = commitEntry(j2b, [], 'pick', side, N(id));
 for (const id of ['s1','s2','s3']) j2b = commitAltEntry(j2b, [], 'scroll', 'blue', S(id));
 ok(commitAltEntry(j2b, [], 'scroll', 'blue', S('s4')) === null, '蓝方秘卷最多选 3 个');
 ok(deriveView(j2b, [], UI0).scrollsRevealed === false, '未就绪前 scrollsRevealed=false');
