@@ -23,7 +23,7 @@ export default function App() {
     <div className="flex h-full flex-col">
       <TopBar onOpenHistory={() => setHistoryOpen(true)} onOpenRoom={() => setRoomOpen(true)} />
 
-      <main className="mx-auto grid w-full max-w-[1700px] flex-1 grid-cols-1 gap-2 overflow-y-auto p-2 lg:grid-cols-[minmax(240px,1fr)_minmax(440px,2fr)_minmax(240px,1fr)] lg:overflow-hidden">
+      <main className="mx-auto grid w-full max-w-[1700px] flex-1 grid-cols-1 gap-2 overflow-y-auto overflow-x-hidden p-2 lg:grid-cols-[minmax(240px,1fr)_minmax(440px,2fr)_minmax(240px,1fr)] lg:overflow-hidden">
         <div className="order-2 lg:order-1 lg:min-h-0 lg:overflow-y-auto">
           <TeamPanel side="blue" view={view} />
         </div>

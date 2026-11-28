@@ -19,6 +19,13 @@ body,
   height: 100%;
 }
 
+html,
+body {
+  /* 移动端：任何子元素都不得撑破视口宽度，杜绝横向滚动条 */
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 body {
   background: var(--color-ninja-bg);
   color: #e5e7eb;
@@ -26,6 +33,14 @@ body {
   background-image:
     radial-gradient(ellipse 80% 50% at 50% -10%, rgba(245, 166, 35, 0.08), transparent),
     radial-gradient(ellipse 60% 40% at 50% 110%, rgba(59, 130, 246, 0.05), transparent);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  /* 图片永不撑破容器 */
+  max-width: 100%;
+  display: block;
 }
 
 /* 金橙发光描边（当前轮次方高亮） */

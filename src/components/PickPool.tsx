@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CatalogKind, Rank, Side } from '../types';
 import { SIDE_NAME } from '../types';
 import { useCatalogStore } from '../store/catalogStore';
@@ -13,6 +13,9 @@ const TABS: { kind: CatalogKind; label: string }[] = [
 ];
 
 const EMPTY_SET = new Set<string>();
+
+/** 移动端性能：候选池分批渲染，每次只挂载这么多张卡片（滚动触底继续加载） */
+const PAGE_SIZE = 48;
 
 /** 顶部轮次横幅：当前局 / 当前阶段 / 轮到哪一方 / 进度 */
 function TurnBanner() {
@@ -101,6 +104,13 @@ export function PickPool() {
   const [search, setSearch] = useState('');
   const [rankFilter, setRankFilter] = useState<Rank | 'all'>('all');
 
+  // 候选池分页：移动端 473 张忍者卡一次性渲染会白屏/卡死，改为滚动触底懒加载
+  const [limit, setLimit] = useState(PAGE_SIZE);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    setLimit(PAGE_SIZE);
+  }, [search, rankFilter, tab, view.phase]);
+
   const clickableKind = view.isDone ? null : phaseKind;
 
   // 盲选：秘卷/通灵为个人独立池，仅灰显「本地用户自己」已选过的（对方选过的不影响自己）
@@ -144,6 +154,37 @@ export function PickPool() {
     const q = search.trim();
     return q ? summons.filter((s) => s.name.includes(q)) : summons;
   }, [summons, search]);
+
+  // 当前 Tab 的完整列表长度（用于判断是否还有更多可加载）
+  const currentTotal =
+    tab === 'ninja' ? filteredNinjas.length : tab === 'scroll' ? filteredScrolls.length : filteredSummons.length;
+
+  // 分页可见切片：始终只渲染前 limit 张，滚动触底再追加
+  const visibleNinjas = useMemo(() => filteredNinjas.slice(0, limit), [filteredNinjas, limit]);
+  const visibleScrolls = useMemo(() => filteredScrolls.slice(0, limit), [filteredScrolls, limit]);
+  const visibleSummons = useMemo(() => filteredSummons.slice(0, limit), [filteredSummons, limit]);
+
+  // 触底懒加载：哨兵元素进入视口（含 360px 预加载余量）就追加一批。
+  // root=null（视口）能同时覆盖桌面端内层滚动容器与移动端外层页面滚动两种滚动容器。
+  useEffect(() => {
+    const el = sentinelRef.current;
+    if (!el || limit >= currentTotal) return;
+    // 兜底：极老内核（部分旧微信 X5）可能没有 IntersectionObserver，直接全量渲染
+    if (typeof IntersectionObserver === 'undefined') {
+      setLimit(currentTotal);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setLimit((n) => Math.min(n + PAGE_SIZE, currentTotal));
+        }
+      },
+      { rootMargin: '0px 0px 360px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [limit, currentTotal]);
 
   /**
    * 单张卡片点击 → 按当前阶段分发动作。
@@ -235,9 +276,9 @@ export function PickPool() {
 
       {/* 卡片网格 */}
       <div className="min-h-0 flex-1 overflow-y-auto pr-1">
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(88px,1fr))] gap-2 pb-2">
+        <div className="grid grid-cols-3 gap-2 pb-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 2xl:grid-cols-8">
           {tab === 'ninja' &&
-            filteredNinjas.map((n) => {
+            visibleNinjas.map((n) => {
               const banned = view.bannedNinjaIds.has(n.id);
               const used = view.usedNinjaIds.has(n.id);
               return (
@@ -263,7 +304,7 @@ export function PickPool() {
               );
             })}
           {tab === 'scroll' &&
-            filteredScrolls.map((s) => {
+            visibleScrolls.map((s) => {
               const used = usedScrollIds.has(s.id);
               return (
                 <EntityCard
@@ -287,7 +328,7 @@ export function PickPool() {
               );
             })}
           {tab === 'summon' &&
-            filteredSummons.map((s) => {
+            visibleSummons.map((s) => {
               const used = usedSummonIds.has(s.id);
               return (
                 <EntityCard
@@ -311,6 +352,14 @@ export function PickPool() {
               );
             })}
         </div>
+        {limit < currentTotal && (
+          <div
+            ref={sentinelRef}
+            className="flex h-10 items-center justify-center text-[10px] text-slate-500"
+          >
+            继续滚动加载更多…
+          </div>
+        )}
         {tab === 'ninja' && filteredNinjas.length === 0 && (
           <p className="py-8 text-center text-xs text-slate-500">没有匹配的忍者</p>
         )}

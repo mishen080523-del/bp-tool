@@ -62,6 +62,8 @@ export function EntityCard({
             src={img}
             alt={name}
             loading="lazy"
+            decoding="async"
+            draggable={false}
             onError={() => setImgError(true)}
             className="h-full w-full object-cover"
           />
