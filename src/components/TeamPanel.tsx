@@ -161,7 +161,7 @@ export function TeamPanel({ side, view }: { side: Side; view: BpView }) {
   const localSide: Side = isHost ? 'blue' : 'red';
   const isBlue = side === 'blue';
   const isLocal = side === localSide;
-  const isTurn = view.currentSide === side && !view.isDone;
+  const isTurn = view.currentTurn === side && !view.isDone;
   const tone = isBlue ? 'blue' : 'red';
 
   // 盲选：秘卷/通灵在「对方」面板上隐藏，直到双方都点击“准备就绪”才互相公开

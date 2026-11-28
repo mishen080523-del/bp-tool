@@ -18,6 +18,11 @@ import type { Item, JournalEntry, Phase, RoundRecord, Side, SideItems } from '..
  *    累计池随之自动累加，无需额外同步字段。
  */
 
+/**
+ * 【绝对回合制】Ban/Pick 的当前回合方由固定顺序表按「已完成步数 step」严格推导，
+ * 同一方连选时顺序表中会出现连续的同一 side（如红方连选 2 个），此时 currentTurn
+ * 保持不变，绝不按「上一步是谁 → 下一步切给对方」交替切换。
+ */
 export const BAN_ORDER: Side[] = ['blue', 'red', 'red', 'blue'];
 export const PICK_ORDER: Side[] = ['blue', 'red', 'red', 'blue', 'blue', 'red'];
 /** 盲选阶段双方各选 3 个（蓝/红各自独立，不再轮流） */
@@ -58,7 +63,9 @@ export interface BpView {
   phase: Phase;
   step: number; // 当前阶段第几步（0 起）
   total: number; // 当前阶段总步数
-  currentSide: Side | null; // 顺序回合（ban/pick）的当前行动方；盲选阶段为 null
+  /** 当前回合方（currentTurn）：顺序回合（ban/pick）的唯一行动方；盲选阶段为 null。
+   *  由 BAN_ORDER / PICK_ORDER[step] 严格推导，连选时保持不变，绝不按上一步交替。 */
+  currentTurn: Side | null;
   /** 当前局（本局草稿）的 Ban/Pick/秘卷/通灵 */
   bans: SideItems;
   picks: SideItems;
@@ -130,29 +137,29 @@ export function deriveView(
   let phase: Phase;
   let step = 0;
   let total = 0;
-  let currentSide: Side | null = null;
+  let currentTurn: Side | null = null;
 
   if (hasBan && banEntries.length < BAN_TOTAL) {
     phase = 'ban';
     step = banEntries.length;
     total = BAN_TOTAL;
-    currentSide = BAN_ORDER[step];
+    currentTurn = BAN_ORDER[step];
   } else if (pickEntries.length < PICK_TOTAL) {
     phase = 'pick';
     step = pickEntries.length;
     total = PICK_TOTAL;
-    currentSide = PICK_ORDER[step];
+    currentTurn = PICK_ORDER[step];
   } else if (scrollEntries.length < ALT_TOTAL || !ui.scrollsRevealed) {
     // 秘卷盲选：双方各自独立选 3 个；双方都 Ready 前停留在此阶段（互不可见）
     phase = 'scroll';
     step = scrollEntries.length;
     total = ALT_TOTAL;
-    currentSide = null;
+    currentTurn = null;
   } else if (summonEntries.length < ALT_TOTAL || !ui.summonsRevealed) {
     phase = 'summon';
     step = summonEntries.length;
     total = ALT_TOTAL;
-    currentSide = null;
+    currentTurn = null;
   } else {
     phase = 'done';
   }
@@ -184,7 +191,7 @@ export function deriveView(
     phase,
     step,
     total,
-    currentSide,
+    currentTurn,
     bans: bySide(banEntries),
     picks: bySide(pickEntries),
     scrolls: bySide(scrollEntries),
@@ -223,9 +230,13 @@ export function usedIdsFor(view: BpView, phase: Phase, side: Side): Set<string> 
 }
 
 /**
- * 提交一步「顺序回合」动作（ban/pick）：忍者全局唯一，受当前回合方限制。
- * 调用方必须显式传入己方 side，且该 side 必须等于当前回合方（currentSide），
- * 否则拒绝 —— 杜绝「红方视角点击却写入蓝方」的串台。
+ * 提交一步「顺序回合」动作（ban/pick）：忍者全局唯一，受当前回合方（currentTurn）限制。
+ *
+ * 绝对回合制：入池归属**死死盯住 currentTurn**，绝不读取上一步/交替推演。
+ *  - 调用方传入的 side 仅作为「该方是否有权在本回合行动」的校验（side 必须 === currentTurn，否则拒绝）；
+ *  - 真正写入 journal 的 side 一律取 `view.currentTurn`，从源头杜绝「红方连选第 2 个却写进蓝方」的串台。
+ *  - currentTurn 由固定顺序表 BAN_ORDER / PICK_ORDER[step] 推导：同一方连选时 currentTurn 保持不变，
+ *    只有该方选满顺序表规定的连续数量后，currentTurn 才会切给对方。
  */
 export function commitEntry(
   journal: JournalEntry[],
@@ -235,9 +246,9 @@ export function commitEntry(
   item: Item,
 ): JournalEntry[] | null {
   const view = deriveView(journal, rounds);
-  if (view.phase !== phase || view.currentSide !== side) return null;
-  if (usedIdsFor(view, phase, side).has(item.id)) return null;
-  return [...journal, { phase, side, item }];
+  if (view.phase !== phase || view.currentTurn !== side) return null;
+  if (usedIdsFor(view, phase, view.currentTurn).has(item.id)) return null;
+  return [...journal, { phase, side: view.currentTurn, item }];
 }
 
 /**

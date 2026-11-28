@@ -20,7 +20,7 @@ const PAGE_SIZE = 48;
 /** 顶部轮次横幅：当前局 / 当前阶段 / 轮到哪一方 / 进度 */
 function TurnBanner() {
   const view = useBpView();
-  const side = view.currentSide;
+  const side = view.currentTurn;
   const sideColor =
     side === 'blue' ? 'text-blue-400' : side === 'red' ? 'text-red-400' : 'text-ninja-gold';
 
@@ -189,9 +189,9 @@ export function PickPool() {
   /**
    * 单张卡片点击 → 按当前阶段分发动作。
    *
-   * 【逻辑A · 忍者】受回合限制：读取 currentTurn（view.currentSide），
+   * 【逻辑A · 忍者】受回合限制：读取 currentTurn（view.currentTurn），
    *   仅当 currentTurn === 本地视角（localSide）时才允许，并把忍者加入该回合方阵容。
-   *   绝不出现红方视角点击却写入蓝方。
+   *   currentTurn 由固定顺序表推导、连选时不变，绝不出现红方连点两个却串到蓝方。
    *
    * 【逻辑B · 秘卷/通灵】盲选独立：不使用 currentTurn，只写本地视角自己一方，
    *   与回合无关；遮挡逻辑由 TeamPanel 的 view.scrollsRevealed / summonsRevealed 控制。
@@ -199,8 +199,8 @@ export function PickPool() {
   const handleClick = (kind: CatalogKind, id: string) => {
     if (view.isDone || kind !== phaseKind) return;
     if (kind === 'ninja') {
-      // 顺序回合：非本队回合直接忽略
-      if (view.currentSide !== localSide) return;
+      // 顺序回合：非本队回合直接忽略（入池归属由 commitEntry 死死盯住 currentTurn 决定）
+      if (view.currentTurn !== localSide) return;
       const n = ninjas.find((x) => x.id === id);
       if (!n || view.usedNinjaIds.has(id)) return;
       if (view.phase === 'ban') ban(localSide, n);
@@ -305,7 +305,7 @@ export function PickPool() {
                       ? 'BP 已结束'
                       : clickableKind !== 'ninja'
                         ? `当前是${view.phaseLabel}，不可操作忍者`
-                        : view.currentSide !== localSide
+                        : view.currentTurn !== localSide
                           ? '非本队回合 · 等待对方'
                           : undefined
                   }

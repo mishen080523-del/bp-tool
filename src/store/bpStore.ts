@@ -145,7 +145,7 @@ export const useBpStore = create<BpStore>()((set) => ({
     set((s) => {
       const rounds = currentRounds();
       if (entry.phase === 'ban' || entry.phase === 'pick') {
-        // 顺序回合：阶段 + 回合方必须匹配（commitEntry 内部校验 currentSide === side）
+        // 顺序回合：阶段 + 回合方必须匹配（commitEntry 内部校验 currentTurn === side，入池归属一律取 currentTurn）
         const next = commitEntry(s.journal, rounds, entry.phase, entry.side, entry.item);
         return next ? { journal: next } : s;
       }
