@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>克星 · 火影武斗赛克制查询助手</title>
+<style>
+:root{
+  --bg:#0c0a09; --card:#17130f; --card2:#221a15;
+  --ink:#f6efe4; --dim:#b3a48f; --faint:#7a6f5e;
+  --accent:#ff7a18; --accent2:#ff4d3d; --accent3:#ffb066;
+  --line:rgba(246,239,228,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  background:#080605; color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  line-height:1.6; display:flex; justify-content:center;
+  -webkit-font-smoothing:antialiased;
+}
+#app{width:100%;max-width:480px;min-height:100vh;background:var(--bg);position:relative;display:flex;flex-direction:column;
+  background-image:linear-gradient(rgba(255,122,24,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,122,24,.035) 1px,transparent 1px);
+  background-size:48px 48px;}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:13px 16px;background:rgba(12,10,9,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:900;letter-spacing:1px}
+.logo svg{width:22px;height:22px;color:var(--accent)}
+.logo b{background:linear-gradient(120deg,#fff,var(--accent3),var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hsub{font-size:11px;color:var(--faint);margin-left:auto}
+main{flex:1;padding:16px 16px 96px;overflow-x:hidden}
+.view{display:none}
+.view.active{display:block}
+
+.hero-tag{display:inline-block;font-size:11px;color:var(--accent);border:1px solid rgba(255,122,24,.4);padding:3px 10px;border-radius:100px;margin-bottom:8px}
+.sec-title{font-size:20px;font-weight:800;margin:22px 0 4px}
+.sec-title:first-child{margin-top:0}
+.sec-desc{font-size:13px;color:var(--faint);margin-bottom:12px}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border:0;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;transition:transform .12s,opacity .12s,filter .15s;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 8px 24px rgba(255,77,61,.25)}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+nav.tab{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;background:rgba(12,10,9,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+nav.tab button{flex:1;padding:9px 0 11px;background:none;border:0;color:var(--faint);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;transition:color .15s}
+nav.tab button svg{width:22px;height:22px}
+nav.tab button.active{color:var(--accent)}
+
+#toast{position:fixed;top:66px;left:50%;transform:translateX(-50%) translateY(-12px);background:#1c1611;border:1px solid var(--line);color:var(--ink);padding:11px 20px;border-radius:100px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:100;max-width:86%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.query-box,.report-box,.result-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:4px}
+.vs{text-align:center;font-size:13px;font-weight:900;color:var(--accent);margin:10px 0;letter-spacing:2px}
+
+.picker{position:relative}
+.picker-field{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;transition:border-color .15s}
+.picker-field:hover{border-color:var(--accent)}
+.picker-field:active{transform:scale(.99)}
+.picker-field .pname{flex:1;font-size:15px;font-weight:600;color:var(--ink);display:flex;flex-direction:column;line-height:1.3}
+.picker-field .pname small{font-size:11px;color:var(--faint);font-weight:400}
+.picker-field .chev{width:16px;height:16px;color:var(--faint);flex:none}
+.avatar{width:34px;height:34px;border-radius:50%;overflow:hidden;position:relative;flex:none;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+.avatar .fb{font-size:14px}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.avatar.s{box-shadow:0 0 0 2px #eab308}
+.avatar.a{box-shadow:0 0 0 2px #a78bfa}
+.avatar.b{box-shadow:0 0 0 2px #60a5fa}
+.avatar.c{box-shadow:0 0 0 2px #9ca3af}
+.avatar.lg{width:56px;height:56px}
+.avatar.lg .fb{font-size:22px}
+.avatar.ph{background:var(--card);color:var(--faint);font-size:16px}
+.rank-badge{font-size:10px;font-weight:800;padding:1px 6px;border-radius:100px;color:#0c0a09;flex:none}
+.rank-badge.s{background:#eab308}
+.rank-badge.a{background:#a78bfa}
+.rank-badge.b{background:#60a5fa}
+.rank-badge.c{background:#9ca3af}
+.drop{position:absolute;top:calc(100%+6px);left:0;right:0;background:#1c1611;border:1px solid var(--line);border-radius:12px;z-index:50;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.55)}
+.dsearch{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.dsearch svg{width:16px;height:16px;color:var(--faint);flex:none}
+.dsearch input{flex:1;background:none;border:0;color:var(--ink);font-size:14px;outline:none}
+.dfilter{display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.dfilter button{flex:1;padding:5px;background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--dim);font-size:12px;cursor:pointer}
+.dfilter button.on{border-color:var(--accent);color:var(--accent)}
+.dlist{max-height:280px;overflow-y:auto}
+.pitem{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer}
+.pitem:hover{background:var(--card2)}
+.pitem:active{background:var(--card2)}
+.pi{flex:1}
+.pin{font-size:14px;font-weight:600;color:var(--ink)}
+.empty{padding:20px;text-align:center;color:var(--faint);font-size:13px}
+
+.rank-list{margin-bottom:4px}
+.rank-item{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;transition:border-color .15s,transform .12s}
+.rank-item:hover{border-color:var(--accent)}
+.rank-item:active{transform:scale(.98)}
+.rank-no{width:20px;font-size:14px;font-weight:800;color:var(--accent);flex:none}
+.rank-mid{flex:1;min-width:0}
+.rank-name{font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-sub{font-size:12px;color:var(--faint)}
+.rank-rage{font-size:13px;font-weight:800;flex:none}
+.vtag{font-size:12px;padding:3px 9px;border-radius:100px;border:1px solid var(--line);font-weight:700;flex:none}
+.vtag.v-克{color:#ffb066;border-color:rgba(255,176,102,.4)}
+.vtag.v-被克{color:#ff4d3d;border-color:rgba(255,77,61,.4)}
+.vtag.v-五五开{color:#b3a48f}
+
+.back{display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--dim);font-size:14px;padding:0 0 14px;cursor:pointer}
+.back svg{width:18px;height:18px}
+
+.rc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:16px}
+.rc-ninja{flex:1;text-align:center}
+.rc-ninja .avatar{margin:0 auto 8px}
+.rc-ninja .nm{font-size:15px;font-weight:700;line-height:1.3}
+.rc-ninja .fm{font-size:12px;color:var(--faint)}
+.rc-vs{font-size:20px;font-weight:900;color:var(--accent);padding-top:20px}
+.rc-verdict{text-align:center;font-size:34px;font-weight:900;margin:4px 0 14px}
+.rc-verdict.v-克{color:#ffb066}
+.rc-verdict.v-被克{color:#ff4d3d}
+.rc-verdict.v-五五开{color:#b3a48f}
+.rc-stats{display:flex;gap:10px;margin-bottom:16px}
+.stat{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.stat .sv{font-size:26px;font-weight:900;color:var(--accent3)}
+.stat .sl{font-size:12px;color:var(--faint);margin-top:2px}
+.rc-tip{background:rgba(255,122,24,.06);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.rt-label{font-size:12px;color:var(--accent);font-weight:700;margin-bottom:6px}
+.rc-tip p{font-size:14px;color:var(--dim);line-height:1.7}
+.rc-note{text-align:center;font-size:12px;color:var(--faint)}
+.result-actions{display:flex;gap:10px}
+.result-actions .btn{flex:1}
+
+.report-box .flabel,.poster-form .flabel{display:block;font-size:13px;color:var(--dim);margin:14px 0 8px;font-weight:600}
+.report-box .flabel:first-child{margin-top:0}
+.flabel b{color:var(--accent);font-weight:800}
+.seg{display:flex;gap:8px;margin-bottom:4px}
+.seg button{flex:1;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--dim);font-size:14px;font-weight:600;cursor:pointer;transition:all .15s}
+.seg button.on{border-color:var(--accent);color:var(--ink);background:rgba(255,122,24,.12)}
+.seg.rage button.on{border-color:var(--accent2);color:#fff;background:rgba(255,77,61,.16)}
+.seg button:active{transform:scale(.97)}
+input[type=text],textarea{width:100%;padding:13px 14px;background:var(--card2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:15px;font-family:inherit}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--accent)}
+input::placeholder,textarea::placeholder{color:var(--faint)}
+.cause-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.cause-chips button{padding:6px 12px;background:var(--card);border:1px solid var(--line);border-radius:100px;color:var(--dim);font-size:12px;cursor:pointer}
+.cause-chips button:hover{color:var(--ink);border-color:var(--accent)}
+
+.poster-preview{background:#080605;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:4px}
+.poster-preview img{width:100%;display:block}
+.poster-form{padding:4px 0}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;background:var(--card2);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--accent);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);cursor:pointer}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4-3 5-3 9a5 5 0 0 0 10 0c0-2-1-3-2-4 1 3-2 3-2 5 0 2 1 3 1 3-2 0-4-1-4-3 0-4 3-5 3-9z"/></svg><b>克星</b></div>
+    <div class="hsub">火影武斗赛克制查询助手 · V0.1 演示</div>
+  </header>
+
+  <main>
+    <!-- 首页 -->
+    <section class="view active" id="view-home">
+      <div class="hero-tag">已收录 <b id="ninja-count">0</b> 名独立忍者（S / A 级）· 众包聚合估算值</div>
+      <h2 class="sec-title">克制查询</h2>
+      <p class="sec-desc">选我方 + 敌方忍者，一眼看清谁克谁、怎么打</p>
+      <div class="query-box">
+        <div class="picker" id="pick-a"></div>
+        <div class="vs">VS</div>
+        <div class="picker" id="pick-b"></div>
+        <div style="height:14px"></div>
+        <button class="btn btn-primary" id="btn-query"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>查询克制关系</button>
+      </div>
+
+      <h2 class="sec-title">最破防对位榜</h2>
+      <p class="sec-desc">输给谁最上头（来自众包上报，点它可带入）</p>
+      <div class="rank-list" id="rank-rage"></div>
+
+      <h2 class="sec-title">热门克制榜</h2>
+      <p class="sec-desc">大家最常查的克制对位</p>
+      <div class="rank-list" id="rank-hot"></div>
+    </section>
+
+    <!-- 查询结果页 -->
+    <section class="view" id="view-result">
+      <button class="back" id="btn-back-result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>换对位</button>
+      <div id="result-body"></div>
+    </section>
+
+    <!-- 众包上报页 -->
+    <section class="view" id="view-report">
+      <h2 class="sec-title">众包上报</h2>
+      <p class="sec-desc">打完一局点一下，帮大家算出最破防对位</p>
+      <div class="report-box">
+        <label class="flabel">我方忍者</label>
+        <div class="picker" id="pick-ra"></div>
+        <label class="flabel">敌方忍者</label>
+        <div class="picker" id="pick-rb"></div>
+        <label class="flabel">输赢</label>
+        <div class="seg" id="seg-result">
+          <button data-r="输">输</button>
+          <button data-r="赢">赢</button>
+        </div>
+        <label class="flabel">红温程度</label>
+        <div class="seg rage" id="seg-rage">
+          <button data-rage="1">1 无感</button>
+          <button data-rage="2">2 小上头</button>
+          <button data-rage="3">3 上头</button>
+          <button data-rage="4">4 很上头</button>
+          <button data-rage="5">5 红温爆炸</button>
+        </div>
+        <label class="flabel">离谱死因（可选）</label>
+        <input type="text" id="cause" placeholder="这局怎么没的？">
+        <div class="cause-chips" id="cause-chips">
+          <button>月读控到死</button><button>被秒杀</button><button>对面太脏</button><button>我卡了</button><button>被克制</button><button>纯运气</button>
+        </div>
+        <button class="btn btn-primary" id="btn-report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>提交上报</button>
+        <div style="height:10px"></div>
+        <button class="btn btn-ghost" id="btn-report-poster" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5-9 9"/></svg>生成破防海报</button>
+      </div>
+    </section>
+
+    <!-- 破防海报生成页 -->
+    <section class="view" id="view-poster">
+      <h2 class="sec-title">破防海报</h2>
+      <p class="sec-desc">一键生成，保存分享到群里吐槽</p>
+      <div class="poster-preview"><img id="poster-img" alt="破防海报预览"></div>
+      <div class="poster-form">
+        <label class="flabel">红温指数 <b id="rage-val">60</b></label>
+        <input type="range" id="rage-slider" min="0" max="100" value="60">
+        <label class="flabel">离谱死因</label>
+        <input type="text" id="poster-cause" placeholder="这局怎么没的？">
+        <label class="flabel">克制建议</label>
+        <textarea id="poster-tip" rows="3" placeholder="下次怎么打？"></textarea>
+      </div>
+      <div style="height:14px"></div>
+      <button class="btn btn-primary" id="btn-save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>保存图片（手机可长按海报保存）</button>
+    </section>
+  </main>
+
+  <nav class="tab">
+    <button data-v="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>首页</span></button>
+    <button data-v="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v4H9z"/><path d="M8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="M12 12v6"/><path d="M9 15l3-3 3 3"/></svg><span>上报</span></button>
+    <button data-v="poster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5-9 9"/></svg><span>海报</span></button>
+  </nav>
+  <div id="toast"></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- 图标 ---------- */
+  var IC = {
+    chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>'
+  };
+
+  /* ---------- 忍者数据（由构建脚本注入真实数据） ---------- */
+  var NINJAS = [{"id":"90431001","name":"艾","rank":"S","img":"img/ninjas/90431001.webp"},{"id":"90193001","name":"半藏","rank":"S","img":"img/ninjas/90193001.webp"},{"id":"90011001","name":"波风水门","rank":"S","img":"img/ninjas/90011001.webp"},{"id":"90002001","name":"春野樱","rank":"S","img":"img/ninjas/90002001.webp"},{"id":"90021001","name":"大蛇丸","rank":"S","img":"img/ninjas/90021001.webp"},{"id":"99051001","name":"大筒木金式","rank":"S","img":"img/ninjas/99051001.webp"},{"id":"99052001","name":"大筒木浦式","rank":"S","img":"img/ninjas/99052001.webp"},{"id":"90443001","name":"大筒木舍人","rank":"S","img":"img/ninjas/90443001.webp"},{"id":"99050001","name":"大筒木桃式","rank":"S","img":"img/ninjas/99050001.webp"},{"id":"90392001","name":"大野木","rank":"S","img":"img/ninjas/90392001.webp"},{"id":"90012001","name":"纲手","rank":"S","img":"img/ninjas/90012001.webp"},{"id":"90103001","name":"鬼灯幻月","rank":"S","img":"img/ninjas/90103001.webp"},{"id":"90556001","name":"金角","rank":"S","img":"img/ninjas/90556001.webp"},{"id":"90182001","name":"金角·银角","rank":"S","img":"img/ninjas/90182001.webp"},{"id":"90465001","name":"烈斗","rank":"S","img":"img/ninjas/90465001.webp"},{"id":"90256001","name":"罗砂","rank":"S","img":"img/ninjas/90256001.webp"},{"id":"90013001","name":"迈特凯","rank":"S","img":"img/ninjas/90013001.webp"},{"id":"90428001","name":"佩恩","rank":"S","img":"img/ninjas/90428001.webp"},{"id":"90321001","name":"佩恩·天道","rank":"S","img":"img/ninjas/90321001.webp"},{"id":"90009001","name":"旗木卡卡西","rank":"S","img":"img/ninjas/90009001.webp"},{"id":"90025001","name":"千手扉间","rank":"S","img":"img/ninjas/90025001.webp"},{"id":"90024001","name":"千手柱间","rank":"S","img":"img/ninjas/90024001.webp"},{"id":"90320001","name":"三代目风影","rank":"S","img":"img/ninjas/90320001.webp"},{"id":"90174001","name":"神秘面具男","rank":"S","img":"img/ninjas/90174001.webp"},{"id":"90104001","name":"无","rank":"S","img":"img/ninjas/90104001.webp"},{"id":"90001001","name":"漩涡鸣人","rank":"S","img":"img/ninjas/90001001.webp"},{"id":"90500001","name":"漩涡鸣人 宇智波佐助","rank":"S","img":"img/ninjas/90500001.webp"},{"id":"90537001","name":"漩涡鸣人 自来也","rank":"S","img":"img/ninjas/90537001.webp"},{"id":"90031001","name":"药师兜","rank":"S","img":"img/ninjas/90031001.webp"},{"id":"90100001","name":"宇智波斑","rank":"S","img":"img/ninjas/90100001.webp"},{"id":"90511001","name":"宇智波带土","rank":"S","img":"img/ninjas/90511001.webp"},{"id":"90022001","name":"宇智波鼬","rank":"S","img":"img/ninjas/90022001.webp"},{"id":"90094001","name":"宇智波止水","rank":"S","img":"img/ninjas/90094001.webp"},{"id":"90003001","name":"宇智波佐助","rank":"S","img":"img/ninjas/90003001.webp"},{"id":"90026001","name":"猿飞日斩","rank":"S","img":"img/ninjas/90026001.webp"},{"id":"90098001","name":"长门","rank":"S","img":"img/ninjas/90098001.webp"},{"id":"90010001","name":"自来也","rank":"S","img":"img/ninjas/90010001.webp"},{"id":"90053001","name":"阿飞","rank":"A","img":"img/ninjas/90053001.webp"},{"id":"90399001","name":"卑留呼","rank":"A","img":"img/ninjas/90399001.webp"},{"id":"90436001","name":"不动","rank":"A","img":"img/ninjas/90436001.webp"},{"id":"90385001","name":"不风","rank":"A","img":"img/ninjas/90385001.webp"},{"id":"90520001","name":"不立土","rank":"A","img":"img/ninjas/90520001.webp"},{"id":"90407001","name":"不缘","rank":"A","img":"img/ninjas/90407001.webp"},{"id":"99104001","name":"川木","rank":"A","img":"img/ninjas/99104001.webp"},{"id":"90091001","name":"达鲁伊","rank":"A","img":"img/ninjas/90091001.webp"},{"id":"90197001","name":"地陆","rank":"A","img":"img/ninjas/90197001.webp"},{"id":"90038001","name":"迪达拉","rank":"A","img":"img/ninjas/90038001.webp"},{"id":"99058001","name":"迪鲁达","rank":"A","img":"img/ninjas/99058001.webp"},{"id":"90044001","name":"飞段","rank":"A","img":"img/ninjas/90044001.webp"},{"id":"90023001","name":"干柿鬼鲛","rank":"A","img":"img/ninjas/90023001.webp"},{"id":"90442001","name":"黑绝","rank":"A","img":"img/ninjas/90442001.webp"},{"id":"90177001","name":"黑土","rank":"A","img":"img/ninjas/90177001.webp"},{"id":"90185001","name":"黄土","rank":"A","img":"img/ninjas/90185001.webp"},{"id":"90269001","name":"机械鸣人","rank":"A","img":"img/ninjas/90269001.webp"},{"id":"90194001","name":"加藤断","rank":"A","img":"img/ninjas/90194001.webp"},{"id":"90130001","name":"角都","rank":"A","img":"img/ninjas/90130001.webp"},{"id":"90124001","name":"绝","rank":"A","img":"img/ninjas/90124001.webp"},{"id":"90020001","name":"勘九郎","rank":"A","img":"img/ninjas/90020001.webp"},{"id":"90005001","name":"李洛克","rank":"A","img":"img/ninjas/90005001.webp"},{"id":"90393001","name":"佩恩·六道","rank":"A","img":"img/ninjas/90393001.webp"},{"id":"90056001","name":"奇拉比","rank":"A","img":"img/ninjas/90056001.webp"},{"id":"90041001","name":"千代","rank":"A","img":"img/ninjas/90041001.webp"},{"id":"90014001","name":"秋道丁次","rank":"A","img":"img/ninjas/90014001.webp"},{"id":"90476001","name":"圈圈脸","rank":"A","img":"img/ninjas/90476001.webp"},{"id":"90006001","name":"日向雏田","rank":"A","img":"img/ninjas/90006001.webp"},{"id":"90015001","name":"日向宁次","rank":"A","img":"img/ninjas/90015001.webp"},{"id":"90092001","name":"三船","rank":"A","img":"img/ninjas/90092001.webp"},{"id":"90456001","name":"神农","rank":"A","img":"img/ninjas/90456001.webp"},{"id":"99003001","name":"巳月","rank":"A","img":"img/ninjas/99003001.webp"},{"id":"90032001","name":"桃地再不斩","rank":"A","img":"img/ninjas/90032001.webp"},{"id":"90017001","name":"天天","rank":"A","img":"img/ninjas/90017001.webp"},{"id":"90467001","name":"土台","rank":"A","img":"img/ninjas/90467001.webp"},{"id":"90008001","name":"我爱罗","rank":"A","img":"img/ninjas/90008001.webp"},{"id":"90057001","name":"小南","rank":"A","img":"img/ninjas/90057001.webp"},{"id":"90039001","name":"蝎","rank":"A","img":"img/ninjas/90039001.webp"},{"id":"99001001","name":"漩涡博人","rank":"A","img":"img/ninjas/99001001.webp"},{"id":"90372001","name":"宇智波泉奈","rank":"A","img":"img/ninjas/90372001.webp"},{"id":"90047001","name":"猿飞阿斯玛","rank":"A","img":"img/ninjas/90047001.webp"},{"id":"99009001","name":"猿飞木叶丸","rank":"A","img":"img/ninjas/99009001.webp"},{"id":"90079001","name":"长十郎","rank":"A","img":"img/ninjas/90079001.webp"},{"id":"90389001","name":"照美冥","rank":"A","img":"img/ninjas/90389001.webp"},{"id":"90063001","name":"志村团藏","rank":"A","img":"img/ninjas/90063001.webp"}];
+
+  var RANK_RING = { S:'#eab308', A:'#a78bfa', B:'#60a5fa', C:'#9ca3af' };
+  var RANK_BG   = { S:'#b45309', A:'#7c3aed', B:'#2563eb', C:'#4b5563' };
+
+  /* ---------- 预置克制示例 + 上报/查询种子 ---------- */
+  var RELATIONS = [
+    { a:'宇智波鼬', b:'漩涡鸣人', verdict:'克', win:62, ban:38, tip:'用月读起手打断鸣人的分身节奏，别让九尾查克拉近身连招。' },
+    { a:'迈特凯', b:'宇智波斑', verdict:'克', win:58, ban:45, tip:'八门遁甲全开硬换血，抢在斑的大招成型前结束战斗。' },
+    { a:'波风水门', b:'宇智波佐助', verdict:'克', win:60, ban:33, tip:'飞雷神贴脸打断佐助的雷切蓄力，走位卡他身位。' },
+    { a:'千手柱间', b:'大蛇丸', verdict:'克', win:55, ban:28, tip:'木遁封走位，蛇系贴脸硬刚不过柱间的范围压制。' },
+    { a:'宇智波佐助', b:'我爱罗', verdict:'被克', win:41, ban:20, tip:'雷切破沙盾要卡时机，注意我爱罗的沙暴反打，别贪刀。' },
+    { a:'漩涡鸣人', b:'宇智波斑', verdict:'五五开', win:51, ban:40, tip:'五五开局，谁先露破绽谁输，稳住能量和替身术节奏。' },
+    { a:'自来也', b:'旗木卡卡西', verdict:'克', win:57, ban:22, tip:'蛤蟆仙术远程耗血，卡卡西写轮眼消耗大，拖到后期。' },
+    { a:'大蛇丸', b:'千手扉间', verdict:'被克', win:44, ban:18, tip:'扉间的飞雷神斩克蛇系，拉开距离用远程消耗，别硬上。' }
+  ];
+
+  var SEED_REPORTS = [
+    { a:'漩涡鸣人', b:'宇智波鼬', result:'输', rage:5, cause:'月读控到死' },
+    { a:'宇智波斑', b:'迈特凯', result:'输', rage:5, cause:'八门一脚被秒' },
+    { a:'大蛇丸', b:'千手柱间', result:'输', rage:3, cause:'木遁无限控' },
+    { a:'宇智波佐助', b:'波风水门', result:'输', rage:4, cause:'飞雷神太快' },
+    { a:'旗木卡卡西', b:'自来也', result:'输', rage:2, cause:'仙术远程耗死' }
+  ];
+
+  var SEED_QUERIES = {
+    '宇智波鼬|漩涡鸣人': 128, '迈特凯|宇智波斑': 96, '波风水门|宇智波佐助': 74,
+    '千手柱间|大蛇丸': 51, '宇智波佐助|我爱罗': 43, '自来也|旗木卡卡西': 31
+  };
+
+  /* ---------- 工具 ---------- */
+  function $(id){ return document.getElementById(id); }
+  function ninja(name){
+    for(var i=0;i<NINJAS.length;i++){ if(NINJAS[i].name===name) return NINJAS[i]; }
+    return null;
+  }
+  function avatarHTML(n, lg){
+    var ring = (n.rank || 'C').toLowerCase();
+    var bg = RANK_BG[n.rank] || RANK_BG.C;
+    var img = n.img ? '<img src="' + n.img + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '';
+    return '<span class="avatar ' + ring + (lg ? ' lg' : '') + '" style="background:' + bg + '"><span class="fb">' + n.name[0] + '</span>' + img + '</span>';
+  }
+  function loadJSON(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+  function saveJSON(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+
+  var store = {
+    reports: loadJSON('krx_reports') || SEED_REPORTS.map(function(r){ return { a:r.a, b:r.b, result:r.result, rage:r.rage, cause:r.cause, ts:Date.now() }; }),
+    queries: loadJSON('krx_queries') || (function(){ var o={}; for(var k in SEED_QUERIES) o[k]=SEED_QUERIES[k]; return o; })()
+  };
+  saveJSON('krx_reports', store.reports);
+  saveJSON('krx_queries', store.queries);
+
+  var toastTimer;
+  function toast(msg){
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 忍者选择器 ---------- */
+  function makePicker(root, opts){
+    root.innerHTML =
+      '<div class="picker-field"><span class="avatar ph">?</span>' +
+      '<span class="pname">' + opts.label + '</span><span class="chev">' + IC.chevron + '</span></div>' +
+      '<div class="drop" hidden>' +
+        '<div class="dsearch">' + IC.search + '<input type="text" placeholder="搜索忍者名称"></div>' +
+        '<div class="dfilter"><button data-r="all" class="on">全部</button><button data-r="S">S 级</button><button data-r="A">A 级</button></div>' +
+        '<div class="dlist"></div>' +
+      '</div>';
+    var value = null, filter = 'all';
+    var field = root.querySelector('.picker-field');
+    var drop = root.querySelector('.drop');
+    var input = root.querySelector('input');
+    var list = root.querySelector('.dlist');
+
+    function renderList(){
+      var q = input.value.trim();
+      var items = NINJAS.filter(function(n){
+        return (filter==='all' || n.rank===filter) && (!q || n.name.indexOf(q)>=0);
+      });
+      list.innerHTML = items.length ? items.map(function(n){
+        return '<div class="pitem" data-name="' + n.name + '">' +
+          avatarHTML(n, false) +
+          '<div class="pi"><div class="pin">' + n.name + '</div></div>' +
+          '<span class="rank-badge ' + n.rank.toLowerCase() + '">' + n.rank + '</span>' +
+        '</div>';
+      }).join('') : '<div class="empty">没有匹配的忍者</div>';
+      Array.prototype.forEach.call(list.querySelectorAll('.pitem'), function(el){
+        el.addEventListener('click', function(){
+          setValue(el.getAttribute('data-name')); toggle(false);
+        });
+      });
+    }
+
+    function setValue(name){
+      value = name;
+      var n = ninja(name);
+      field.innerHTML = avatarHTML(n, false) +
+        '<span class="pname">' + n.name + '<small>' + n.rank + ' 级 · 独立忍者</small></span>' +
+        '<span class="chev">' + IC.chevron + '</span>';
+    }
+    function reset(){
+      value = null; input.value = ''; filter = 'all';
+      root.querySelectorAll('.dfilter button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-r')==='all'); });
+      field.innerHTML = '<span class="avatar ph">?</span><span class="pname">' + opts.label + '</span><span class="chev">' + IC.chevron + '</span>';
+    }
+    function toggle(open){
+      drop.hidden = (open === undefined) ? !drop.hidden : !open;
+      if(!drop.hidden){ renderList(); }
+    }
+
+    field.addEventListener('click', function(){ toggle(); });
+    input.addEventListener('click', function(e){ e.stopPropagation(); });
+    input.addEventListener('input', renderList);
+    Array.prototype.forEach.call(root.querySelectorAll('.dfilter button'), function(b){
+      b.addEventListener('click', function(){
+        filter = b.getAttribute('data-r');
+        root.querySelectorAll('.dfilter button').forEach(function(x){ x.classList.toggle('on', x===b); });
+        renderList();
+      });
+    });
+    document.addEventListener('click', function(e){ if(!root.contains(e.target)) drop.hidden = true; });
+
+    return { get value(){ return value; }, set: setValue, reset: reset };
+  }
+
+  /* ---------- 克制关系匹配 ---------- */
+  function findRelation(aName, bName){
+    var i;
+    for(i=0;i<RELATIONS.length;i++){ if(RELATIONS[i].a===aName && RELATIONS[i].b===bName) return RELATIONS[i]; }
+    for(i=0;i<RELATIONS.length;i++){
+      if(RELATIONS[i].a===bName && RELATIONS[i].b===aName){
+        var rev = RELATIONS[i];
+        var verdict = rev.verdict==='克' ? '被克' : (rev.verdict==='被克' ? '克' : '五五开');
+        return { a:aName, b:bName, verdict:verdict, win:100-rev.win, ban:rev.ban, tip:rev.tip };
+      }
+    }
+    return makeFallback(aName, bName);
+  }
+  function makeFallback(aName, bName){
+    var s = (aName + bName).split('').reduce(function(h,c){ return h*31 + c.charCodeAt(0); }, 7);
+    var verdict = ['五五开','克','被克'][s % 3];
+    var win = 44 + (s % 13);
+    var ban = 12 + (s % 17);
+    return { a:aName, b:bName, verdict:verdict, win:win, ban:ban,
+      tip:'该对位样本不足，暂无高分技巧沉淀；建议先观察双方技能克制关系，谨慎交战，打完记得上报帮大家补数据。' };
+  }
+
+  /* ---------- 视图切换 ---------- */
+  function show(v){
+    var views = document.querySelectorAll('.view');
+    for(var i=0;i<views.length;i++) views[i].classList.remove('active');
+    $('view-' + v).classList.add('active');
+    var tabKey = (v === 'result') ? 'home' : v;
+    var tabs = document.querySelectorAll('nav.tab button');
+    for(var j=0;j<tabs.length;j++) tabs[j].classList.toggle('active', tabs[j].getAttribute('data-v') === tabKey);
+    window.scrollTo(0, 0);
+    if(v === 'poster') drawPoster();
+  }
+
+  /* ---------- 榜单 ---------- */
+  function rageColor(avg){ return avg>=4.5 ? '#ff4d3d' : (avg>=3 ? '#ff7a18' : '#b3a48f'); }
+
+  function renderRankings(){
+    var losses = store.reports.filter(function(r){ return r.result==='输'; });
+    var byEnemy = {};
+    losses.forEach(function(r){ (byEnemy[r.b] = byEnemy[r.b] || []).push(r.rage); });
+    var rageRows = Object.keys(byEnemy).map(function(b){
+      var rages = byEnemy[b]; var sum = rages.reduce(function(s,x){ return s+x; }, 0);
+      return { b:b, count: rages.length, avg: sum / rages.length };
+    }).sort(function(x,y){ return (y.avg - x.avg) || (y.count - x.count); }).slice(0,6);
+
+    $('rank-rage').innerHTML = rageRows.length ? rageRows.map(function(r, i){
+      var n = ninja(r.b);
+      if(!n) return '';
+      return '<div class="rank-item" data-b="' + r.b + '">' +
+        '<span class="rank-no">' + (i+1) + '</span>' +
+        avatarHTML(n, false) +
+        '<div class="rank-mid"><div class="rank-name">' + n.name + '</div>' +
+        '<div class="rank-sub">平均红温 ' + r.avg.toFixed(1) + ' · 破防 ' + r.count + ' 次</div></div>' +
+        '<span class="rank-rage" style="color:' + rageColor(r.avg) + '">红温 ' + r.avg.toFixed(1) + '</span>' +
+      '</div>';
+    }).join('') : '<div class="empty">暂无上报数据，打完来报一局</div>';
+
+    var qs = Object.keys(store.queries).map(function(k){ return { k:k, c:store.queries[k] }; })
+      .sort(function(a,b){ return b.c - a.c; }).slice(0,6);
+    $('rank-hot').innerHTML = qs.length ? qs.map(function(o){
+      var parts = o.k.split('|');
+      var a = ninja(parts[0]), b = ninja(parts[1]);
+      if(!a || !b) return '';
+      var rel = findRelation(parts[0], parts[1]);
+      return '<div class="rank-item" data-a="' + parts[0] + '" data-b="' + parts[1] + '">' +
+        avatarHTML(a, false) +
+        '<div class="rank-mid"><div class="rank-name">' + a.name + ' VS ' + b.name + '</div>' +
+        '<div class="rank-sub">' + o.c + ' 次查询</div></div>' +
+        '<span class="vtag v-' + rel.verdict + '">' + rel.verdict + '</span>' +
+      '</div>';
+    }).join('') : '<div class="empty">暂无查询记录</div>';
+
+    Array.prototype.forEach.call($('rank-rage').querySelectorAll('.rank-item'), function(el){
+      el.addEventListener('click', function(){
+        pickerB.set(el.getAttribute('data-b'));
+        show('home');
+        toast('已带入敌方忍者，选我方后查询');
+      });
+    });
+    Array.prototype.forEach.call($('rank-hot').querySelectorAll('.rank-item'), function(el){
+      el.addEventListener('click', function(){
+        doQuery(el.getAttribute('data-a'), el.getAttribute('data-b'));
+      });
+    });
+  }
+
+  /* ---------- 查询 ---------- */
+  function doQuery(aName, bName){
+    if(!aName || !bName) return toast('请先选择我方和敌方忍者');
+    if(aName === bName) return toast('我方与敌方不能是同一忍者');
+    var key = aName + '|' + bName;
+    store.queries[key] = (store.queries[key] || 0) + 1;
+    saveJSON('krx_queries', store.queries);
+    renderResult(aName, bName);
+    show('result');
+  }
+
+  function renderResult(aName, bName){
+    var rel = findRelation(aName, bName);
+    var na = ninja(aName), nb = ninja(bName);
+    $('result-body').innerHTML =
+      '<div class="result-card">' +
+        '<div class="rc-head">' +
+          '<div class="rc-ninja">' + avatarHTML(na, true) +
+            '<div class="nm">' + na.name + '</div><div class="fm">我方 · ' + na.rank + ' 级</div></div>' +
+          '<div class="rc-vs">VS</div>' +
+          '<div class="rc-ninja">' + avatarHTML(nb, true) +
+            '<div class="nm">' + nb.name + '</div><div class="fm">敌方 · ' + nb.rank + ' 级</div></div>' +
+        '</div>' +
+        '<div class="rc-verdict v-' + rel.verdict + '">' + rel.verdict + '</div>' +
+        '<div class="rc-stats">' +
+          '<div class="stat"><div class="sv">' + rel.win + '%</div><div class="sl">我方胜率</div></div>' +
+          '<div class="stat"><div class="sv">' + rel.ban + '%</div><div class="sl">ban 率</div></div>' +
+        '</div>' +
+        '<div class="rc-tip"><div class="rt-label">高分应对技巧</div><p>' + rel.tip + '</p></div>' +
+        '<div class="rc-note">众包聚合估算值，非官方权威数据</div>' +
+      '</div>' +
+      '<div class="result-actions">' +
+        '<button class="btn btn-ghost" id="btn-reset">一键重置</button>' +
+        '<button class="btn btn-primary" id="btn-poster">生成破防海报</button>' +
+      '</div>';
+    $('btn-reset').addEventListener('click', function(){
+      pickerA.reset(); pickerB.reset(); show('home'); toast('已重置，重新选择忍者');
+    });
+    $('btn-poster').addEventListener('click', function(){
+      openPoster({ a:aName, b:bName, rage:50, cause:'', tip:rel.tip });
+    });
+  }
+
+  /* ---------- 海报 ---------- */
+  var posterCtx = { a:null, b:null, rage:60, cause:'', tip:'' };
+
+  function roundRect(x, x0, y0, w, h, r){
+    x.beginPath();
+    x.moveTo(x0+r, y0); x.arcTo(x0+w, y0, x0+w, y0+h, r); x.arcTo(x0+w, y0+h, x0, y0+h, r);
+    x.arcTo(x0, y0+h, x0, y0, r); x.arcTo(x0, y0, x0+w, y0, r); x.closePath();
+  }
+  function wrapLines(ctx, text, maxWidth){
+    var chars = text.split(''), lines = [], line = '';
+    for(var i=0;i<chars.length;i++){
+      if(ctx.measureText(line + chars[i]).width > maxWidth && line){ lines.push(line); line = chars[i]; }
+      else line += chars[i];
+    }
+    if(line) lines.push(line);
+    return lines;
+  }
+  function drawAvatar(x, n, cx, cy, r){
+    x.save();
+    x.beginPath(); x.arc(cx, cy, r, 0, Math.PI*2); x.fillStyle = RANK_BG[n.rank] || '#4b5563'; x.fill();
+    x.lineWidth = 6; x.strokeStyle = RANK_RING[n.rank] || '#9ca3af'; x.stroke();
+    x.fillStyle = '#fff'; x.font = 'bold ' + Math.round(r*0.9) + 'px "PingFang SC","Microsoft YaHei",sans-serif';
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(n.name[0], cx, cy+4);
+    x.restore();
+  }
+  function drawGauge(x, x0, y0, w, h, val){
+    roundRect(x, x0, y0, w, h, h/2); x.fillStyle = 'rgba(255,255,255,.08)'; x.fill();
+    var fw = Math.max(h, w * val / 100);
+    x.save(); roundRect(x, x0, y0, fw, h, h/2); x.clip();
+    var gg = x.createLinearGradient(x0, 0, x0+w, 0); gg.addColorStop(0, '#ffb066'); gg.addColorStop(1, '#ff4d3d');
+    x.fillStyle = gg; x.fillRect(x0, y0, fw, h); x.restore();
+  }
+  function drawQR(x, x0, y0, size, seed){
+    var n = 7, cell = size/n;
+    x.fillStyle = '#fff'; x.fillRect(x0, y0, size, size);
+    x.fillStyle = '#111';
+    for(var i=0;i<n;i++) for(var j=0;j<n;j++){
+      if(((i*31 + j*17 + seed) % 3) === 0) x.fillRect(x0 + i*cell, y0 + j*cell, cell-1, cell-1);
+    }
+  }
+
+  function drawPoster(){
+    var a = ninja(posterCtx.a) || ninja('漩涡鸣人') || NINJAS[0];
+    var b = ninja(posterCtx.b) || ninja('宇智波鼬') || NINJAS[1];
+    var rage = posterCtx.rage;
+    var cause = posterCtx.cause || '这局打得像个下忍';
+    var tip = posterCtx.tip || '复盘这局，下次先 ban 掉它';
+    var F = '"PingFang SC","Microsoft YaHei",sans-serif';
+
+    var c = document.createElement('canvas');
+    c.width = 720; c.height = 1080;
+    var x = c.getContext('2d');
+
+    var g = x.createLinearGradient(0, 0, 0, 1080);
+    g.addColorStop(0, '#201409'); g.addColorStop(0.45, '#0c0a09'); g.addColorStop(1, '#2a1506');
+    x.fillStyle = g; x.fillRect(0, 0, 720, 1080);
+    var rg = x.createRadialGradient(600, 120, 20, 600, 120, 420);
+    rg.addColorStop(0, 'rgba(255,122,24,.35)'); rg.addColorStop(1, 'rgba(255,122,24,0)');
+    x.fillStyle = rg; x.fillRect(0, 0, 720, 1080);
+
+    x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+    x.fillStyle = '#ff7a18'; x.font = 'bold 64px ' + F; x.fillText('克星', 60, 120);
+    x.fillStyle = '#b3a48f'; x.font = '24px ' + F; x.fillText('破防海报 · 火影武斗赛克制查询助手', 62, 168);
+    x.strokeStyle = 'rgba(246,239,228,.15)'; x.lineWidth = 2;
+    x.beginPath(); x.moveTo(60, 205); x.lineTo(660, 205); x.stroke();
+
+    drawAvatar(x, a, 200, 320, 85);
+    drawAvatar(x, b, 520, 320, 85);
+    x.fillStyle = '#f6efe4'; x.font = 'bold 38px ' + F; x.textAlign = 'center';
+    x.fillText(a.name, 200, 445);
+    x.fillText(b.name, 520, 445);
+    x.fillStyle = '#ff7a18'; x.font = 'bold 54px ' + F; x.fillText('VS', 360, 372);
+
+    x.fillStyle = '#ff4d3d'; x.font = 'bold 120px ' + F; x.textAlign = 'center';
+    x.fillText(String(rage), 360, 585);
+    x.fillStyle = '#b3a48f'; x.font = '26px ' + F; x.fillText('红温指数', 360, 630);
+    drawGauge(x, 170, 655, 380, 26, rage);
+
+    x.textAlign = 'left';
+    x.fillStyle = '#ff7a18'; x.font = 'bold 30px ' + F; x.fillText('离谱死因', 60, 745);
+    x.fillStyle = '#f6efe4'; x.font = '32px ' + F;
+    wrapLines(x, cause, 600).slice(0, 2).forEach(function(ln, i){ x.fillText(ln, 60, 790 + i*44); });
+
+    x.fillStyle = '#ff7a18'; x.font = 'bold 30px ' + F; x.fillText('克制建议', 60, 890);
+    x.fillStyle = '#e8ded0'; x.font = '28px ' + F;
+    wrapLines(x, tip, 600).slice(0, 2).forEach(function(ln, i){ x.fillText(ln, 60, 930 + i*40); });
+
+    x.fillStyle = 'rgba(12,10,9,.72)'; roundRect(x, 455, 982, 205, 66, 12); x.fill();
+    x.strokeStyle = 'rgba(255,122,24,.5)'; x.lineWidth = 2; roundRect(x, 455, 982, 205, 66, 12); x.stroke();
+    drawQR(x, 470, 996, 40, rage);
+    x.fillStyle = '#f6efe4'; x.font = 'bold 22px ' + F; x.textAlign = 'left';
+    x.fillText('克星·克制查询', 524, 1016);
+    x.fillStyle = '#b3a48f'; x.font = '15px ' + F; x.fillText('扫码进来查克制', 524, 1036);
+
+    x.textAlign = 'center'; x.fillStyle = '#7a6f5e'; x.font = '18px ' + F;
+    x.fillText('众包聚合估算值，非官方权威数据 · V0.1 演示', 360, 1066);
+
+    $('poster-img').src = c.toDataURL('image/png');
+  }
+
+  function openPoster(ctx){
+    posterCtx = { a: ctx.a, b: ctx.b, rage: ctx.rage, cause: ctx.cause || '', tip: ctx.tip || '' };
+    $('rage-slider').value = ctx.rage;
+    $('rage-val').textContent = ctx.rage;
+    $('poster-cause').value = ctx.cause || '';
+    $('poster-tip').value = ctx.tip || '';
+    show('poster');
+  }
+  function defaultPoster(){
+    var a = '漩涡鸣人', b = '宇智波鼬';
+    var rel = findRelation(a, b);
+    return { a:a, b:b, rage:60, cause:'月读控到死', tip: rel.tip };
+  }
+
+  function savePoster(){
+    var img = $('poster-img');
+    if(!img.src || img.src.indexOf('data:') !== 0) return toast('海报还没生成');
+    var a = document.createElement('a');
+    a.href = img.src; a.download = '克星破防海报.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    toast('海报已保存');
+  }
+
+  /* ---------- 上报 ---------- */
+  var reportResult = null, reportRage = null, lastReportCtx = null;
+
+  function submitReport(){
+    var a = pickerRA.value, b = pickerRB.value;
+    if(!a || !b) return toast('请先选择我方和敌方忍者');
+    if(a === b) return toast('我方与敌方不能是同一忍者');
+    if(!reportResult) return toast('请选择输赢');
+    if(!reportRage) return toast('请选择红温程度');
+    var cause = $('cause').value.trim();
+
+    var dup = store.reports.some(function(r){
+      return r.a===a && r.b===b && r.result===reportResult && r.rage===reportRage;
+    });
+    if(dup) return toast('该对局已上报过，勿重复提交');
+
+    store.reports.push({ a:a, b:b, result:reportResult, rage:reportRage, cause:cause, ts:Date.now() });
+    saveJSON('krx_reports', store.reports);
+    renderRankings();
+
+    var rel = findRelation(a, b);
+    toast('上报成功，榜单已更新');
+    $('btn-report-poster').hidden = false;
+    lastReportCtx = { a:a, b:b, rage: reportRage*20, cause: cause, tip: rel.tip };
+  }
+
+  /* ---------- 初始化 ---------- */
+  var pickerA  = makePicker($('pick-a'),  { label:'选择我方忍者' });
+  var pickerB  = makePicker($('pick-b'),  { label:'选择敌方忍者' });
+  var pickerRA = makePicker($('pick-ra'), { label:'选择我方忍者' });
+  var pickerRB = makePicker($('pick-rb'), { label:'选择敌方忍者' });
+
+  $('btn-query').addEventListener('click', function(){ doQuery(pickerA.value, pickerB.value); });
+  $('btn-back-result').addEventListener('click', function(){ show('home'); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('#seg-result button'), function(b){
+    b.addEventListener('click', function(){
+      reportResult = b.getAttribute('data-r');
+      document.querySelectorAll('#seg-result button').forEach(function(x){ x.classList.toggle('on', x===b); });
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#seg-rage button'), function(b){
+    b.addEventListener('click', function(){
+      reportRage = parseInt(b.getAttribute('data-rage'), 10);
+      document.querySelectorAll('#seg-rage button').forEach(function(x){ x.classList.toggle('on', x===b); });
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#cause-chips button'), function(b){
+    b.addEventListener('click', function(){ $('cause').value = b.textContent; });
+  });
+  $('btn-report').addEventListener('click', submitReport);
+  $('btn-report-poster').addEventListener('click', function(){
+    if(lastReportCtx) openPoster(lastReportCtx);
+  });
+
+  $('rage-slider').addEventListener('input', function(){
+    posterCtx.rage = parseInt(this.value, 10);
+    $('rage-val').textContent = posterCtx.rage;
+    drawPoster();
+  });
+  $('poster-cause').addEventListener('input', function(){ posterCtx.cause = this.value; drawPoster(); });
+  $('poster-tip').addEventListener('input', function(){ posterCtx.tip = this.value; drawPoster(); });
+  $('btn-save').addEventListener('click', savePoster);
+
+  Array.prototype.forEach.call(document.querySelectorAll('nav.tab button'), function(b){
+    b.addEventListener('click', function(){
+      show(b.getAttribute('data-v'));
+    });
+  });
+
+  // 初始状态
+  posterCtx = defaultPoster();
+  $('ninja-count').textContent = NINJAS.length;
+  renderRankings();
+  drawPoster();
+})();
+</script>
+</body>
+</html>
