@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>克星 · 路演</title>
+<!-- Lucide 仅用于全屏按钮图标；断网时由下方内联 SVG 兜底，页面不受影响 -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{
+  --bg:#160b08; --ink:#f8efe5; --dim:#b39c86; --accent:#ff3b30; --accent2:#ffb066;
+  --line:rgba(248,239,229,.14); --accent-soft:rgba(255,59,48,.12); --ok:#5ecf8a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:var(--bg);color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif}
+.deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 20% 0%,var(--accent-soft),transparent 55%),var(--bg)}
+.stage{width:1280px;height:720px;position:relative;flex:0 0 auto;transform-origin:center}
+.slide{position:absolute;inset:0;display:none;padding:60px 80px;flex-direction:column;justify-content:center}
+.slide.active{display:flex}
+.slide .no{position:absolute;top:28px;left:40px;font-size:14px;letter-spacing:2px;color:var(--dim)}
+.slide .tag{color:var(--accent);font-size:15px;letter-spacing:3px;text-transform:uppercase;margin-bottom:16px}
+.slide h1{font-size:clamp(40px,6vw,84px);line-height:1.1;font-weight:800}
+.slide h2{font-size:clamp(28px,3.6vw,46px);line-height:1.15;font-weight:800;margin-bottom:20px}
+.slide h2 .hl{color:var(--accent)}
+.slide p{font-size:clamp(16px,1.6vw,22px);line-height:1.65;color:var(--dim);max-width:1100px}
+.slide .lead{color:var(--ink);font-weight:600}
+.ic{width:22px;height:22px;flex:none;color:var(--accent2);stroke:currentColor}
+
+/* 卡片网格 */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.card{background:var(--accent-soft);border:1px solid var(--line);border-radius:16px;padding:20px 20px}
+.card .ch{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.card b{color:var(--accent2);font-size:19px;font-weight:800}
+.card p{font-size:14.5px;line-height:1.6;color:var(--dim)}
+.card .mini{display:inline-block;margin-top:10px;font-size:12px;letter-spacing:1px;color:var(--accent);
+  border:1px solid rgba(255,59,48,.35);border-radius:100px;padding:3px 10px}
+
+/* 数字条 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.stats.s3{grid-template-columns:repeat(3,1fr)}
+.stat{background:var(--accent-soft);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.stat b{display:block;font-size:42px;font-weight:800;color:var(--accent2);line-height:1}
+.stat span{display:block;margin-top:8px;font-size:13.5px;color:var(--dim);line-height:1.5}
+
+/* 双列 */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.col{background:var(--accent-soft);border:1px solid var(--line);border-radius:16px;padding:20px}
+.col .ct{font-size:13px;letter-spacing:2px;color:var(--accent);margin-bottom:14px;font-weight:800}
+.col .ct small{color:var(--dim);letter-spacing:0;font-weight:400;margin-left:8px}
+
+/* 条目列表 */
+.item{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .num{flex:none;width:24px;height:24px;border-radius:8px;background:rgba(255,59,48,.2);
+  color:var(--accent);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.item .tx b{color:var(--ink);font-size:15px;font-weight:700;display:block}
+.item .tx span{font-size:12.5px;color:var(--dim);line-height:1.5}
+
+/* 演示页 */
+.demo{display:flex;gap:24px;margin-top:16px;align-items:stretch}
+.qrbox{flex:none;width:300px;background:#f8efe5;border-radius:16px;padding:22px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.qrbox img{width:176px;height:176px;border-radius:8px;display:block}
+.qrbox .qt{color:#160b08;font-size:15px;font-weight:800}
+.qrbox .ql{color:#5a3d2e;font-size:12px;word-break:break-all;line-height:1.5}
+.qrbox .qhint{font-size:11.5px;color:#8a6a50}
+.shots{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.shot{border:1px solid var(--line);border-radius:14px;background:rgba(248,239,229,.03);overflow:hidden;
+  display:flex;flex-direction:column}
+.shot-bar{display:flex;align-items:center;gap:5px;padding:8px 12px;border-bottom:1px solid var(--line);
+  background:rgba(0,0,0,.2)}
+.shot-bar i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.shot-bar i:nth-child(1){background:#ff5f57}.shot-bar i:nth-child(2){background:#febc2e}.shot-bar i:nth-child(3){background:#28c840}
+.shot-bar em{font-style:normal;font-size:12px;color:var(--dim);margin-left:auto;letter-spacing:1px}
+.shot-body{padding:14px;flex:1;font-size:12px;color:var(--dim);display:flex;flex-direction:column;gap:8px}
+.shot-cap{font-size:12px;color:var(--dim);text-align:center;padding:9px 8px;border-top:1px solid var(--line)}
+.shot-cap b{color:var(--accent2)}
+.mk-row{display:flex;align-items:center;justify-content:space-between;font-size:11.5px}
+.mk-row .k{color:var(--dim)}.mk-row .v{color:var(--ink);font-weight:700}
+.mk-pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:100px;border:1px solid var(--line);color:var(--accent2)}
+.mk-pill.red{background:var(--accent);color:#160b08;border-color:var(--accent)}
+.mk-bar{height:6px;border-radius:3px;background:var(--accent-soft);position:relative;overflow:hidden}
+.mk-bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px}
+.mk-line{height:7px;border-radius:4px;background:rgba(248,239,229,.1)}
+.mk-line.w60{width:60%}.mk-line.w80{width:80%}.mk-line.w40{width:40%}
+.mk-btn{text-align:center;font-size:11.5px;padding:6px;border-radius:8px;background:var(--accent);color:#160b08;font-weight:800}
+.mk-btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.mk-slider{height:6px;border-radius:3px;background:var(--accent-soft);position:relative}
+.mk-slider::after{content:'';position:absolute;right:22%;top:-4px;width:14px;height:14px;border-radius:50%;background:var(--accent2)}
+.mk-flame{font-size:15px;letter-spacing:2px;color:var(--accent)}
+.mk-tag{font-size:14px;color:var(--ink);font-weight:800;line-height:1.3}
+
+/* 迭代路线 */
+.route{display:flex;align-items:center;gap:8px;margin-top:18px;flex-wrap:wrap}
+.route .rt{font-size:13px;color:var(--ink);background:var(--accent-soft);border:1px solid var(--line);
+  border-radius:100px;padding:8px 16px}
+.route .ar{color:var(--accent);font-size:18px}
+.route .rt.end{border-color:var(--accent);color:var(--accent2);font-weight:700}
+
+/* 导航 */
+.nav{position:fixed;top:50%;transform:translateY(-50%);z-index:20;width:52px;height:52px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--ink);font-size:26px;cursor:pointer}
+.nav:hover{background:var(--accent);color:#000}
+.nav.prev{left:22px}
+.nav.next{right:22px}
+.pager{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:20;font-size:15px;letter-spacing:1px;color:var(--dim)}
+.fs{position:fixed;top:22px;right:24px;z-index:20;padding:9px 16px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(0,0,0,.35);color:var(--ink);font-size:14px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.fs:hover{background:var(--accent);color:#000}
+.fs svg{width:16px;height:16px}
+.dots{position:fixed;bottom:22px;right:30px;z-index:20;display:flex;gap:8px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line);cursor:pointer}
+.dots i.on{background:var(--accent);transform:scale(1.3)}
+.footer{position:fixed;bottom:22px;left:30px;z-index:20;font-size:12px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="deck">
+  <div class="stage" id="stage">
+
+    <!-- 01 首页 -->
+    <section class="slide active">
+      <div class="no">01</div>
+      <div class="tag">OPC 结课路演</div>
+      <h1>克星</h1>
+      <p class="lead">输了别红温，看清怎么输</p>
+      <div class="route" style="margin-top:26px">
+        <span class="rt">克制查询</span><span class="ar">·</span>
+        <span class="rt">众包上报</span><span class="ar">·</span>
+        <span class="rt">破防海报</span>
+      </div>
+    </section>
+
+    <!-- 02 真实问题 -->
+    <section class="slide">
+      <div class="no">02</div>
+      <div class="tag">真实问题</div>
+      <h2>输了容易红温，<br>更难受的是<span class="hl">看不清怎么输</span></h2>
+      <div class="stats s3">
+        <div class="stat"><b>84</b><span>位忍者，克制关系靠脑子记不住</span></div>
+        <div class="stat"><b>7000+</b><span>种对位组合，输在哪说不上来</span></div>
+        <div class="stat"><b>8</b><span>条真实克制样本——数据极稀疏</span></div>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="ch"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><b>痛点场景</b></div>
+          <p>1v1 竞技（火影武斗赛切入）输了被激怒、红温上头；被同一人 / 同一对位连虐，却说不清到底输在哪。</p>
+        </div>
+        <div class="card">
+          <div class="ch"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><b>核心洞察</b></div>
+          <p>「看得清怎么输」是把情绪化改成可复盘的开关——下次知道怎么打，才不会再上头。</p>
+        </div>
+        <div class="card">
+          <div class="ch"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><b>HMW 定稿</b></div>
+          <p>帮助 1v1 竞技玩家在输掉后（被激怒）用最短时间看清怎么输、把情绪化改为可复盘。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 解决方案 -->
+    <section class="slide">
+      <div class="no">03</div>
+      <div class="tag">解决方案</div>
+      <h2>把「输后复盘」做成<span class="hl">三个最小闭环</span></h2>
+      <div class="cards">
+        <div class="card">
+          <div class="ch"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><b>查 · 克制查询</b></div>
+          <p>选我方 + 敌方，看克制结论、胜率、ban 率与应对技巧；没样本就诚实标「待验证」。</p>
+          <span class="mini">P0 · 核心功能</span>
+        </div>
+        <div class="card">
+          <div class="ch"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg><b>报 · 众包上报</b></div>
+          <p>打完上报输赢 + 红温 5 档 + 离谱死因，聚合出「最破防对位」榜单。</p>
+          <span class="mini">P1 · 数据来源</span>
+        </div>
+        <div class="card">
+          <div class="ch"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg><b>传 · 破防海报</b></div>
+          <p>一键生成吐槽海报，吐槽即拉新；海报自带克制入口，完成裂变闭环。</p>
+          <span class="mini">P1 · 裂变增长</span>
+        </div>
+      </div>
+      <p style="margin-top:22px">三个功能串成一条链：<b style="color:var(--accent2)">输 → 查 → 报 → 传 → 拉新</b>，越用数据越全、越全越准。</p>
+    </section>
+
+    <!-- 04 产品演示 -->
+    <section class="slide">
+      <div class="no">04</div>
+      <div class="tag">产品演示</div>
+      <h2>现场演示：查 · 反查 · 上报 · 海报</h2>
+      <p style="margin-bottom:4px">有样本给结论 + 应对技巧；没样本诚实标「待验证」——<b style="color:var(--accent2)">宁可不给确定结论，也不硬编数据</b>。</p>
+      <div class="demo">
+        <div class="qrbox">
+          <img src="data:image/png;base64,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" alt="原型二维码">
+          <div class="qt">手机扫码体验原型</div>
+          <div class="ql">mishen080523-del.github.io/bp-tool/kexing.html</div>
+          <div class="qhint">纯前端演示版 · 免登录 · 本地存储</div>
+        </div>
+        <div class="shots">
+          <div class="shot">
+            <div class="shot-bar"><i></i><i></i><i></i><em>查询结果卡</em></div>
+            <div class="shot-body">
+              <div class="mk-row"><span class="k">鸣人 vs 鼬</span><span class="mk-pill red">被克</span></div>
+              <div class="mk-row"><span class="k">胜率</span><span class="v">42%</span></div>
+              <div class="mk-bar"><i style="width:42%"></i></div>
+              <div class="mk-row"><span class="k">样本量 · 来源</span><span class="v">128 · 预置示例</span></div>
+              <div class="mk-line w80"></div>
+              <div class="mk-line w60"></div>
+              <div class="mk-line w40"></div>
+            </div>
+            <div class="shot-cap"><b>克制结论</b> + 应对技巧 + 信任标注</div>
+          </div>
+          <div class="shot">
+            <div class="shot-bar"><i></i><i></i><i></i><em>上报</em></div>
+            <div class="shot-body">
+              <div class="mk-row"><span class="k">这局结果</span><span class="mk-pill red">输了</span></div>
+              <div class="mk-row"><span class="k">红温档位</span><span class="v">4 / 5 档</span></div>
+              <div class="mk-slider"></div>
+              <div class="mk-row"><span class="k">离谱死因</span><span class="v">被无限连</span></div>
+              <div class="mk-btn">提交上报</div>
+            </div>
+            <div class="shot-cap">红温 5 档 + 死因，聚合<b>最破防对位</b></div>
+          </div>
+          <div class="shot">
+            <div class="shot-bar"><i></i><i></i><i></i><em>海报</em></div>
+            <div class="shot-body">
+              <div class="mk-tag">又双叒被鼬打爆了</div>
+              <div class="mk-flame">🔥🔥🔥🔥</div>
+              <div class="mk-line w80"></div>
+              <div class="mk-line w60"></div>
+              <div class="mk-btn">保存海报 PNG</div>
+            </div>
+            <div class="shot-cap">吐槽即拉新，海报<b>自带克制入口</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 创新价值 + M5 -->
+    <section class="slide">
+      <div class="no">05</div>
+      <div class="tag">创新价值 · 已被测试验证</div>
+      <h2>三个创新点</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="ch"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><b>垂直对位克制</b></div>
+          <p>别人只算胜率，克星算「谁克谁」的对位关系与应对技巧。</p>
+        </div>
+        <div class="card">
+          <div class="ch"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><b>众包 + 红温情绪</b></div>
+          <p>把吐槽变成数据，解决克制数据过时 / 覆盖少的死结。</p>
+        </div>
+        <div class="card">
+          <div class="ch"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg><b>海报裂变闭环</b></div>
+          <p>别人只算数据、不算情绪；克星把吐槽变成入口，完成增长闭环。</p>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>10</b><span>组 AI 画像遍历「查→报→传」</span></div>
+        <div class="stat"><b>3</b><span>位真人测试（同学 A/B/C）</span></div>
+        <div class="stat"><b>25</b><span>条四象限反馈（+6 / −7 / ？6 / ！6）</span></div>
+        <div class="stat"><b>36%</b><span>信任 / 来源类问题，压倒性第一</span></div>
+      </div>
+      <p style="margin-top:18px">测试验证了方向，也暴露了短板：用户最在意的不是功能多少，而是<b style="color:var(--accent2)">「数据从哪来、样本够不够、被克制时到底怎么打」</b>。</p>
+    </section>
+
+    <!-- 06 迭代计划 + M6 -->
+    <section class="slide">
+      <div class="no">06</div>
+      <div class="tag">迭代计划 · V0.2 已落地</div>
+      <h2>迭代计划：<span class="hl">10 改 0 不改</span>，全部落地</h2>
+      <div class="stats">
+        <div class="stat"><b>10</b><span>条问题，逐条拍板「改」</span></div>
+        <div class="stat"><b>5</b><span>P0 必改（信任优先）</span></div>
+        <div class="stat"><b>5</b><span>P1 体验优化</span></div>
+        <div class="stat"><b>13</b><span>条回归验收，全部通过 ✓</span></div>
+      </div>
+      <div class="cols">
+        <div class="col">
+          <div class="ct">P0 · 必改<small>影响 × 难度 取舍，信任 / 来源类优先级最高</small></div>
+          <div class="item"><span class="num">1</span><div class="tx"><b>被克方给反制话术</b><span>不再把克方技巧原样搬来，教「我该怎么苟住 / 反制」</span></div></div>
+          <div class="item"><span class="num">2</span><div class="tx"><b>无样本标「待验证」</b><span>不再伪随机硬出结论，不给确定胜率</span></div></div>
+          <div class="item"><span class="num">3</span><div class="tx"><b>上报可覆盖不拦截</b><span>种子不占坑，重复上报改为更新</span></div></div>
+          <div class="item"><span class="num">4</span><div class="tx"><b>海报参数统一承接</b><span>查询进 / 上报进，红温死因一致</span></div></div>
+          <div class="item"><span class="num">5</span><div class="tx"><b>信任标注补齐</b><span>样本量 · 更新时间 · 来源 · 本地演示边界</span></div></div>
+        </div>
+        <div class="col">
+          <div class="ct">P1 · 体验<small>不动边界：纯前端 · 免登录 · localStorage</small></div>
+          <div class="item"><span class="num">1</span><div class="tx"><b>冷静复盘开关</b><span>全局中性文案，劝退冷静复盘用户的问题</span></div></div>
+          <div class="item"><span class="num">2</span><div class="tx"><b>反查「我用谁打 X」</b><span>选敌方返回克制它的人 Top 3 + 理由</span></div></div>
+          <div class="item"><span class="num">3</span><div class="tx"><b>两榜单点击统一</b><span>都带入选择器回首页，行为一致</span></div></div>
+          <div class="item"><span class="num">4</span><div class="tx"><b>术语 tooltip</b><span>「ban 率」「估算值」悬停有解释</span></div></div>
+          <div class="item"><span class="num">5</span><div class="tx"><b>低端机节流防卡顿</b><span>海报滑块节流 + 失焦重绘</span></div></div>
+        </div>
+      </div>
+      <div class="route">
+        <span class="rt">口碑冷启动</span><span class="ar">→</span>
+        <span class="rt">用户自发传播</span><span class="ar">→</span>
+        <span class="rt">克制数据越全越可信</span><span class="ar">→</span>
+        <span class="rt end">解锁「前瞻周报」</span>
+      </div>
+    </section>
+
+    <!-- 07 资源互换 -->
+    <section class="slide">
+      <div class="no">07</div>
+      <div class="tag">资源互换 · 一起把流量做大</div>
+      <h2>资源互换：<span class="hl">你有流量，我有货</span></h2>
+      <div class="cols">
+        <div class="col">
+          <div class="ct">我们能给</div>
+          <div class="item"><span class="num">1</span><div class="tx"><b>高分玩家群</b><span>垂直火影武斗赛的精准种子用户</span></div></div>
+          <div class="item"><span class="num">2</span><div class="tx"><b>职业解说资源</b><span>可做内容共创与赛事联动</span></div></div>
+          <div class="item"><span class="num">3</span><div class="tx"><b>已爬好的数据 + BP 网站底子</b><span>忍者 / 秘卷 / 通灵数据与现成站点</span></div></div>
+        </div>
+        <div class="col">
+          <div class="ct">你能得到</div>
+          <div class="item"><span class="num">1</span><div class="tx"><b>绑定垂直火影武斗赛产品</b><span>获得对精准玩家群的推广曝光</span></div></div>
+          <div class="item"><span class="num">2</span><div class="tx"><b>你的流量带来样本</b><span>克制数据越全越准，产品越好用</span></div></div>
+          <div class="item"><span class="num">3</span><div class="tx"><b>留存反哺增长</b><span>越用越准 → 留存越高 → 双赢闭环</span></div></div>
+        </div>
+      </div>
+      <p style="margin-top:20px">不是单向「求流量」，是<b style="color:var(--accent2)">一起把垂直火影武斗赛的流量池做大</b>——流量进来喂数据，数据变准留用户。</p>
+    </section>
+
+    <!-- 08 结束 -->
+    <section class="slide">
+      <div class="no">08</div>
+      <div class="tag">感谢</div>
+      <h1>克星</h1>
+      <p class="lead">输了别红温，看清怎么输。谢谢。</p>
+    </section>
+
+  </div>
+
+  <button class="nav prev" id="prev" title="上一页">&lsaquo;</button>
+  <button class="nav next" id="next" title="下一页">&rsaquo;</button>
+  <div class="dots" id="dots"></div>
+  <div class="pager" id="pager"></div>
+  <button class="fs" id="fsBtn"><i data-lucide="maximize"></i> 全屏</button>
+  <div class="footer">子谦国际 OPC 创业基础</div>
+</div>
+
+<script>
+var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+var dotsBox = document.getElementById('dots');
+var pager = document.getElementById('pager');
+var cur = 0;
+slides.forEach(function(s,i){
+  var d = document.createElement('i');
+  d.title = '第' + (i+1) + '页';
+  d.onclick = function(){ goTo(i); };
+  dotsBox.appendChild(d);
+});
+function updateDots(){
+  var ds = dotsBox.children;
+  for(var i=0;i<ds.length;i++){ ds[i].className = (i===cur) ? 'on' : ''; }
+  pager.textContent = (cur+1) + ' / ' + slides.length;
+}
+function goTo(i){
+  if(i<0 || i>=slides.length){ return; }
+  slides[cur].className = 'slide';
+  slides[i].className = 'slide active';
+  cur = i;
+  updateDots();
+}
+function go(dir){ goTo(cur+dir); }
+document.getElementById('prev').onclick = function(){ go(-1); };
+document.getElementById('next').onclick = function(){ go(1); };
+document.addEventListener('keydown', function(e){
+  if(e.key==='ArrowRight' || e.key===' ' || e.key==='PageDown'){ e.preventDefault(); go(1); }
+  else if(e.key==='ArrowLeft' || e.key==='PageUp'){ e.preventDefault(); go(-1); }
+});
+
+/* 触摸屏左右滑动翻页 */
+var tx=0, ty=0, touching=false;
+document.addEventListener('touchstart', function(e){
+  tx = e.touches[0].clientX; ty = e.touches[0].clientY; touching = true;
+}, {passive:true});
+document.addEventListener('touchend', function(e){
+  if(!touching){ return; } touching = false;
+  var dx = e.changedTouches[0].clientX - tx;
+  var dy = e.changedTouches[0].clientY - ty;
+  if(Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)){ go(dx < 0 ? 1 : -1); }
+});
+
+function fit(){
+  var s = Math.min(window.innerWidth/1280, window.innerHeight/720);
+  document.getElementById('stage').style.transform = 'scale(' + s + ')';
+}
+window.addEventListener('resize', fit);
+fit();
+document.getElementById('fsBtn').onclick = function(){
+  if(document.fullscreenElement){ document.exitFullscreen(); }
+  else if(document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen(); }
+};
+
+/* Lucide 优雅降级：断网 / CDN 不可用时，用内联 SVG 兜底，避免图标空缺 */
+var FALLBACK_ICONS = {
+  maximize: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>'
+};
+function fillFallbackIcons(){
+  document.querySelectorAll('[data-lucide]').forEach(function(el){
+    var name = el.getAttribute('data-lucide');
+    if(FALLBACK_ICONS[name]){ el.innerHTML = FALLBACK_ICONS[name]; }
+    else{ el.style.display = 'none'; }
+  });
+}
+if(window.lucide){ lucide.createIcons(); }
+else{ fillFallbackIcons(); }
+window.addEventListener('load', function(){ if(!window.lucide){ fillFallbackIcons(); } });
+</script>
+</body>
+</html>
