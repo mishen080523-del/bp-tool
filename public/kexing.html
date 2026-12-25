@@ -26,10 +26,17 @@ header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px
 .logo{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:900;letter-spacing:1px}
 .logo svg{width:22px;height:22px;color:var(--accent)}
 .logo b{background:linear-gradient(120deg,#fff,var(--accent3),var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hsub{font-size:11px;color:var(--faint);margin-left:auto}
+.calm-toggle{display:inline-flex;align-items:center;gap:5px;margin-left:auto;background:var(--card2);border:1px solid var(--line);border-radius:100px;padding:5px 11px;color:var(--dim);font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;flex:none}
+.calm-toggle:hover{border-color:var(--accent)}
+.calm-toggle.active{color:#2dd4bf;border-color:#2dd4bf;background:rgba(45,212,191,.1)}
+.calm-toggle svg{width:14px;height:14px}
+.hsub{font-size:11px;color:var(--faint)}
 main{flex:1;padding:16px 16px 96px;overflow-x:hidden}
 .view{display:none}
 .view.active{display:block}
+
+.demo-note{margin:0 0 16px;padding:12px 14px;background:rgba(255,138,61,.08);border:1px solid rgba(255,138,61,.28);border-radius:12px;font-size:12.5px;color:var(--dim);line-height:1.6}
+.demo-note b{color:var(--warm,#ff8a3d)}
 
 .hero-tag{display:inline-block;font-size:11px;color:var(--accent);border:1px solid rgba(255,122,24,.4);padding:3px 10px;border-radius:100px;margin-bottom:8px}
 .sec-title{font-size:20px;font-weight:800;margin:22px 0 4px}
@@ -119,6 +126,7 @@ nav.tab button.active{color:var(--accent)}
 .rc-verdict.v-克{color:#ffb066}
 .rc-verdict.v-被克{color:#ff4d3d}
 .rc-verdict.v-五五开{color:#b3a48f}
+.rc-verdict.v-none{font-size:22px;color:var(--faint)}
 .rc-stats{display:flex;gap:10px;margin-bottom:16px}
 .stat{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
 .stat .sv{font-size:26px;font-weight:900;color:var(--accent3)}
@@ -126,9 +134,13 @@ nav.tab button.active{color:var(--accent)}
 .rc-tip{background:rgba(255,122,24,.06);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
 .rt-label{font-size:12px;color:var(--accent);font-weight:700;margin-bottom:6px}
 .rc-tip p{font-size:14px;color:var(--dim);line-height:1.7}
-.rc-note{text-align:center;font-size:12px;color:var(--faint)}
+.rc-note{text-align:center;font-size:12px;color:var(--faint);line-height:1.7}
 .result-actions{display:flex;gap:10px}
 .result-actions .btn{flex:1}
+
+.tip{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border:1px solid var(--dim);border-radius:50%;font-size:10px;color:var(--dim);cursor:pointer;position:relative;vertical-align:middle;margin-left:4px;font-weight:700;font-style:normal}
+.tip::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:220px;background:#1c1611;border:1px solid var(--line);color:var(--ink);padding:9px 11px;border-radius:9px;font-size:11.5px;line-height:1.55;opacity:0;pointer-events:none;transition:opacity .15s;z-index:70;text-align:left;font-weight:400}
+.tip:hover::after,.tip:focus::after{opacity:1}
 
 .report-box .flabel,.poster-form .flabel{display:block;font-size:13px;color:var(--dim);margin:14px 0 8px;font-weight:600}
 .report-box .flabel:first-child{margin-top:0}
@@ -151,18 +163,23 @@ input::placeholder,textarea::placeholder{color:var(--faint)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;background:var(--card2);outline:none}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--accent);cursor:pointer}
 input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);cursor:pointer}
+
+.counter-head{font-size:13px;font-weight:800;color:var(--ink);margin:14px 0 8px}
+.counter-item{cursor:pointer}
 </style>
 </head>
 <body>
 <div id="app">
   <header>
     <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4-3 5-3 9a5 5 0 0 0 10 0c0-2-1-3-2-4 1 3-2 3-2 5 0 2 1 3 1 3-2 0-4-1-4-3 0-4 3-5 3-9z"/></svg><b>克星</b></div>
-    <div class="hsub">火影武斗赛克制查询助手 · V0.1 演示</div>
+    <button class="calm-toggle" id="btn-calm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg><span>冷静复盘</span></button>
+    <div class="hsub">火影武斗赛克制查询助手 · V0.2 演示</div>
   </header>
 
   <main>
     <!-- 首页 -->
     <section class="view active" id="view-home">
+      <div class="demo-note"><b>V0.2 演示版</b>：数据仅存本机（localStorage），仅本机可见，非全网实时聚合；克制数值为预置/本地众包演示参考，非官方权威数据。</div>
       <div class="hero-tag">已收录 <b id="ninja-count">0</b> 名独立忍者（S / A 级）· 众包聚合估算值</div>
       <h2 class="sec-title">克制查询</h2>
       <p class="sec-desc">选我方 + 敌方忍者，一眼看清谁克谁、怎么打</p>
@@ -174,8 +191,17 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
         <button class="btn btn-primary" id="btn-query"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>查询克制关系</button>
       </div>
 
-      <h2 class="sec-title">最破防对位榜</h2>
-      <p class="sec-desc">输给谁最上头（来自众包上报，点它可带入）</p>
+      <h2 class="sec-title">反查克制</h2>
+      <p class="sec-desc">只记得被谁打爆？查一查该用谁克它</p>
+      <div class="query-box">
+        <div class="picker" id="pick-counter"></div>
+        <div style="height:12px"></div>
+        <button class="btn btn-ghost" id="btn-counter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>查克制它的人</button>
+        <div id="counter-result" hidden></div>
+      </div>
+
+      <h2 class="sec-title" data-hot="最破防对位榜" data-calm="心态波动对位榜">最破防对位榜</h2>
+      <p class="sec-desc" data-hot="输给谁最上头（来自众包上报，点它可带入）" data-calm="哪类对位最影响心态（来自众包上报，点它可带入）">输给谁最上头（来自众包上报，点它可带入）</p>
       <div class="rank-list" id="rank-rage"></div>
 
       <h2 class="sec-title">热门克制榜</h2>
@@ -192,7 +218,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     <!-- 众包上报页 -->
     <section class="view" id="view-report">
       <h2 class="sec-title">众包上报</h2>
-      <p class="sec-desc">打完一局点一下，帮大家算出最破防对位</p>
+      <p class="sec-desc" data-hot="打完一局点一下，帮大家算出最破防对位" data-calm="打完一局点一下，帮大家算出最影响心态的对位">打完一局点一下，帮大家算出最破防对位</p>
       <div class="report-box">
         <label class="flabel">我方忍者</label>
         <div class="picker" id="pick-ra"></div>
@@ -203,34 +229,34 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
           <button data-r="输">输</button>
           <button data-r="赢">赢</button>
         </div>
-        <label class="flabel">红温程度</label>
+        <label class="flabel" data-hot="红温程度" data-calm="情绪强度">红温程度</label>
         <div class="seg rage" id="seg-rage">
-          <button data-rage="1">1 无感</button>
-          <button data-rage="2">2 小上头</button>
-          <button data-rage="3">3 上头</button>
-          <button data-rage="4">4 很上头</button>
-          <button data-rage="5">5 红温爆炸</button>
+          <button data-rage="1" data-hot="1 无感" data-calm="1 无感">1 无感</button>
+          <button data-rage="2" data-hot="2 小上头" data-calm="2 轻微">2 小上头</button>
+          <button data-rage="3" data-hot="3 上头" data-calm="3 一般">3 上头</button>
+          <button data-rage="4" data-hot="4 很上头" data-calm="4 明显">4 很上头</button>
+          <button data-rage="5" data-hot="5 红温爆炸" data-calm="5 情绪拉满">5 红温爆炸</button>
         </div>
-        <label class="flabel">离谱死因（可选）</label>
+        <label class="flabel" data-hot="离谱死因（可选）" data-calm="对局复盘（可选）">离谱死因（可选）</label>
         <input type="text" id="cause" placeholder="这局怎么没的？">
         <div class="cause-chips" id="cause-chips">
-          <button>月读控到死</button><button>被秒杀</button><button>对面太脏</button><button>我卡了</button><button>被克制</button><button>纯运气</button>
+          <button data-hot="月读控到死" data-calm="被连续控制">月读控到死</button><button data-hot="被秒杀" data-calm="被一套带走">被秒杀</button><button data-hot="对面太脏" data-calm="对面打法激进">对面太脏</button><button data-hot="我卡了" data-calm="网络卡顿">我卡了</button><button data-hot="被克制" data-calm="被克制">被克制</button><button data-hot="纯运气" data-calm="运气成分">纯运气</button>
         </div>
         <button class="btn btn-primary" id="btn-report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>提交上报</button>
         <div style="height:10px"></div>
-        <button class="btn btn-ghost" id="btn-report-poster" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5-9 9"/></svg>生成破防海报</button>
+        <button class="btn btn-ghost" id="btn-report-poster" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5-9 9"/></svg><span data-hot="生成破防海报" data-calm="生成复盘海报">生成破防海报</span></button>
       </div>
     </section>
 
     <!-- 破防海报生成页 -->
     <section class="view" id="view-poster">
-      <h2 class="sec-title">破防海报</h2>
+      <h2 class="sec-title" data-hot="破防海报" data-calm="复盘海报">破防海报</h2>
       <p class="sec-desc">一键生成，保存分享到群里吐槽</p>
       <div class="poster-preview"><img id="poster-img" alt="破防海报预览"></div>
       <div class="poster-form">
-        <label class="flabel">红温指数 <b id="rage-val">60</b></label>
-        <input type="range" id="rage-slider" min="0" max="100" value="60">
-        <label class="flabel">离谱死因</label>
+        <label class="flabel"><span data-hot="红温指数" data-calm="情绪指数">红温指数</span> <b id="rage-val">50</b></label>
+        <input type="range" id="rage-slider" min="0" max="100" value="50">
+        <label class="flabel" data-hot="离谱死因" data-calm="对局复盘">离谱死因</label>
         <input type="text" id="poster-cause" placeholder="这局怎么没的？">
         <label class="flabel">克制建议</label>
         <textarea id="poster-tip" rows="3" placeholder="下次怎么打？"></textarea>
@@ -264,16 +290,32 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   var RANK_RING = { S:'#eab308', A:'#a78bfa', B:'#60a5fa', C:'#9ca3af' };
   var RANK_BG   = { S:'#b45309', A:'#7c3aed', B:'#2563eb', C:'#4b5563' };
 
-  /* ---------- 预置克制示例 + 上报/查询种子 ---------- */
+  /* ---------- 预置克制示例（V0.2：含被克话术 + 样本量/来源/时间） ---------- */
   var RELATIONS = [
-    { a:'宇智波鼬', b:'漩涡鸣人', verdict:'克', win:62, ban:38, tip:'用月读起手打断鸣人的分身节奏，别让九尾查克拉近身连招。' },
-    { a:'迈特凯', b:'宇智波斑', verdict:'克', win:58, ban:45, tip:'八门遁甲全开硬换血，抢在斑的大招成型前结束战斗。' },
-    { a:'波风水门', b:'宇智波佐助', verdict:'克', win:60, ban:33, tip:'飞雷神贴脸打断佐助的雷切蓄力，走位卡他身位。' },
-    { a:'千手柱间', b:'大蛇丸', verdict:'克', win:55, ban:28, tip:'木遁封走位，蛇系贴脸硬刚不过柱间的范围压制。' },
-    { a:'宇智波佐助', b:'我爱罗', verdict:'被克', win:41, ban:20, tip:'雷切破沙盾要卡时机，注意我爱罗的沙暴反打，别贪刀。' },
-    { a:'漩涡鸣人', b:'宇智波斑', verdict:'五五开', win:51, ban:40, tip:'五五开局，谁先露破绽谁输，稳住能量和替身术节奏。' },
-    { a:'自来也', b:'旗木卡卡西', verdict:'克', win:57, ban:22, tip:'蛤蟆仙术远程耗血，卡卡西写轮眼消耗大，拖到后期。' },
-    { a:'大蛇丸', b:'千手扉间', verdict:'被克', win:44, ban:18, tip:'扉间的飞雷神斩克蛇系，拉开距离用远程消耗，别硬上。' }
+    { a:'宇智波鼬', b:'漩涡鸣人', verdict:'克', win:62, ban:38, sample:128, updatedAt:'2026-12-25', source:'预置示例',
+      tip:'用月读起手打断鸣人的分身节奏，别让九尾查克拉近身连招。',
+      tipAgainst:'被月读起手别硬刚，多用替身术躲控，拉开距离攒九尾查克拉再反打，先苟住血量等对面替身交了再近身。' },
+    { a:'迈特凯', b:'宇智波斑', verdict:'克', win:58, ban:45, sample:96, updatedAt:'2026-12-25', source:'预置示例',
+      tip:'八门遁甲全开硬换血，抢在斑的大招成型前结束战斗。',
+      tipAgainst:'别跟八门全开的凯贴脸换血，用远程和替身拉开节奏，拖过八门时间再反打。' },
+    { a:'波风水门', b:'宇智波佐助', verdict:'克', win:60, ban:33, sample:74, updatedAt:'2026-12-25', source:'预置示例',
+      tip:'飞雷神贴脸打断佐助的雷切蓄力，走位卡他身位。',
+      tipAgainst:'别贪雷切蓄力，保持中距离用忍术消耗，注意飞雷神标记，替身别乱交。' },
+    { a:'千手柱间', b:'大蛇丸', verdict:'克', win:55, ban:28, sample:51, updatedAt:'2026-12-25', source:'预置示例',
+      tip:'木遁封走位，蛇系贴脸硬刚不过柱间的范围压制。',
+      tipAgainst:'别跟木遁范围硬拼，用蛇系远程拉扯消耗，绕开封位，等柱间技能空档再突进。' },
+    { a:'宇智波佐助', b:'我爱罗', verdict:'被克', win:41, ban:20, sample:43, updatedAt:'2026-12-25', source:'预置示例',
+      tip:'雷切破沙盾要卡时机，注意我爱罗的沙暴反打，别贪刀。',
+      tipAgainst:'用沙盾挡雷切，沙暴反打贴脸施压，别给佐助拉开距离的节奏。' },
+    { a:'漩涡鸣人', b:'宇智波斑', verdict:'五五开', win:51, ban:40, sample:40, updatedAt:'2026-12-25', source:'预置示例',
+      tip:'五五开局，谁先露破绽谁输，稳住能量和替身术节奏。',
+      tipAgainst:'五五开局，别急着放大招，稳住能量和替身术节奏，抓鸣人分身的空档。' },
+    { a:'自来也', b:'旗木卡卡西', verdict:'克', win:57, ban:22, sample:31, updatedAt:'2026-12-25', source:'预置示例',
+      tip:'蛤蟆仙术远程耗血，卡卡西写轮眼消耗大，拖到后期。',
+      tipAgainst:'别拖后期跟仙术耗，写轮眼要打前期快攻，贴脸打断蛤蟆仙术读条。' },
+    { a:'大蛇丸', b:'千手扉间', verdict:'被克', win:44, ban:18, sample:18, updatedAt:'2026-12-25', source:'预置示例',
+      tip:'扉间的飞雷神斩克蛇系，拉开距离用远程消耗，别硬上。',
+      tipAgainst:'用飞雷神斩贴脸压制蛇系，抓大蛇丸远程消耗的空档贴身连招。' }
   ];
 
   var SEED_REPORTS = [
@@ -315,6 +357,24 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   function toast(msg){
     var t = $('toast'); t.textContent = msg; t.classList.add('show');
     clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 冷静复盘模式（V0.2） ---------- */
+  var calm = loadJSON('krx_calm') === true;
+  function tx(s){
+    if(!calm) return s;
+    var r = s, map = [['红温爆炸','情绪拉满'],['离谱死因','对局复盘'],['破防','心态波动'],['红温','情绪'],['最上头','最影响心态']];
+    for(var i=0;i<map.length;i++){ r = r.split(map[i][0]).join(map[i][1]); }
+    return r;
+  }
+  function applyCalm(){
+    var els = document.querySelectorAll('[data-hot]');
+    for(var i=0;i<els.length;i++){
+      els[i].textContent = calm ? els[i].getAttribute('data-calm') : els[i].getAttribute('data-hot');
+    }
+    $('btn-calm').classList.toggle('active', calm);
+    renderRankings();
+    drawPoster();
   }
 
   /* ---------- 忍者选择器 ---------- */
@@ -384,7 +444,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     return { get value(){ return value; }, set: setValue, reset: reset };
   }
 
-  /* ---------- 克制关系匹配 ---------- */
+  /* ---------- 克制关系匹配（V0.2） ---------- */
   function findRelation(aName, bName){
     var i;
     for(i=0;i<RELATIONS.length;i++){ if(RELATIONS[i].a===aName && RELATIONS[i].b===bName) return RELATIONS[i]; }
@@ -392,18 +452,26 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
       if(RELATIONS[i].a===bName && RELATIONS[i].b===aName){
         var rev = RELATIONS[i];
         var verdict = rev.verdict==='克' ? '被克' : (rev.verdict==='被克' ? '克' : '五五开');
-        return { a:aName, b:bName, verdict:verdict, win:100-rev.win, ban:rev.ban, tip:rev.tip };
+        return { a:aName, b:bName, verdict:verdict, win:100-rev.win, ban:rev.ban,
+                 sample:rev.sample, updatedAt:rev.updatedAt, source:rev.source,
+                 tip: rev.tipAgainst, tipAgainst: rev.tip };
       }
     }
     return makeFallback(aName, bName);
   }
   function makeFallback(aName, bName){
-    var s = (aName + bName).split('').reduce(function(h,c){ return h*31 + c.charCodeAt(0); }, 7);
-    var verdict = ['五五开','克','被克'][s % 3];
-    var win = 44 + (s % 13);
-    var ban = 12 + (s % 17);
-    return { a:aName, b:bName, verdict:verdict, win:win, ban:ban,
-      tip:'该对位样本不足，暂无高分技巧沉淀；建议先观察双方技能克制关系，谨慎交战，打完记得上报帮大家补数据。' };
+    return { a:aName, b:bName, verdict:'暂无样本', win:null, ban:null, sample:null, updatedAt:null, source:null,
+      tip:'该对位暂无众包样本，以下仅规则推断参考，谨慎交战，打完记得上报补数据。' };
+  }
+
+  /* ---------- 反查克制（V0.2） ---------- */
+  function findCounters(target){
+    var seen = {}, out = [];
+    RELATIONS.forEach(function(r){
+      if(r.b===target && r.verdict==='克' && !seen[r.a]){ seen[r.a]=1; out.push({ name:r.a, reason:'预置克制关系：克制「' + target + '」' }); }
+      if(r.a===target && r.verdict==='被克' && !seen[r.b]){ seen[r.b]=1; out.push({ name:r.b, reason:'预置克制关系：克制「' + target + '」' }); }
+    });
+    return out.slice(0,3);
   }
 
   /* ---------- 视图切换 ---------- */
@@ -437,8 +505,8 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
         '<span class="rank-no">' + (i+1) + '</span>' +
         avatarHTML(n, false) +
         '<div class="rank-mid"><div class="rank-name">' + n.name + '</div>' +
-        '<div class="rank-sub">平均红温 ' + r.avg.toFixed(1) + ' · 破防 ' + r.count + ' 次</div></div>' +
-        '<span class="rank-rage" style="color:' + rageColor(r.avg) + '">红温 ' + r.avg.toFixed(1) + '</span>' +
+        '<div class="rank-sub">' + tx('平均红温') + ' ' + r.avg.toFixed(1) + ' · ' + tx('破防') + ' ' + r.count + ' 次</div></div>' +
+        '<span class="rank-rage" style="color:' + rageColor(r.avg) + '">' + tx('红温') + ' ' + r.avg.toFixed(1) + '</span>' +
       '</div>';
     }).join('') : '<div class="empty">暂无上报数据，打完来报一局</div>';
 
@@ -461,12 +529,15 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
       el.addEventListener('click', function(){
         pickerB.set(el.getAttribute('data-b'));
         show('home');
-        toast('已带入敌方忍者，选我方后查询');
+        toast(tx('已带入敌方忍者，选我方后查询'));
       });
     });
     Array.prototype.forEach.call($('rank-hot').querySelectorAll('.rank-item'), function(el){
       el.addEventListener('click', function(){
-        doQuery(el.getAttribute('data-a'), el.getAttribute('data-b'));
+        pickerA.set(el.getAttribute('data-a'));
+        pickerB.set(el.getAttribute('data-b'));
+        show('home');
+        toast(tx('已带入对位，点「查询克制关系」查看'));
       });
     });
   }
@@ -478,6 +549,8 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     var key = aName + '|' + bName;
     store.queries[key] = (store.queries[key] || 0) + 1;
     saveJSON('krx_queries', store.queries);
+    var rel = findRelation(aName, bName);
+    posterCtx.a = aName; posterCtx.b = bName; posterCtx.tip = rel.tip;
     renderResult(aName, bName);
     show('result');
   }
@@ -485,6 +558,21 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   function renderResult(aName, bName){
     var rel = findRelation(aName, bName);
     var na = ninja(aName), nb = ninja(bName);
+    var isNone = rel.verdict === '暂无样本';
+    var tipLabel = rel.verdict === '被克' ? '被克应对技巧' : (isNone ? '规则推断参考' : '高分应对技巧');
+
+    var verdictHtml = isNone
+      ? '<div class="rc-verdict v-none">暂无样本 · 待验证</div>'
+      : '<div class="rc-verdict v-' + rel.verdict + '">' + rel.verdict + '</div>';
+
+    var statsHtml = isNone
+      ? '<div class="rc-stats"><div class="stat"><div class="sv">--</div><div class="sl">我方胜率</div></div><div class="stat"><div class="sv">--</div><div class="sl">ban 率<span class="tip" data-tip="ban率=对局被禁用比例，越高代表大家越怕它">?</span></div></div></div>'
+      : '<div class="rc-stats"><div class="stat"><div class="sv">' + rel.win + '%</div><div class="sl">我方胜率</div></div><div class="stat"><div class="sv">' + rel.ban + '%</div><div class="sl">ban 率<span class="tip" data-tip="ban率=对局被禁用比例，越高代表大家越怕它">?</span></div></div></div>';
+
+    var noteHtml = isNone
+      ? '<div class="rc-note">暂无众包样本 · 待验证 · 仅规则推断参考</div>'
+      : '<div class="rc-note">样本量 ' + rel.sample + ' · 更新 ' + rel.updatedAt + ' · 来源：' + rel.source + '<br>众包聚合估算值<span class="tip" data-tip="众包聚合估算值=由玩家上报/预置数据聚合出的参考值，非官方权威数据">?</span> · 非官方权威数据</div>';
+
     $('result-body').innerHTML =
       '<div class="result-card">' +
         '<div class="rc-head">' +
@@ -494,13 +582,10 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
           '<div class="rc-ninja">' + avatarHTML(nb, true) +
             '<div class="nm">' + nb.name + '</div><div class="fm">敌方 · ' + nb.rank + ' 级</div></div>' +
         '</div>' +
-        '<div class="rc-verdict v-' + rel.verdict + '">' + rel.verdict + '</div>' +
-        '<div class="rc-stats">' +
-          '<div class="stat"><div class="sv">' + rel.win + '%</div><div class="sl">我方胜率</div></div>' +
-          '<div class="stat"><div class="sv">' + rel.ban + '%</div><div class="sl">ban 率</div></div>' +
-        '</div>' +
-        '<div class="rc-tip"><div class="rt-label">高分应对技巧</div><p>' + rel.tip + '</p></div>' +
-        '<div class="rc-note">众包聚合估算值，非官方权威数据</div>' +
+        verdictHtml +
+        statsHtml +
+        '<div class="rc-tip"><div class="rt-label">' + tipLabel + '</div><p>' + rel.tip + '</p></div>' +
+        noteHtml +
       '</div>' +
       '<div class="result-actions">' +
         '<button class="btn btn-ghost" id="btn-reset">一键重置</button>' +
@@ -510,12 +595,43 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
       pickerA.reset(); pickerB.reset(); show('home'); toast('已重置，重新选择忍者');
     });
     $('btn-poster').addEventListener('click', function(){
-      openPoster({ a:aName, b:bName, rage:50, cause:'', tip:rel.tip });
+      openPoster();
+    });
+  }
+
+  /* ---------- 反查 ---------- */
+  function doCounter(){
+    var target = pickerCounter.value;
+    if(!target) return toast('请先选择一个要反查的忍者');
+    var counters = findCounters(target);
+    var box = $('counter-result');
+    box.hidden = false;
+    if(!counters.length){
+      box.innerHTML = '<div class="empty">暂无样本，可参考技能规则；打完记得上报帮大家补数据</div>';
+      return;
+    }
+    var html = '<div class="counter-head">克制「' + target + '」的人选（Top ' + counters.length + '）</div>';
+    html += counters.map(function(c){
+      var n = ninja(c.name);
+      return '<div class="rank-item counter-item" data-name="' + c.name + '">' +
+        avatarHTML(n, false) +
+        '<div class="rank-mid"><div class="rank-name">' + c.name + '</div><div class="rank-sub">' + c.reason + '</div></div>' +
+        '<span class="vtag v-克">克</span>' +
+      '</div>';
+    }).join('');
+    box.innerHTML = html;
+    Array.prototype.forEach.call(box.querySelectorAll('.counter-item'), function(el){
+      el.addEventListener('click', function(){
+        var cname = el.getAttribute('data-name');
+        pickerA.set(cname); pickerB.set(target);
+        show('home');
+        toast('已带入反制对位：' + cname + ' VS ' + target + '，点查询查看');
+      });
     });
   }
 
   /* ---------- 海报 ---------- */
-  var posterCtx = { a:null, b:null, rage:60, cause:'', tip:'' };
+  var posterCtx = { a:null, b:null, rage:50, cause:'', tip:'' };
 
   function roundRect(x, x0, y0, w, h, r){
     x.beginPath();
@@ -559,7 +675,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     var a = ninja(posterCtx.a) || ninja('漩涡鸣人') || NINJAS[0];
     var b = ninja(posterCtx.b) || ninja('宇智波鼬') || NINJAS[1];
     var rage = posterCtx.rage;
-    var cause = posterCtx.cause || '这局打得像个下忍';
+    var cause = posterCtx.cause || (calm ? '这局复盘待补充' : '这局打得像个下忍');
     var tip = posterCtx.tip || '复盘这局，下次先 ban 掉它';
     var F = '"PingFang SC","Microsoft YaHei",sans-serif';
 
@@ -576,7 +692,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 
     x.textBaseline = 'alphabetic'; x.textAlign = 'left';
     x.fillStyle = '#ff7a18'; x.font = 'bold 64px ' + F; x.fillText('克星', 60, 120);
-    x.fillStyle = '#b3a48f'; x.font = '24px ' + F; x.fillText('破防海报 · 火影武斗赛克制查询助手', 62, 168);
+    x.fillStyle = '#b3a48f'; x.font = '24px ' + F; x.fillText(tx('破防海报') + ' · 火影武斗赛克制查询助手', 62, 168);
     x.strokeStyle = 'rgba(246,239,228,.15)'; x.lineWidth = 2;
     x.beginPath(); x.moveTo(60, 205); x.lineTo(660, 205); x.stroke();
 
@@ -589,11 +705,11 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 
     x.fillStyle = '#ff4d3d'; x.font = 'bold 120px ' + F; x.textAlign = 'center';
     x.fillText(String(rage), 360, 585);
-    x.fillStyle = '#b3a48f'; x.font = '26px ' + F; x.fillText('红温指数', 360, 630);
+    x.fillStyle = '#b3a48f'; x.font = '26px ' + F; x.fillText(tx('红温指数'), 360, 630);
     drawGauge(x, 170, 655, 380, 26, rage);
 
     x.textAlign = 'left';
-    x.fillStyle = '#ff7a18'; x.font = 'bold 30px ' + F; x.fillText('离谱死因', 60, 745);
+    x.fillStyle = '#ff7a18'; x.font = 'bold 30px ' + F; x.fillText(tx('离谱死因'), 60, 745);
     x.fillStyle = '#f6efe4'; x.font = '32px ' + F;
     wrapLines(x, cause, 600).slice(0, 2).forEach(function(ln, i){ x.fillText(ln, 60, 790 + i*44); });
 
@@ -609,23 +725,22 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     x.fillStyle = '#b3a48f'; x.font = '15px ' + F; x.fillText('扫码进来查克制', 524, 1036);
 
     x.textAlign = 'center'; x.fillStyle = '#7a6f5e'; x.font = '18px ' + F;
-    x.fillText('众包聚合估算值，非官方权威数据 · V0.1 演示', 360, 1066);
+    x.fillText('众包聚合估算值，非官方权威数据 · V0.2 演示', 360, 1066);
 
     $('poster-img').src = c.toDataURL('image/png');
   }
 
-  function openPoster(ctx){
-    posterCtx = { a: ctx.a, b: ctx.b, rage: ctx.rage, cause: ctx.cause || '', tip: ctx.tip || '' };
-    $('rage-slider').value = ctx.rage;
-    $('rage-val').textContent = ctx.rage;
-    $('poster-cause').value = ctx.cause || '';
-    $('poster-tip').value = ctx.tip || '';
+  function openPoster(){
+    $('rage-slider').value = posterCtx.rage;
+    $('rage-val').textContent = posterCtx.rage;
+    $('poster-cause').value = posterCtx.cause || '';
+    $('poster-tip').value = posterCtx.tip || '';
     show('poster');
   }
   function defaultPoster(){
     var a = '漩涡鸣人', b = '宇智波鼬';
     var rel = findRelation(a, b);
-    return { a:a, b:b, rage:60, cause:'月读控到死', tip: rel.tip };
+    return { a:a, b:b, rage:50, cause:'', tip: rel.tip };
   }
 
   function savePoster(){
@@ -638,7 +753,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   }
 
   /* ---------- 上报 ---------- */
-  var reportResult = null, reportRage = null, lastReportCtx = null;
+  var reportResult = null, reportRage = null;
 
   function submitReport(){
     var a = pickerRA.value, b = pickerRB.value;
@@ -648,19 +763,26 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     if(!reportRage) return toast('请选择红温程度');
     var cause = $('cause').value.trim();
 
-    var dup = store.reports.some(function(r){
-      return r.a===a && r.b===b && r.result===reportResult && r.rage===reportRage;
-    });
-    if(dup) return toast('该对局已上报过，勿重复提交');
+    var idx = -1;
+    store.reports.forEach(function(r, i){ if(r.a===a && r.b===b && idx<0) idx = i; });
 
-    store.reports.push({ a:a, b:b, result:reportResult, rage:reportRage, cause:cause, ts:Date.now() });
-    saveJSON('krx_reports', store.reports);
-    renderRankings();
-
-    var rel = findRelation(a, b);
-    toast('上报成功，榜单已更新');
-    $('btn-report-poster').hidden = false;
-    lastReportCtx = { a:a, b:b, rage: reportRage*20, cause: cause, tip: rel.tip };
+    if(idx >= 0){
+      store.reports[idx] = { a:a, b:b, result:reportResult, rage:reportRage, cause:cause, ts:Date.now() };
+      saveJSON('krx_reports', store.reports);
+      renderRankings();
+      var rel = findRelation(a, b);
+      posterCtx = { a:a, b:b, rage:reportRage*20, cause:cause, tip:rel.tip };
+      toast('已更新你对该对位的上报');
+      $('btn-report-poster').hidden = false;
+    } else {
+      store.reports.push({ a:a, b:b, result:reportResult, rage:reportRage, cause:cause, ts:Date.now() });
+      saveJSON('krx_reports', store.reports);
+      renderRankings();
+      var rel = findRelation(a, b);
+      posterCtx = { a:a, b:b, rage:reportRage*20, cause:cause, tip:rel.tip };
+      toast('上报成功，榜单已更新');
+      $('btn-report-poster').hidden = false;
+    }
   }
 
   /* ---------- 初始化 ---------- */
@@ -668,9 +790,11 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   var pickerB  = makePicker($('pick-b'),  { label:'选择敌方忍者' });
   var pickerRA = makePicker($('pick-ra'), { label:'选择我方忍者' });
   var pickerRB = makePicker($('pick-rb'), { label:'选择敌方忍者' });
+  var pickerCounter = makePicker($('pick-counter'), { label:'选择要反查的忍者' });
 
   $('btn-query').addEventListener('click', function(){ doQuery(pickerA.value, pickerB.value); });
   $('btn-back-result').addEventListener('click', function(){ show('home'); });
+  $('btn-counter').addEventListener('click', doCounter);
 
   Array.prototype.forEach.call(document.querySelectorAll('#seg-result button'), function(b){
     b.addEventListener('click', function(){
@@ -688,17 +812,25 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
     b.addEventListener('click', function(){ $('cause').value = b.textContent; });
   });
   $('btn-report').addEventListener('click', submitReport);
-  $('btn-report-poster').addEventListener('click', function(){
-    if(lastReportCtx) openPoster(lastReportCtx);
+  $('btn-report-poster').addEventListener('click', function(){ openPoster(); });
+
+  $('btn-calm').addEventListener('click', function(){
+    calm = !calm;
+    saveJSON('krx_calm', calm);
+    applyCalm();
   });
 
+  /* 滑块节流（V0.2：约 100ms 合并重绘） */
+  var rageTimer = null;
   $('rage-slider').addEventListener('input', function(){
     posterCtx.rage = parseInt(this.value, 10);
     $('rage-val').textContent = posterCtx.rage;
-    drawPoster();
+    if(rageTimer) return;
+    rageTimer = setTimeout(function(){ rageTimer = null; drawPoster(); }, 100);
   });
-  $('poster-cause').addEventListener('input', function(){ posterCtx.cause = this.value; drawPoster(); });
-  $('poster-tip').addEventListener('input', function(){ posterCtx.tip = this.value; drawPoster(); });
+  /* 文字输入失焦后再重绘 */
+  $('poster-cause').addEventListener('change', function(){ posterCtx.cause = this.value; drawPoster(); });
+  $('poster-tip').addEventListener('change', function(){ posterCtx.tip = this.value; drawPoster(); });
   $('btn-save').addEventListener('click', savePoster);
 
   Array.prototype.forEach.call(document.querySelectorAll('nav.tab button'), function(b){
@@ -710,7 +842,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   // 初始状态
   posterCtx = defaultPoster();
   $('ninja-count').textContent = NINJAS.length;
-  renderRankings();
+  applyCalm();
   drawPoster();
 })();
 </script>
